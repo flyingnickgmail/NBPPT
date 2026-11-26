@@ -2182,7 +2182,7 @@ def _render_native_diagram(slide, v, x, y, w, h, pal: Dict[str, Any]) -> None:
         hub = nodes[0]
         spokes = nodes[1:]
         hub_w = w * 0.27
-        gap_y = Inches(0.22)
+        gap_y = Inches(0.10) if len(spokes) >= 4 else Inches(0.22)
         card_h = min(Inches(1.36), (h - gap_y * max(0, len(spokes) - 1)) / max(1, len(spokes)))
         total_h = card_h * len(spokes) + gap_y * max(0, len(spokes) - 1)
         center_y = y + h / 2.0
@@ -2246,9 +2246,21 @@ def _render_native_diagram(slide, v, x, y, w, h, pal: Dict[str, Any]) -> None:
             # Unboxed spoke typography separated only by whisper-thin top & bottom rules
             _add_hairline(slide, target_x, cy, target_w, Inches(0.010), pal["border"])
             tag = sp.scope or ("拟推进" if is_prop else "已核验")
-            _add_text_box(slide, target_x + Inches(0.06), cy + Inches(0.12), target_w - Inches(1.16), Inches(0.30), sp.label, size_pt=11.0, color_hex=pal["ink"], bold=True)
-            _add_text_box(slide, target_x + target_w - Inches(1.06), cy + Inches(0.14), Inches(1.00), Inches(0.24), tag, size_pt=7.9, color_hex=tone, bold=True, align=PP_ALIGN.RIGHT)
-            _add_text_box(slide, target_x + Inches(0.06), cy + Inches(0.46), target_w - Inches(0.14), max(Inches(0.34), card_h - Inches(0.52)), _clip_cn(sp.detail, 70), size_pt=9.0, color_hex=pal["secondary_ink"], line_spacing=1.28)
+            compact_spoke = card_h < Inches(0.84)
+            title_dy = Inches(0.06) if compact_spoke else Inches(0.12)
+            title_h = Inches(0.24) if compact_spoke else Inches(0.30)
+            title_pt = 10.0 if compact_spoke else 11.0
+            tag_dy = Inches(0.08) if compact_spoke else Inches(0.14)
+            tag_h = Inches(0.20) if compact_spoke else Inches(0.24)
+            tag_pt = 7.6 if compact_spoke else 7.9
+            det_dy = Inches(0.32) if compact_spoke else Inches(0.46)
+            det_h = max(Inches(0.30), card_h - Inches(0.36)) if compact_spoke else max(Inches(0.34), card_h - Inches(0.52))
+            det_txt = _clip_cn(sp.detail, 46 if compact_spoke else 70)
+            det_pt = 8.2 if compact_spoke else 9.0
+            det_ls = 1.18 if compact_spoke else 1.28
+            _add_text_box(slide, target_x + Inches(0.06), cy + title_dy, target_w - Inches(1.16), title_h, sp.label, size_pt=title_pt, color_hex=pal["ink"], bold=True)
+            _add_text_box(slide, target_x + target_w - Inches(1.06), cy + tag_dy, Inches(1.00), tag_h, tag, size_pt=tag_pt, color_hex=tone, bold=True, align=PP_ALIGN.RIGHT)
+            _add_text_box(slide, target_x + Inches(0.06), cy + det_dy, target_w - Inches(0.14), det_h, det_txt, size_pt=det_pt, color_hex=pal["secondary_ink"], line_spacing=det_ls)
         _add_hairline(slide, target_x, start_y + total_h, target_w, Inches(0.010), pal["border"])
         return
 
@@ -2729,11 +2741,49 @@ def _render_exec_summary_slide(
     n_a = max(1, min(3, len(arcs)))
     gap = Inches(0.28)
     aw = (Inches(12.09) - gap * (n_a - 1)) / n_a
+    def _toc_clause(ttl: str, max_c: int) -> str:
+        cl = " ".join(str(ttl or "").replace("\r", " ").replace("\n", " ").split()).rstrip("。；")
+        if len(cl) <= max_c:
+            return cl
+        for sep in ("：", ":", "；", ";", "，", ","):
+            parts = [p.strip() for p in cl.split(sep) if p.strip()]
+            if parts:
+                cand = parts[0] if len(parts[0]) >= 7 else (parts[1] if len(parts) > 1 and len(parts[1]) <= max_c else parts[0])
+                if 5 <= len(cand) <= max_c:
+                    return cand
+        parts_and = re.split(r"[与及、]", cl)
+        if parts_and and 5 <= len(parts_and[0].strip()) <= max_c:
+            return parts_and[0].strip()
+        return _clip_sentence(cl, max_c).rstrip("。")
+
     for ai, ch in enumerate(arcs[:3]):
         ax = Inches(0.62) + ai * (aw + gap)
-        _add_text_box(sl, ax, Inches(4.78), aw, Inches(0.28), f"{ch.get('cn', ch['num'])} · {ch['title']}", size_pt=10.2, color_hex=pal["accent"] if ai == 0 else pal["ink"], bold=True)
-        sec_lines = "\n".join(f"{s_i:02d}  {sec.label}：{_clean_sec_desc(sec, max_chars=38)}" for s_i, sec in ch["sections"][:4])
-        _add_text_box(sl, ax, Inches(5.12), aw, Inches(1.58), sec_lines, size_pt=8.0, color_hex=pal["secondary_ink"], line_spacing=1.34)
+        cn_txt = ch.get("cn", ch["num"])
+        n_sec = len(ch["sections"])
+        raw_hdr = f"{cn_txt} · {ch['title']}"
+        if n_sec <= 3 and len(raw_hdr) <= 24 and not str(ch["title"]).endswith("…"):
+            ch_hdr = raw_hdr
+        else:
+            s0_i = ch["sections"][0][0]
+            sN_i = ch["sections"][-1][0]
+            tags = [str(s.label or "").split("·")[0].strip() for _, s in ch["sections"] if getattr(s, "label", "")]
+            if tags and tags[0] != tags[-1]:
+                ch_hdr = f"{cn_txt} · 第{s0_i:02d}–{sN_i:02d}节（{tags[0]}至{tags[-1]}）"
+            elif tags:
+                ch_hdr = f"{cn_txt} · 第{s0_i:02d}–{sN_i:02d}节（{tags[0]}）"
+            else:
+                ch_hdr = f"{cn_txt} · {ch.get('short', '专题')}（第{s0_i:02d}–{sN_i:02d}节）"
+        _add_text_box(sl, ax, Inches(4.78), aw, Inches(0.28), ch_hdr, size_pt=9.4, color_hex=pal["accent"] if ai == 0 else pal["ink"], bold=True)
+        if n_sec <= 4:
+            sec_pt, sec_ls, desc_max = 8.0, 1.32, 45
+            sec_lines = "\n".join(f"{s_i:02d} {sec.label}：{_toc_clause(_clean_sec_desc(sec, max_chars=desc_max), desc_max)}" for s_i, sec in ch["sections"])
+        elif n_sec <= 6:
+            sec_pt, sec_ls, desc_max = 7.0, 1.18, 22
+            sec_lines = "\n".join(f"{s_i:02d} {sec.label}：{_toc_clause(sec.title, desc_max)}" for s_i, sec in ch["sections"])
+        else:
+            sec_pt, sec_ls, desc_max = 6.3, 1.12, 22
+            sec_lines = "\n".join(f"{s_i:02d} {sec.label}：{_toc_clause(sec.title, desc_max)}" for s_i, sec in ch["sections"])
+        _add_text_box(sl, ax, Inches(5.10), aw, Inches(1.62), sec_lines, size_pt=sec_pt, color_hex=pal["secondary_ink"], line_spacing=sec_ls)
     sl.notes_slide.notes_text_frame.text = f"全案总纲：{r.title}\n\n{r.summary}"
 
 
@@ -3497,7 +3547,7 @@ def export_pptx_bytes(data: ExportInput, *, compact: bool = False, template_id: 
                 elif v.kind in ("cohort", "matrix"):
                     _render_layout_heatmap_board(sl, sec, v, pal)
                 elif v.kind == "diagram" and v.form == "hub":
-                    if hub_seen % 2 == 0:
+                    if len(v.nodes) <= 4 and hub_seen % 2 == 0:
                         _render_layout_hub_top(sl, sec, v, pal)
                     else:
                         _render_layout_hub_split(sl, sec, v, pal)

@@ -96,22 +96,31 @@ def _clip_cn(text: str, max_chars: int) -> str:
 _NO_LINE_START = "，。、；：！？,.;:!?）)】》」』%"
 
 
+_ALNUM = set("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_")
+_NUM_SEP = set(".,:%+-→–-")
+
+
 def _is_num_join(text: str, pos: int) -> bool:
-    """Return True if splitting at `pos` would break inside a numeric/decimal/% token."""
+    """Return True if splitting at `pos` would break inside a numeric/decimal/%/ASCII token or range."""
     if pos <= 0 or pos >= len(text):
         return False
     prev_ch, next_ch = text[pos - 1], text[pos]
-    num_chars = "0123456789.%+-"
-    if prev_ch in num_chars and next_ch in num_chars:
+    if prev_ch in _ALNUM and next_ch in _ALNUM:
         return True
-    if prev_ch in "+-" and next_ch.isdigit():
+    if prev_ch.isdigit() and next_ch in _NUM_SEP:
+        return True
+    if prev_ch in ".,:+-→–-" and next_ch.isdigit():
+        return True
+    if prev_ch in "→–-" and next_ch in _ALNUM:
+        return True
+    if prev_ch in "+-" and next_ch == ".":
         return True
     return False
 
 
 def _wrap_cn(text: str, max_per_line: int = 8) -> str:
     clean = " ".join(str(text or "").replace("\r", " ").replace("\n", " ").split())
-    if len(clean) <= max_per_line or clean.isascii() or re.fullmatch(r"\d{4}[-/年]\d{1,2}(?:[-/月]\d{1,2})?", clean):
+    if len(clean) <= max_per_line or clean.isascii() or re.fullmatch(r"[\d.\-–—/年月至]{3,12}(?:至今)?", clean):
         return clean
     if len(clean) <= max_per_line * 2 + 2:
         best_idx = math.ceil(len(clean) / 2)
@@ -120,23 +129,39 @@ def _wrap_cn(text: str, max_per_line: int = 8) -> str:
         hi = min(max_per_line, len(clean) - 2)
         while hi + 1 <= len(clean) - 2 and (hi - max_per_line) < 2 and clean[hi] in _NO_LINE_START:
             hi += 1
+
+        def _score_idx(idx: int) -> float:
+            sc = abs(idx - len(clean) / 2.0)
+            if _is_num_join(clean, idx):
+                sc += 100.0
+            if clean[idx] in _NO_LINE_START:
+                sc += 80.0
+            if clean[idx - 1] in "与和及、，,：:/·":
+                sc -= 3.2
+            if clean[idx] in "与和及":
+                sc -= 3.0
+            return sc
+
         for i in range(lo, hi + 1):
-            score = abs(i - len(clean) / 2.0)
-            if _is_num_join(clean, i):
-                score += 100.0
-            if clean[i] in _NO_LINE_START:
-                score += 80.0
-            if clean[i - 1] in "与和及、，,：:/·":
-                score -= 3.2
-            if clean[i] in "与和及":
-                score -= 3.0
+            score = _score_idx(i)
             if score < best_score:
                 best_score = score
                 best_idx = i
+        if best_score >= 50.0:
+            lo_w = max(2, lo - 4)
+            hi_w = min(len(clean) - 2, hi + 4)
+            for i in range(lo_w, hi_w + 1):
+                score = _score_idx(i) + 12.0
+                if score < best_score:
+                    best_score = score
+                    best_idx = i
         return clean[:best_idx] + "\n" + clean[best_idx:]
     cut = max_per_line
+    orig_cut = cut
     while cut > 3 and _is_num_join(clean, cut):
         cut -= 1
+    if _is_num_join(clean, cut):
+        cut = orig_cut
     while cut < len(clean) - 2 and clean[cut] in _NO_LINE_START:
         cut += 1
     line1 = clean[:cut]
@@ -161,8 +186,11 @@ def _wrap_cn_multi(text: str, max_per_line: int = 12, max_lines: int = 3) -> str
             break
         if len(lines) == max_lines - 1:
             end_cut = pos + max_per_line - 1
+            orig_end_cut = end_cut
             while end_cut > pos + 3 and _is_num_join(clean, end_cut):
                 end_cut -= 1
+            if _is_num_join(clean, end_cut):
+                end_cut = orig_end_cut
             lines.append(clean[pos:end_cut].rstrip("，、；： ") + "…")
             pos = len(clean)
             break
@@ -175,9 +203,12 @@ def _wrap_cn_multi(text: str, max_per_line: int = 12, max_lines: int = 3) -> str
                 picked_punct = True
                 break
         if not picked_punct:
+            orig_cut = cut
             while cut > pos + 3 and _is_num_join(clean, cut):
                 cut -= 1
-            if 0 < len(clean) - cut <= 2 and cut - pos >= 6 and not _is_num_join(clean, cut - 2):
+            if _is_num_join(clean, cut):
+                cut = orig_cut
+            elif 0 < len(clean) - cut <= 2 and cut - pos >= 6 and not _is_num_join(clean, cut - 2):
                 cut -= 2
         while cut < len(clean) and clean[cut] in _NO_LINE_START:
             cut += 1
@@ -272,6 +303,7 @@ def render_mpl_targets_bullet(v, pal: Dict[str, Any], figsize: Tuple[float, floa
                 zorder=4,
             )
             ax.scatter([0.48], [yy], s=76, marker="D", facecolor=t_col, edgecolor=t_col, zorder=5)
+            ax.text(0.48, yy + 0.22, _clip_cn(str(it.target), 10), ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=t_col, zorder=6).set_path_effects(halo)
 
         unit_s = f" {it.unit}" if it.unit else ""
         readout = f"{_clip_cn(str(it.baseline), 10)} → {_clip_cn(str(it.target), 10)}{unit_s}"
@@ -427,8 +459,9 @@ def render_mpl_mechanism_swimlane(v, pal: Dict[str, Any], figsize: Tuple[float, 
     ax.set_xticks([])
     ax.set_yticks([])
 
+    is_narrow = figsize[0] < 6.2
     x_left = 1.15
-    col_w = 2.15
+    col_w = (2.48 if links else 2.20) if is_narrow else 2.15
     x_hi = x_left + (max_stage + 1) * col_w + 0.25
     lane_h = 2.0
     y_hi = n_lanes * lane_h
@@ -456,7 +489,7 @@ def render_mpl_mechanism_swimlane(v, pal: Dict[str, Any], figsize: Tuple[float, 
         cell_groups.setdefault((li, st), []).append(idx)
 
     centers: Dict[int, Tuple[float, float, float, float]] = {}
-    box_w = min(1.76, col_w * 0.80)
+    box_w = min(1.58 if is_narrow else 1.76, col_w * (0.64 if (is_narrow and links) else 0.80))
     for (li, st), grp in cell_groups.items():
         ry = (n_lanes - 1 - li) * lane_h
         cnt = len(grp)
@@ -488,8 +521,10 @@ def render_mpl_mechanism_swimlane(v, pal: Dict[str, Any], figsize: Tuple[float, 
                 zorder=4,
             )
             ax.add_patch(patch)
-            ax.text(cx, by + box_h * 0.68, _clip_cn(nd.label, 11), ha="center", va="center", fontsize=8.3, fontweight="bold", color=pal["ink"], zorder=5)
-            ax.text(cx, by + box_h * 0.30, _clip_cn(nd.detail, 14), ha="center", va="center", fontsize=7.0, color=pal["secondary_ink"], zorder=5)
+            lbl_fs = 7.4 if is_narrow else 8.3
+            det_fs = 6.3 if is_narrow else 7.0
+            ax.text(cx, by + box_h * 0.68, _clip_cn(nd.label, 9 if is_narrow else 11), ha="center", va="center", fontsize=lbl_fs, fontweight="bold", color=pal["ink"], zorder=5)
+            ax.text(cx, by + box_h * 0.30, _clip_cn(nd.detail, 11 if is_narrow else 14), ha="center", va="center", fontsize=det_fs, color=pal["secondary_ink"], zorder=5)
 
     halo = _halo(pal, lw=2.8)
     for lk in links:
@@ -515,7 +550,8 @@ def render_mpl_mechanism_swimlane(v, pal: Dict[str, Any], figsize: Tuple[float, 
         ax.add_patch(arr)
         if getattr(lk, "label", ""):
             mx, my = (sx + ex) / 2.0, (y0 + y1) / 2.0 + (0.14 if rad >= 0 else -0.14)
-            ax.text(mx, my, _clip_cn(lk.label, 8), ha="center", va="center", fontsize=7.2, fontweight="bold", color=acol, zorder=6).set_path_effects(halo)
+            lk_fs = 6.3 if is_narrow else 7.2
+            ax.text(mx, my, _clip_cn(lk.label, 6 if is_narrow else 8), ha="center", va="center", fontsize=lk_fs, fontweight="bold", color=acol, zorder=6).set_path_effects(halo)
 
     handles = [
         Patch(facecolor=pal["bg"], edgecolor=pal["ink"], linewidth=1.4, label="实框 已披露"),
@@ -1472,6 +1508,16 @@ def render_native_diagram_forms(slide, v, x, y, w, h, pal: Dict[str, Any], prim:
         n = len(nodes)
         gap_y = Inches(0.14)
         lh = (h - gap_y * max(0, n - 1)) / max(1, n)
+        narrow = w < Inches(6.6)
+        scope_w = Inches(0.86) if narrow else Inches(1.10)
+        lbl_x = x + Inches(0.12) + scope_w + Inches(0.06)
+        lbl_w = Inches(1.52) if narrow else Inches(1.85)
+        det_x = lbl_x + lbl_w + Inches(0.08)
+        det_w = max(Inches(1.80), x + w - det_x - Inches(0.10))
+        lbl_pt = 9.4 if narrow else 10.2
+        lbl_max = 10 if narrow else 12
+        det_pt = 8.1 if narrow else 8.6
+        det_max = 42 if narrow else 54
         for idx, nd in enumerate(nodes):
             ly = y + idx * (lh + gap_y)
             is_prop = getattr(nd, "nature", "recorded") == "proposed"
@@ -1479,9 +1525,9 @@ def render_native_diagram_forms(slide, v, x, y, w, h, pal: Dict[str, Any], prim:
             rect(slide, x, ly, w, lh, fill_hex=pal["stone"] if idx == 0 else pal["surface"])
             hairline(slide, x, ly, Inches(0.042), lh, tone)
             scope_s = nd.scope or f"层级 {idx + 1}"
-            text_box(slide, x + Inches(0.14), ly + Inches(0.06), Inches(1.10), lh - Inches(0.12), _clip_cn(scope_s, 8), size_pt=8.2, color_hex=tone, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-            text_box(slide, x + Inches(1.28), ly + Inches(0.06), Inches(1.85), lh - Inches(0.12), _clip_cn(nd.label, 12), size_pt=10.2, color_hex=pal["ink"], bold=True, anchor=MSO_ANCHOR.MIDDLE)
-            text_box(slide, x + Inches(3.22), ly + Inches(0.06), w - Inches(3.34), lh - Inches(0.12), _clip_cn(nd.detail, 54), size_pt=8.6, color_hex=pal["secondary_ink"], anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.22)
+            text_box(slide, x + Inches(0.12), ly + Inches(0.06), scope_w, lh - Inches(0.12), _clip_cn(scope_s, 8), size_pt=8.2, color_hex=tone, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+            text_box(slide, lbl_x, ly + Inches(0.06), lbl_w, lh - Inches(0.12), _clip_cn(nd.label, lbl_max), size_pt=lbl_pt, color_hex=pal["ink"], bold=True, anchor=MSO_ANCHOR.MIDDLE)
+            text_box(slide, det_x, ly + Inches(0.06), det_w, lh - Inches(0.12), _clip_cn(nd.detail, det_max), size_pt=det_pt, color_hex=pal["secondary_ink"], anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.22)
         return
 
     if form == "ladder":
