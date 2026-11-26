@@ -29,6 +29,22 @@ from pptx.util import Inches, Pt
 from .evidence import validate_evidence
 from .models import ExportInput, Report
 from .overview import validate_overview
+from .pptx_visuals import (
+    render_mpl_bar_smart,
+    render_mpl_comparison_smart,
+    render_mpl_matrix_companion,
+    render_mpl_mechanism_swimlane,
+    render_mpl_multiseries_smart,
+    render_mpl_process_flow,
+    render_mpl_relation_graph,
+    render_mpl_roadmap_gantt,
+    render_mpl_targets_bullet,
+    render_mpl_worldmap_geo,
+    render_native_diagram_forms,
+    render_native_evidence_dossier,
+    render_native_membership_matrix,
+    render_native_vehicle_board,
+)
 
 FONT_SERIF = "Songti SC"
 FONT_CJK = "Noto Sans CJK SC"
@@ -1337,9 +1353,9 @@ def _render_mpl_scenario_range(v, pal: Dict[str, Any], figsize: Tuple[float, flo
     return _fig_to_png_bytes(fig)
 
 
-def _render_mpl_bar_or_line(v, pal: Dict[str, Any]) -> bytes:
+def _render_mpl_bar_or_line(v, pal: Dict[str, Any], figsize: Tuple[float, float] = (7.2, 4.05)) -> bytes:
     pts = list(v.points)
-    fig, ax = plt.subplots(figsize=(7.2, 4.05), facecolor=pal["bg"])
+    fig, ax = plt.subplots(figsize=figsize, facecolor=pal["bg"])
     _style_mpl_ax(ax, pal)
     vals = [float(p.value) for p in pts]
     halo = [patheffects.withStroke(linewidth=3.2, foreground=pal["bg"])]
@@ -1458,8 +1474,8 @@ def _render_mpl_bar_or_line(v, pal: Dict[str, Any]) -> bytes:
     return _fig_to_png_bytes(fig)
 
 
-def _render_mpl_generic_quant(v, pal: Dict[str, Any]) -> bytes:
-    fig, ax = plt.subplots(figsize=(7.2, 4.05), facecolor=pal["bg"])
+def _render_mpl_generic_quant(v, pal: Dict[str, Any], figsize: Tuple[float, float] = (7.2, 4.05)) -> bytes:
+    fig, ax = plt.subplots(figsize=figsize, facecolor=pal["bg"])
     _style_mpl_ax(ax, pal)
     halo = [patheffects.withStroke(linewidth=3.2, foreground=pal["bg"])]
     muted_bar = _mix_hex(pal["muted"], pal["bg"], 0.48 if pal.get("is_night") else 0.35)
@@ -1755,11 +1771,11 @@ def _render_mpl_generic_quant(v, pal: Dict[str, Any]) -> bytes:
             Patch(facecolor=pal["sage"], edgecolor="none", label="正向增项"),
             Patch(facecolor=pal["accent"], edgecolor="none", label="负向扣减"),
         ]
-        ax.legend(handles=handles, frameon=False, ncol=3, loc="upper right", fontsize=8.2)
+        ax.legend(handles=handles, frameon=False, ncol=3, loc="upper right", bbox_to_anchor=(1.0, 1.13), fontsize=8.2)
         ax.set_xticks(xs)
         ax.set_xticklabels([_wrap_cn_phrase(lbl, 6) for lbl in labels], fontsize=8.6, color=pal["ink"])
         ax.set_ylabel(v.unit or "", fontsize=9.0, color=pal["muted"])
-        fig.subplots_adjust(left=0.11, right=0.95, top=0.90, bottom=0.22)
+        fig.subplots_adjust(left=0.11, right=0.95, top=0.84, bottom=0.22)
         return _fig_to_png_bytes(fig)
 
     fig.subplots_adjust(left=0.11, right=0.95, top=0.91, bottom=0.22)
@@ -1909,7 +1925,7 @@ def _add_text_box(
     tf.margin_bottom = Inches(0.01)
     lines = str(text or "").split("\n")
     eff_size = float(size_pt)
-    if not bold and eff_size >= 8.2:
+    if not bold and eff_size >= 7.8:
         long_cjk = [ln.strip() for ln in lines if len(ln.strip()) >= 11 and re.search(r"[\u4e00-\u9fff]", ln)]
         if long_cjk:
             w_pt = max(36.0, float(w) / 12700.0 - 2.0)
@@ -1924,8 +1940,8 @@ def _add_text_box(
                         bad_wrap = True
                         break
                 if bad_wrap:
-                    for delta in (0.5, 0.8, 1.1, 1.4):
-                        cand = max(7.8, eff_size - delta)
+                    for delta in (0.4, 0.7, 1.0, 1.3):
+                        cand = max(7.3, eff_size - delta)
                         ok_all = True
                         for adv in (1.00, 1.03):
                             cpl_c = max(4.0, w_pt / (cand * adv))
@@ -2345,31 +2361,66 @@ def _render_native_fallback(slide, v, x, y, w, h, pal: Dict[str, Any]) -> None:
     _add_hairline(slide, x, y + len(lines) * rh, w, Inches(0.010), pal["border"])
 
 
-def _render_visual_into_box(slide, v, x, y, w, h, pal: Dict[str, Any]) -> None:
+def _render_visual_into_box(slide, v, x, y, w, h, pal: Dict[str, Any], *, figsize: Tuple[float, float] = (7.2, 4.05)) -> None:
     kind = v.kind
     png_bytes: Optional[bytes] = None
     if kind == "concentration":
-        png_bytes = _render_mpl_concentration(v, pal)
+        png_bytes = _render_mpl_concentration(v, pal, figsize=figsize)
     elif kind == "measured_flow":
-        png_bytes = _render_mpl_measured_flow(v, pal)
+        png_bytes = _render_mpl_measured_flow(v, pal, figsize=figsize)
     elif kind == "scenario_range":
-        png_bytes = _render_mpl_scenario_range(v, pal)
-    elif kind in ("bar", "line"):
-        png_bytes = _render_mpl_bar_or_line(v, pal)
-    elif kind in ("scatter", "multiseries", "comparison", "waterfall"):
-        png_bytes = _render_mpl_generic_quant(v, pal)
+        png_bytes = _render_mpl_scenario_range(v, pal, figsize=figsize)
+    elif kind == "bar":
+        png_bytes = render_mpl_bar_smart(v, pal, figsize=figsize)
+    elif kind == "line":
+        png_bytes = _render_mpl_bar_or_line(v, pal, figsize=figsize)
+    elif kind == "comparison":
+        png_bytes = render_mpl_comparison_smart(v, pal, figsize=figsize)
+    elif kind == "multiseries":
+        png_bytes = render_mpl_multiseries_smart(v, pal, figsize=figsize)
+    elif kind in ("scatter", "waterfall"):
+        png_bytes = _render_mpl_generic_quant(v, pal, figsize=figsize)
     elif kind == "qualified_dot":
-        png_bytes = _render_mpl_qualified_dot(v, pal)
+        png_bytes = _render_mpl_qualified_dot(v, pal, figsize=figsize)
+    elif kind == "targets":
+        png_bytes = render_mpl_targets_bullet(v, pal, figsize=figsize)
+    elif kind == "roadmap":
+        png_bytes = render_mpl_roadmap_gantt(v, pal, figsize=figsize)
+    elif kind == "mechanism":
+        png_bytes = render_mpl_mechanism_swimlane(v, pal, figsize=figsize)
+    elif kind == "worldmap":
+        png_bytes = render_mpl_worldmap_geo(v, pal, figsize=figsize)
+    elif kind == "flow":
+        png_bytes = render_mpl_process_flow(v, pal, figsize=figsize)
+    elif kind == "diagram" and getattr(v, "form", "") == "relation" and w >= Inches(6.6) and len(getattr(v, "nodes", None) or []) >= 3 and len(getattr(v, "edges", None) or []) >= 2:
+        png_bytes = render_mpl_relation_graph(v, pal, figsize=figsize)
 
     if png_bytes:
         _add_picture_fitted(slide, png_bytes, x, y, w, h)
         return
+
+    prim = {
+        "rect": _add_rect,
+        "hairline": _add_hairline,
+        "line_segment": _add_line_segment,
+        "text_box": _add_text_box,
+        "table_cell": _style_table_cell,
+        "fit_cell_pt": _fit_cell_pt,
+    }
     if kind == "cohort":
         _render_native_cohort(slide, v, x, y, w, h, pal)
     elif kind == "matrix":
         _render_native_matrix(slide, v, x, y, w, h, pal)
     elif kind == "contrast":
         _render_native_contrast(slide, v, x, y, w, h, pal)
+    elif kind == "membership":
+        render_native_membership_matrix(slide, v, x, y, w, h, pal, prim)
+    elif kind == "evidence_strip":
+        render_native_evidence_dossier(slide, v, x, y, w, h, pal, prim)
+    elif kind == "car":
+        render_native_vehicle_board(slide, v, x, y, w, h, pal, prim)
+    elif kind == "diagram" and getattr(v, "form", "") in ("sequence", "layers", "ladder"):
+        render_native_diagram_forms(slide, v, x, y, w, h, pal, prim)
     elif kind == "diagram":
         _render_native_diagram(slide, v, x, y, w, h, pal)
     else:
@@ -2831,7 +2882,7 @@ def _render_layout_chart_left(sl, sec, v, pal: Dict[str, Any]) -> None:
             if not b_txt or " ".join(b_txt.split()) == " ".join(h_txt.split()):
                 rest_cards.append((_clip_sentence(h_txt if len(h_txt) >= 6 else raw_norm, 46).rstrip("。"), ""))
             else:
-                if len(h_txt) < 14 and "。" in raw_p and raw_p.find("。") <= 36:
+                if len(h_txt) < 14 and "：" not in raw_p[:24] and ":" not in raw_p[:24] and "。" in raw_p and raw_p.find("。") <= 36:
                     p_end = raw_p.find("。")
                     h_txt = raw_p[:p_end].strip()
                     b_txt = raw_p[p_end + 1 :].strip()
@@ -3000,9 +3051,17 @@ def _render_layout_heatmap_board(sl, sec, v, pal: Dict[str, Any]) -> None:
 
     _add_hairline(sl, Inches(9.08), Inches(1.54), Inches(0.010), Inches(3.04), pal["border"])
     dx, dw = Inches(9.30), Inches(3.41)
-    _add_text_box(sl, dx, Inches(1.52), dw, Inches(0.24), "同窗口趋势对比" if v.kind == "cohort" else "核心对比读数", size_pt=9.0, color_hex=pal["sage"], bold=True)
     p0_right = sec.paragraphs[0] if sec.paragraphs else v.title
-    if v.kind == "cohort" and v.rows and v.periods:
+    companion = render_mpl_matrix_companion(v, pal, figsize=(3.46, 2.66)) if v.kind == "matrix" else None
+    if companion is not None:
+        comp_title, comp_png = companion
+        _add_text_box(sl, dx, Inches(1.52), dw, Inches(0.24), comp_title, size_pt=9.0, color_hex=pal["accent"], bold=True)
+        _add_picture_fitted(sl, comp_png, dx, Inches(1.86), dw, Inches(2.68))
+        p0_norm = " ".join(str(p0_right).split())
+        rest_bot = [p for p in (list(sec.paragraphs[1:]) + list(sec.bullets or [])) if " ".join(str(p).split()) != p0_norm]
+        bot = ([p0_right] + rest_bot)[:2]
+    elif v.kind == "cohort" and v.rows and v.periods:
+        _add_text_box(sl, dx, Inches(1.52), dw, Inches(0.24), "同窗口趋势对比", size_pt=9.0, color_hex=pal["sage"], bold=True)
         vals = [(r.label, float(r.cells[0].value)) for r in v.rows if r.cells and r.cells[0] is not None]
         if len(vals) >= 2:
             d = vals[-1][1] - vals[0][1]
@@ -3016,6 +3075,7 @@ def _render_layout_heatmap_board(sl, sec, v, pal: Dict[str, Any]) -> None:
         _add_text_box(sl, dx, Inches(3.04), dw, Inches(1.48), note_co, size_pt=8.8, color_hex=pal["secondary_ink"], line_spacing=1.34)
         bot = sec.paragraphs[:2] or sec.bullets[:2] or [sec.title]
     else:
+        _add_text_box(sl, dx, Inches(1.52), dw, Inches(0.24), "核心对比读数", size_pt=9.0, color_hex=pal["sage"], bold=True)
         _add_text_box(sl, dx, Inches(1.90), dw, Inches(2.50), _clip_sentence(p0_right, 120), size_pt=9.8, color_hex=pal["ink"], line_spacing=1.34)
         p0_norm = " ".join(str(p0_right).split())
         bot = [p for p in (list(sec.paragraphs[1:]) + list(sec.bullets or [])) if " ".join(str(p).split()) != p0_norm][:2]
@@ -3025,8 +3085,12 @@ def _render_layout_heatmap_board(sl, sec, v, pal: Dict[str, Any]) -> None:
     bw = Inches(5.84)
     for idx, txt in enumerate(bot[:2]):
         head, body = _split_lead_clause(txt, max_head=22)
-        if not body:
-            head = _clip_sentence(txt, 46).rstrip("。")
+        if not body or " ".join(body.split()) == " ".join(head.split()):
+            head = _clip_sentence(txt, 20).rstrip("，。；：")
+            rest_txt = str(txt or "").strip()[len(head):].lstrip("，。；： ")
+            body = rest_txt if len(rest_txt) >= 6 else ""
+            if not body:
+                head = _clip_sentence(txt, 46).rstrip("。")
         _add_editorial_note(sl, Inches(0.62) + idx * (bw + Inches(0.41)), Inches(4.78), bw, Inches(1.88), f"{idx+1:02d}", head, body, pal, accent_hex=pal["sage"] if idx == 0 else pal["accent"], max_body_chars=142)
 
 
@@ -3278,7 +3342,7 @@ def _render_layout_multi_visuals(sl, sec, visuals: Sequence[Any], pal: Dict[str,
     for vi, v in enumerate(visuals[:2]):
         vx = Inches(0.62) + vi * Inches(6.25)
         _add_text_box(sl, vx, Inches(2.42), col_w, Inches(0.28), _clip_cn(v.title, 34), size_pt=10.6, color_hex=pal["ink"], bold=True)
-        _render_visual_into_box(sl, v, vx, Inches(2.76), col_w, Inches(3.40), pal)
+        _render_visual_into_box(sl, v, vx, Inches(2.76), col_w, Inches(3.40), pal, figsize=(5.84, 3.40))
         _add_text_box(sl, vx, Inches(6.24), col_w, Inches(0.40), _clip_sentence(getattr(v, "note", ""), 76), size_pt=7.9, color_hex=pal["muted"])
 
 
@@ -3438,8 +3502,6 @@ def export_pptx_bytes(data: ExportInput, *, compact: bool = False, template_id: 
                     else:
                         _render_layout_hub_split(sl, sec, v, pal)
                     hub_seen += 1
-                elif (v.kind == "diagram" and v.form in ("sequence", "layers", "ladder")) or v.kind == "roadmap":
-                    _render_layout_editorial_timeline(sl, sec, v, pal)
                 else:
                     _render_layout_chart_left(sl, sec, v, pal)
             else:
