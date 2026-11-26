@@ -1,0 +1,203 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 2,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "首年要稳住企业与治理基本盘，把资源优势转成可验收增量",
+  "subtitle": "先核实、再选择；发展与治理协同推进",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [],
+  "kpis": [
+    {
+      "label": "2025年地区生产总值",
+      "value": "334.6",
+      "unit": "亿元",
+      "evidence_ids": [
+        "E003"
+      ]
+    },
+    {
+      "label": "2025年粮食总产",
+      "value": "60.5",
+      "unit": "亿斤",
+      "evidence_ids": [
+        "E026"
+      ]
+    },
+    {
+      "label": "2025年地方级预算收入",
+      "value": "6.95",
+      "unit": "亿元",
+      "evidence_ids": [
+        "E018"
+      ]
+    },
+    {
+      "label": "2025年固定资产投资同比",
+      "value": "−11.2",
+      "unit": "%",
+      "evidence_ids": [
+        "E022"
+      ]
+    }
+  ],
+  "text_blocks": [
+    {
+      "title": "摸清底账",
+      "text": "核财力与资金用途、存量企业经营、项目条件及生态民生风险。",
+      "evidence_ids": [
+        "A002",
+        "A006"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "守住底线",
+      "text": "新增承诺服从财政承受、生态安全和公平竞争要求。",
+      "evidence_ids": [
+        "A002",
+        "A003",
+        "W005"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "稳存量、促增量",
+      "text": "企业问题服务与农业加工、绿电条件招商并行，不以签约额替代结果。",
+      "evidence_ids": [
+        "A001",
+        "A005"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "分阶段验收",
+      "text": "首月形成可信底账；百天形成成熟项目包与试点；首年检验经营、投资、财力与问题闭环。",
+      "evidence_ids": [
+        "A006",
+        "A007",
+        "A008"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "事实、转载线索、研判和建议分层显示。",
+    "未核验的收益、人口迁移和工程承诺不进入核心结论。"
+  ],
+  "caveats": [
+    "资源向税源转化仍需台账；新增数据的证据级别不同，不能因材料更详细就提高置信度。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "把企业经营、项目建设和治理运行放进同一套结果验收。"
+  },
+  "evidence_ids": [
+    "E003",
+    "E018",
+    "E022",
+    "E026",
+    "I001",
+    "I002",
+    "I003",
+    "R008",
+    "R010",
+    "R033",
+    "A001",
+    "A002",
+    "A003",
+    "A006",
+    "A007",
+    "A008"
+  ],
+  "required_components": [
+    "结论标题",
+    "基础/约束/抓手/结果四区",
+    "证据标签",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 0,
+    "note_count": 2,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "基础/约束/抓手/结果四区",
+      "证据标签",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    5,
+    9,
+    15,
+    47,
+    51,
+    55,
+    59,
+    61,
+    63,
+    67,
+    71,
+    73,
+    109,
+    120,
+    128,
+    147,
+    149,
+    151,
+    203
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-02.json",
+  "previous_lock_sha256": "6c0da0f68d3a51710bc08cbfe36b441c4358600ae146f347ad20aaa0670bb248",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-02.json",
+  "previous_content_lock_sha256": "7f66efc40478d069b78f057db67d254152720b6c66b054b80bda8051dc878093",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-02.png"
+}

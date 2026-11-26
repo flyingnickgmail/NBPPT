@@ -1,0 +1,182 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 2,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "首年应把产业优势转成可验收项目，并同步守住财政与民生底线",
+  "subtitle": "以可验收结果组织首年工作",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [],
+  "kpis": [
+    {
+      "label": "2025年地区生产总值",
+      "value": "334.6",
+      "unit": "亿元",
+      "evidence_ids": [
+        "E003"
+      ]
+    },
+    {
+      "label": "2025年粮食总产",
+      "value": "60.5",
+      "unit": "亿斤",
+      "evidence_ids": [
+        "E026"
+      ]
+    },
+    {
+      "label": "2025年地方级预算收入",
+      "value": "6.95",
+      "unit": "亿元",
+      "evidence_ids": [
+        "E018"
+      ]
+    },
+    {
+      "label": "2025年固定资产投资同比",
+      "value": "−11.2",
+      "unit": "%",
+      "evidence_ids": [
+        "E022"
+      ]
+    }
+  ],
+  "text_blocks": [
+    {
+      "title": "有基础",
+      "text": "粮食原料与既有工业形成发展基础。",
+      "evidence_ids": [
+        "E003",
+        "E026"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "有约束",
+      "text": "地方收入走弱、投资承压；资源到税源的转化证据待补。",
+      "evidence_ids": [
+        "E018",
+        "E022",
+        "I001",
+        "I002"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "有抓手",
+      "text": "农业加工与有条件的绿电招商，接入1个总调度、6条战线、3本总账。",
+      "evidence_ids": [
+        "I003",
+        "R010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "看结果",
+      "text": "投资、投产、税源就业、群众问题闭环，逐项验收。",
+      "evidence_ids": [
+        "R008",
+        "R033"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "农业增值和绿电收益是待检验路径；不把相关趋势当作已证实因果。",
+    "原始公报待核验"
+  ],
+  "caveats": [
+    "农业增值和绿电收益是待检验路径；不把相关趋势当作已证实因果。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "把工作部署落在项目兑现和底线责任上。"
+  },
+  "evidence_ids": [
+    "E003",
+    "E018",
+    "E022",
+    "E026",
+    "I001",
+    "I002",
+    "I003",
+    "R008",
+    "R010",
+    "R033"
+  ],
+  "required_components": [
+    "结论标题",
+    "基础/约束/抓手/结果四区",
+    "证据标签",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 0,
+    "note_count": 2,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "基础/约束/抓手/结果四区",
+      "证据标签",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    5,
+    9,
+    15,
+    47,
+    51,
+    55,
+    59,
+    61,
+    63,
+    67,
+    71,
+    73,
+    109,
+    120,
+    128,
+    147,
+    149,
+    151,
+    203
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

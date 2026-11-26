@@ -1,0 +1,164 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 17,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "1+6+3机制要让每项工作同时落到责任、资金、风险和时限",
+  "subtitle": "一张总图作共同视图，不新增账本与重复报数",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "分类考核",
+      "columns": [
+        "对象",
+        "重点结果"
+      ],
+      "rows": [
+        [
+          "农业乡镇",
+          "粮食、土地保护、集体经济、环境与治理"
+        ],
+        [
+          "工业园区",
+          "企业、投资、投产与税源"
+        ],
+        [
+          "县城街道",
+          "物业、回迁、社区治理与公共服务"
+        ]
+      ],
+      "evidence_ids": [
+        "R034"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "1个总调度",
+      "text": "由县委书记主持高质量发展总调度。",
+      "evidence_ids": [
+        "R010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "6条战线",
+      "text": "农业增值、绿电工业、招商项目、财政债务、城乡民生、党建治理。",
+      "evidence_ids": [
+        "R010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "3本总账",
+      "text": "项目建设账、财政债务账、民生稳定账。",
+      "evidence_ids": [
+        "R010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "事项六问",
+      "text": "目标是什么？项目是什么？钱从哪里来？谁负责？风险在哪里？何时形成结果？",
+      "evidence_ids": [
+        "R010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "既有组织抓手",
+      "text": "2025年109个党支部领办合作社、集约土地2.45万亩；不等于党组织总数。",
+      "evidence_ids": [
+        "E070",
+        "E071"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "党支部合作社数据是已有组织抓手，不代表全县党组织总数或治理成效。",
+    "一张总图是共同视图，不新增第四本总账。"
+  ],
+  "caveats": [
+    "党支部合作社是既有抓手，不是全县组织数量或绩效证据；不照抄源文“五类”数量误称。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "用统一事项编号贯通项目、财政和民生风险，防止专班各报各数。"
+  },
+  "evidence_ids": [
+    "R010",
+    "R034",
+    "E070",
+    "E071",
+    "C015"
+  ],
+  "required_components": [
+    "总调度六线三账图",
+    "六问字段",
+    "分类考核表",
+    "既有组织抓手注释",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "68:32",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "总调度六线三账图",
+      "六问字段",
+      "分类考核表",
+      "既有组织抓手注释",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    93,
+    95,
+    128,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-17.json",
+  "previous_lock_sha256": "9ae2d84ab1e520e82c1e1279d9846b7fed3e7f1de5d539421d442e4f146b0d23",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

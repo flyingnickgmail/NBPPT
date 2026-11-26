@@ -1,0 +1,160 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 7,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "粮食规模与机械化提供原料基础，县内加工增值仍需补齐证据",
+  "subtitle": "农业资源强是已知背景；加工价值缺口仍是待检验判断",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "生产能力与组织基础",
+      "columns": [
+        "层次",
+        "指标",
+        "期间与原始值"
+      ],
+      "rows": [
+        [
+          "原料",
+          "粮食播种面积",
+          "2025年：560.5万亩"
+        ],
+        [
+          "生产保障",
+          "高标准农田建设 / 保护性耕作",
+          "2025年：48万亩 / 480万亩"
+        ],
+        [
+          "装备",
+          "综合机械化率 / 农机总动力",
+          "2024年：97.1% / 约230万千瓦"
+        ],
+        [
+          "组织",
+          "重点龙头 / 省级产业园 / 集散市场",
+          "时点未指定：39家 / 3个 / 10余处"
+        ]
+      ],
+      "evidence_ids": [
+        "E025",
+        "E027",
+        "E028",
+        "E029",
+        "E030",
+        "E031",
+        "E032",
+        "E033"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [
+    {
+      "label": "2025年粮食总产",
+      "value": "60.5",
+      "unit": "亿斤",
+      "evidence_ids": [
+        "E026"
+      ]
+    }
+  ],
+  "text_blocks": [
+    {
+      "title": "增值证据待补",
+      "text": "县内加工转化率、产品结构、链条利润与税收。",
+      "evidence_ids": [
+        "I001",
+        "C008"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "跨2024/2025和未注明时点的资料不可伪装同年盘点；不做全国排名、吨粮收益和市场规模估计。",
+    "非全部耕地面积",
+    "未给全国排名或同业比较"
+  ],
+  "caveats": [
+    "跨2024/2025和未注明时点的资料不可伪装同年盘点；不做全国排名、吨粮收益和市场规模估计。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先查清农产品在县内经过哪些加工环节，再定链条招商对象。"
+  },
+  "evidence_ids": [
+    "E025",
+    "E026",
+    "E027",
+    "E028",
+    "E029",
+    "E030",
+    "E031",
+    "E032",
+    "E033",
+    "I001",
+    "C008"
+  ],
+  "required_components": [
+    "粮食核心数字",
+    "生产能力表",
+    "组织与市场表",
+    "增值证据缺口栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "粮食核心数字",
+      "生产能力表",
+      "组织与市场表",
+      "增值证据缺口栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    15,
+    61,
+    63,
+    109
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

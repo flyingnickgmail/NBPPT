@@ -1,0 +1,158 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 19,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "百天阶段要把攻坚清单转成成熟储备，并按节点检验招商质量",
+  "subtitle": "30—100天建议任务量，包含关系须由统一项目库界定",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "百天交付物成熟度",
+      "columns": [
+        "交付物",
+        "建议目标/节点",
+        "需核查的条件",
+        "调度方式"
+      ],
+      "rows": [
+        [
+          "产业链招商图谱",
+          "30—100天形成",
+          "原料、客户、候选企业和配套",
+          "各链一方案"
+        ],
+        [
+          "首批攻坚项目",
+          "50个",
+          "一项目一编号，明确责任与风险",
+          "周调度纠偏"
+        ],
+        [
+          "成熟储备项目",
+          "≥30个",
+          "手续、资金、用地能耗环保与建设条件",
+          "以证据判成熟"
+        ],
+        [
+          "新增亿元以上签约",
+          "≥10个",
+          "投资主体、产品、计划节点和合同",
+          "继续跟踪开工与投产"
+        ]
+      ],
+      "evidence_ids": [
+        "R013",
+        "R008",
+        "R029"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "里程碑结构",
+      "text": "30天底账 → 60天项目条件核查 → 100天清单与节点验收；相对节点不代替正式排程。",
+      "evidence_ids": [
+        "R013",
+        "R008"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "不合计、不伪精确",
+      "text": "50/30/10包含关系待定义；1000—3000万元前期费为估算，不与首月费用直接相加。",
+      "evidence_ids": [
+        "R013",
+        "R014",
+        "C014"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "50/30/10的包含关系和成熟度标准需定义；“五证一线”原文无定义，不自行展开成法定清单。",
+    "彼此是否包含待台账定义，不能累计相加",
+    "规划估算，范围与首月费用可能交叉，不合计"
+  ],
+  "caveats": [
+    "50/30/10的包含关系和成熟度标准需定义；“五证一线”原文无定义，不自行展开成法定清单。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "签约只是进入项目管理的节点，财政支持与要素配置跟随成熟度。"
+  },
+  "evidence_ids": [
+    "R013",
+    "R014",
+    "R008",
+    "R029",
+    "C010",
+    "C014"
+  ],
+  "required_components": [
+    "百天相对里程碑",
+    "成熟度验收表",
+    "50/30/10目标栏",
+    "未决事项栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "百天相对里程碑",
+      "成熟度验收表",
+      "50/30/10目标栏",
+      "未决事项栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    67,
+    71,
+    135,
+    147,
+    149,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

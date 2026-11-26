@@ -1,0 +1,172 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 18,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "到任首月优先摸清25个乡镇街道、重点企业与七类风险",
+  "subtitle": "相对到任日排程；首月交付可信底账与风险责任",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "0—30天行动与验收",
+      "columns": [
+        "阶段/任务",
+        "建议牵头",
+        "交付物",
+        "验收重点"
+      ],
+      "rows": [
+        [
+          "第一周：风险会诊、企业座谈",
+          "县委办、政府办及相关部门",
+          "最不放心事项与重点问题",
+          "不只报成绩，核真实风险"
+        ],
+        [
+          "第2—4周：25个乡镇街道调研",
+          "县委办、属地与统计等",
+          "统一县情与人口底账",
+          "数据交叉核验"
+        ],
+        [
+          "首月：50家重点企业走访",
+          "发改、工信、开发区等",
+          "企业问题与项目清单",
+          "责任人与下一节点"
+        ],
+        [
+          "首月：七项风险体检",
+          "财政、审计、政法、信访等",
+          "三本总账、红色风险包保表",
+          "一县领导、一部门、一时间表"
+        ]
+      ],
+      "evidence_ids": [
+        "R011",
+        "R033"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "七项体检",
+      "text": "债务、回迁、欠薪、停工、环保、安全、信访。",
+      "evidence_ids": [
+        "R011"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "日程与资金边界",
+      "text": "表格30天与示例甘特45天差异保留；300—800万元为规划估算，优先存量经费。",
+      "evidence_ids": [
+        "R012",
+        "C003"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "表格首月30天与示例45天差异保留，采用相对到任日，实际排程需确认。",
+    "300—800万元为规划估算，优先存量经费，不是获批预算。",
+    "首月验收底账和风险责任，不等于全部历史问题已解决。"
+  ],
+  "caveats": [
+    "原文甘特45天与表格30天有差异；此页是以首月摸底为目标的候选方案，未锁定实际到任日期。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "首月完成的是可信底账和风险责任，不是完成全部历史问题处置。"
+  },
+  "evidence_ids": [
+    "R011",
+    "R012",
+    "R033",
+    "C003",
+    "C006",
+    "C007",
+    "C008",
+    "C010",
+    "C011"
+  ],
+  "required_components": [
+    "首月时间轴",
+    "行动验收表",
+    "七项风险栏",
+    "红色责任字段",
+    "预算警示",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "首月时间轴",
+      "行动验收表",
+      "七项风险栏",
+      "红色责任字段",
+      "预算警示",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    25,
+    41,
+    63,
+    67,
+    71,
+    99,
+    109,
+    134,
+    147,
+    149,
+    161,
+    203,
+    205,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-18.json",
+  "previous_lock_sha256": "8bc8d5d1517bc2276592cbb40f40dcd031aa4608417bd567e3b4f793ac291eb7",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

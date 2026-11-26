@@ -1,0 +1,172 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 6,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "投资总量承压但项目投资仍增长，接续重点宜放在产业项目兑现",
+  "subtitle": "三个同比指标不可加总为投资贡献拆解",
+  "context": "内部研究讨论稿",
+  "charts": [
+    {
+      "title": "2025年投资同比",
+      "type": "diverging_bar",
+      "periods": [
+        "固定资产投资",
+        "房地产开发投资",
+        "项目投资"
+      ],
+      "unit": "%",
+      "series": [
+        {
+          "label": "同比",
+          "values": [
+            -11.2,
+            -68.6,
+            8.4
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E022",
+        "E023",
+        "E024"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "工业指标分口径",
+      "columns": [
+        "2025年指标",
+        "规模",
+        "同比"
+      ],
+      "rows": [
+        [
+          "工业增加值",
+          "56.9亿元",
+          "7.8%"
+        ],
+        [
+          "制造业增加值",
+          "45.4亿元",
+          "9.3%"
+        ],
+        [
+          "规上工业总产值",
+          "181.8亿元",
+          "未提供"
+        ]
+      ],
+      "evidence_ids": [
+        "E034",
+        "E035",
+        "E036",
+        "E037",
+        "E038"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "调度重点",
+      "text": "从手续、资金与建设节点入手，让产业项目接续形成投资、投产和贡献。",
+      "evidence_ids": [
+        "R008",
+        "R027"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "三个同比指标口径不同，没有权重，不可加总为总投资贡献。",
+    "投资绝对量及项目明细未提供，不能测算投资缺口金额。"
+  ],
+  "caveats": [
+    "没有分项投资权重、金额和项目明细，不能推算地产对总量拖累多少。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "把投资调度前移到手续、资金与建设节点。"
+  },
+  "evidence_ids": [
+    "E022",
+    "E023",
+    "E024",
+    "E034",
+    "E035",
+    "E036",
+    "E037",
+    "E038",
+    "R008",
+    "R027"
+  ],
+  "required_components": [
+    "投资同比图",
+    "工业指标表",
+    "不可加总注释",
+    "项目接续解释",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "65:35",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "投资同比图",
+      "工业指标表",
+      "不可加总注释",
+      "项目接续解释",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    65,
+    71,
+    73,
+    147,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-06.json",
+  "previous_lock_sha256": "d6d10431f2f398439fe6aa2ecbf066069f8ae66fcc87aa040727dae1e6e6b419",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

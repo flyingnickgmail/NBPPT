@@ -1,0 +1,182 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 20,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "首年建议指标须同时覆盖发展与治理，并先统一基期与验收定义",
+  "subtitle": "以下全部为首年建议目标；先补基期与定义，再开展考核",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "首年发展与治理指标",
+      "columns": [
+        "指标",
+        "建议目标",
+        "待补基线/定义",
+        "建议责任与验收"
+      ],
+      "rows": [
+        [
+          "规上工业增加值增速",
+          "≥8%",
+          "补同口径规上基期",
+          "工信、统计：按公报口径核验"
+        ],
+        [
+          "固定资产投资",
+          "由负转正",
+          "统一统计范围",
+          "发改、统计：实际投资"
+        ],
+        [
+          "亿元以上项目签约/落地",
+          "≥25个；落地率≥60%",
+          "同批次分母与落地定义",
+          "经合、开发区：项目证据"
+        ],
+        [
+          "超亿元农业产业化项目",
+          "全年≥5个",
+          "引进、实施、落地口径",
+          "农业农村、畜牧：项目进展"
+        ],
+        [
+          "绿电园区新增实质落地企业",
+          "≥8家",
+          "新增与实质落地定义",
+          "开发区：建设与运营证据"
+        ],
+        [
+          "地方级预算收入",
+          "止跌企稳",
+          "核预算口径及收入构成",
+          "财政、税务：同口径收入"
+        ],
+        [
+          "12345重复投诉率",
+          "同比下降20%",
+          "重复规则、基期与范围",
+          "责任部门：回访与复发数据"
+        ],
+        [
+          "红色风险与历史问题",
+          "全部包保；实质化解一批",
+          "风险分级、化解验收标准",
+          "县级包保：处置节点与回访"
+        ]
+      ],
+      "evidence_ids": [
+        "R018",
+        "R026",
+        "R027",
+        "R028",
+        "R029",
+        "R030",
+        "R031",
+        "R032",
+        "R033",
+        "C014"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "两项口径提醒",
+      "text": "规上≥8%不能与全工业7.8%直接比较；60%不反推为15个落地项目。",
+      "evidence_ids": [
+        "R026",
+        "R029",
+        "C014"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "规上工业目标不能直接和全工业7.8%比较；60%分母未定不反推15项目；投诉率缺基线不作成效图。",
+    "HTML写6—12个月，口径待确认；不是已实现",
+    "与E035全工业口径不同，禁止画7.8→8的同口径差距"
+  ],
+  "caveats": [
+    "规上工业目标不能直接和全工业7.8%比较；60%分母未定不反推15项目；投诉率缺基线不作成效图。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先定义什么算落地和改善，再把指标用于考核。"
+  },
+  "evidence_ids": [
+    "R018",
+    "R026",
+    "R027",
+    "R028",
+    "R029",
+    "R030",
+    "R031",
+    "R032",
+    "R033",
+    "C014"
+  ],
+  "required_components": [
+    "首年指标表",
+    "建议目标标签",
+    "基线缺口栏",
+    "验收证据栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "82:18",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "首年指标表",
+      "建议目标标签",
+      "基线缺口栏",
+      "验收证据栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    138,
+    147,
+    149,
+    203
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

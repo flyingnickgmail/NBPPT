@@ -1,0 +1,159 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 14,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "水利韧性与农业生态应统筹项目和维护责任，防止只建设不管护",
+  "subtitle": "风险排查、建设项目、资金申报与运维责任一体安排",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "风险—工程—资金—运维",
+      "columns": [
+        "重点风险",
+        "治理方向",
+        "资金与实施条件",
+        "责任要求"
+      ],
+      "rows": [
+        [
+          "洪涝与城区积水",
+          "八大涝区、排涝与应急能力",
+          "分期申报，核工程标准与项目成熟度",
+          "建设、管护、应急同时明确"
+        ],
+        [
+          "农村供水与河湖",
+          "供水保障、河湖治理",
+          "核需求、资产与全生命周期支出",
+          "设施运行和水质监测"
+        ],
+        [
+          "农业生态",
+          "粪污、面源、秸秆污染",
+          "统筹产业工艺与治理措施",
+          "农业生产与环保责任联动"
+        ],
+        [
+          "农村生活污水",
+          "生活污水与洪涝区水环境",
+          "因地制宜，避免建成后闲置",
+          "属地维护和效果回访"
+        ]
+      ],
+      "evidence_ids": [
+        "E077",
+        "R022",
+        "R039"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "生态背景（2024年）",
+      "text": "空气优良292天、优良率85.1%；相关4个国考断面达到考核要求。有效监测天数待核。",
+      "evidence_ids": [
+        "E065",
+        "E066",
+        "E067",
+        "C012"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "工程背景与边界",
+      "text": "2025年农村公路改造214公里；水利20—50亿元为6—24个月规划估算，不是已获资金。",
+      "evidence_ids": [
+        "E076",
+        "R022"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "无灾害损失与水利标准基线；优良率分母待核。20—50亿元为跨年估算，非已获专项资金。",
+    "监测天数分母未提供",
+    "292天与全年日历天数不直接对应，需有效监测天数"
+  ],
+  "caveats": [
+    "无灾害损失与水利标准基线；优良率分母待核。20—50亿元为跨年估算，非已获专项资金。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "项目包同时写清运营维护和应急责任，不能只争取建设资金。"
+  },
+  "evidence_ids": [
+    "E065",
+    "E066",
+    "E067",
+    "E076",
+    "E077",
+    "R022",
+    "R039",
+    "C012"
+  ],
+  "required_components": [
+    "风险到项目矩阵",
+    "环境指标栏",
+    "既有工程背景",
+    "运维与分期栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "75:25",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "风险到项目矩阵",
+      "环境指标栏",
+      "既有工程背景",
+      "运维与分期栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    77,
+    91,
+    113,
+    139
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

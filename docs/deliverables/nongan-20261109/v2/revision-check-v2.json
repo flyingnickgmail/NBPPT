@@ -1,0 +1,51 @@
+{
+  "scope": "新版内容、来源、引用与密度静态核查；非PPT或视觉验收",
+  "checks": {
+    "24_pages_complete": true,
+    "all_evidence_ids_unique": true,
+    "all_page_and_component_references_resolve": true,
+    "all_new_source_line_locations_valid": true,
+    "all_pages_have_question_argument_and_transition": true,
+    "all_pages_keep_required_components": true,
+    "table_count_matches_plan": true,
+    "notes_meet_density": true,
+    "industry_target_not_pretended_approved": true,
+    "budget_page_uses_conditions_without_unapproved_amounts": true,
+    "color_and_page_authorization_reused": true,
+    "no_user_approval_fabricated": true,
+    "no_pptx_pretended_complete": true
+  },
+  "passed": true,
+  "missing_references": [],
+  "page_count": 24,
+  "evidence_count": 186,
+  "external_source_count": 7,
+  "v2_blueprints": 0,
+  "v2_pptx_generated": false,
+  "files": {
+    "农安县24页新版逐页文稿-v2.md": {
+      "bytes": 80272,
+      "sha256": "5f3d4d000a3a47645ef2d638eae3b5d15f780a8ed772216b9d9cbfb06a76b62a"
+    },
+    "revision-plan-v2.json": {
+      "bytes": 67255,
+      "sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0"
+    },
+    "evidence-v2.json": {
+      "bytes": 260190,
+      "sha256": "3cdaa19ba6a5c004675d739b56c009a0a497c28b769f6887b050d1442dfb0e1d"
+    },
+    "新版内容审阅-v2.html": {
+      "bytes": 90062,
+      "sha256": "8c3248cdd0057b0c9f31264ffd4e5ea415926961c045bed59ede6657062744e1"
+    }
+  },
+  "coherence_and_provenance_followup": {
+    "all_related_evidence_resolves": true,
+    "all_scripts_reference_v2_outline": true,
+    "all_pending_content_not_falsely_locked": true,
+    "all_pages_have_explicit_next_question": true,
+    "source2_repeated_html_not_treated_as_separate_source": true,
+    "no_blueprints_or_pptx_in_v2": true
+  }
+}

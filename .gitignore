@@ -17,7 +17,17 @@ workspace/data/runtime_settings.json
 
 # Generated Runtime Job Artifacts
 workspace/jobs/
+workspace/reports/
+workspace/report-integration/
 workspace/cdn_storage/
+workspace/data/
+workspace/logs/
+workspace/kimi-research/
+workspace/report-cross-topic/
+workspace/report-design-research/
+workspace/report-overviews/
+workspace/report_shares/
+workspace/*.log
 
 # Third-party heavy PPT template repositories (cloned on demand)
 worker/external_ppt_skills/

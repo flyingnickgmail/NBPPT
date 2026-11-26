@@ -1,0 +1,159 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 13,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "教育医疗宜优先提升可达性与服务能力，新增建设先做需求论证",
+  "subtitle": "存量规模只作背景；质量、分布和可达性需另补基线",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "教育医疗养老的供需调整",
+      "columns": [
+        "领域",
+        "已知存量",
+        "需补需求与效果",
+        "调整方向"
+      ],
+      "rows": [
+        [
+          "教育",
+          "2025年在校生86672人",
+          "学龄人口、通达性、高中生源",
+          "优化学区、高中质量、产业型职教"
+        ],
+        [
+          "医疗",
+          "403处机构、2521人卫技、4312张床位",
+          "就诊率、急救可达性、乡镇能力",
+          "医共体、急救、慢病与老年医疗"
+        ],
+        [
+          "养老社保",
+          "医保79.45万人、养老70.11万人；2个嵌入式养老中心",
+          "常住年龄结构、照护需求",
+          "城乡居家照护和服务协同"
+        ]
+      ],
+      "evidence_ids": [
+        "E056",
+        "E057",
+        "E058",
+        "E059",
+        "E060",
+        "E061",
+        "E064",
+        "R040",
+        "C006"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "调整程序",
+      "text": "人口预测与需求论证 → 听证与方案沟通 → 校车和交通可达性保障 → 效果回访。",
+      "evidence_ids": [
+        "R040"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "不能直接推导",
+      "text": "不由学生下降直接决定撤校；不以户籍人口计算参保覆盖率。",
+      "evidence_ids": [
+        "C006",
+        "R040"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "无县域就诊率、高中生源外流率和学校通达性基线；不立即据人数下降撤校，不算参保覆盖率。",
+    "不能直接定量推断老龄化率和青年外流率",
+    "未提供地域与服务质量分布"
+  ],
+  "caveats": [
+    "无县域就诊率、高中生源外流率和学校通达性基线；不立即据人数下降撤校，不算参保覆盖率。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "把资源用于提高服务效果与基本可达性，预算服从经验证需求。"
+  },
+  "evidence_ids": [
+    "E056",
+    "E057",
+    "E058",
+    "E059",
+    "E060",
+    "E061",
+    "E064",
+    "R040",
+    "C006"
+  ],
+  "required_components": [
+    "教育医疗养老矩阵",
+    "存量数字",
+    "需求缺口",
+    "调整程序栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "教育医疗养老矩阵",
+      "存量数字",
+      "需求缺口",
+      "调整程序栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    25,
+    81,
+    83,
+    85,
+    140,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

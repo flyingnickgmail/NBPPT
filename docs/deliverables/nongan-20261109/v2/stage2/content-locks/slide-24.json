@@ -1,0 +1,232 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 24,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "正式安排目标、预算和改革前，先完成关键底账核验与责任会签",
+  "subtitle": "优先补齐影响决策的事实，未知不填零，会签不代签",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "关键底账与责任",
+      "columns": [
+        "底账",
+        "建议牵头",
+        "用途/影响页",
+        "未补前边界"
+      ],
+      "rows": [
+        [
+          "完整财力、资金用途与整改",
+          "财政、审计及主管部门",
+          "新增支出与资金条件；5/21页",
+          "不算未弥补缺口或认定挪用"
+        ],
+        [
+          "企业经营、规上和服务业名录",
+          "工信、统计、税务、园区等",
+          "稳企与增长目标；6/11/20页",
+          "不认定退库原因或虚构基期"
+        ],
+        [
+          "同批次项目建设与资金",
+          "发改、经合、园区等",
+          "项目成熟与转化；9—11/19—20页",
+          "不拼假转化率或承诺收益"
+        ],
+        [
+          "电价、可靠供能与配套合同",
+          "园区、能源主体及主管部门",
+          "条件招商；9—10页",
+          "不承诺0.40元普遍直供"
+        ],
+        [
+          "生态点位、运行成本与消纳",
+          "属地、生态、农业及有关部门",
+          "运营试点；8/14/19页",
+          "不预设566处均闲置或全量托管"
+        ],
+        [
+          "人口、岗位与公共服务需求",
+          "统计、公安、教育、卫健等",
+          "设施与服务；12—13页",
+          "不由人口差推净流出或撤校"
+        ],
+        [
+          "事项权限、统计边界与来源原件",
+          "园区、审批和有关主管部门",
+          "协同改革与全篇证据；3/17/23页",
+          "不假定全部权限可下放"
+        ]
+      ],
+      "evidence_ids": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A008",
+        "N011",
+        "N012"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "核验路径",
+      "text": "主管台账与原件核实 → 同期间同口径交叉复核 → 责任部门会签 → 按正式程序形成安排。",
+      "evidence_ids": [
+        "R033",
+        "C014",
+        "A008"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "使用边界",
+      "text": "讨论稿保留未知；目标、预算、授权、采购及对外承诺须在相应依据与程序完成后确定。",
+      "evidence_ids": [
+        "W005",
+        "A002",
+        "A004",
+        "A008"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "不索取或公开无必要的内部敏感数据。",
+    "未知不填零，待核不写成已经会签。",
+    "未经确认的项目、预算和机构安排不作正式承诺。"
+  ],
+  "caveats": [
+    "内部讨论可保留未知，不要求当轮提供受保护台账；会签、授权与项目审批未完成时不冒充正式政策。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先让决定所需事实可信，再让目标、预算和改革承诺可执行。"
+  },
+  "evidence_ids": [
+    "C001",
+    "C006",
+    "C007",
+    "C008",
+    "C009",
+    "C010",
+    "C014",
+    "R033",
+    "R040",
+    "R042",
+    "E046",
+    "A001",
+    "A002",
+    "A003",
+    "A004",
+    "A008",
+    "N011",
+    "N012"
+  ],
+  "required_components": [
+    "结论标题",
+    "七项关键底账责任表",
+    "核验会签路径",
+    "正式安排边界",
+    "注释",
+    "管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "80:20",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "七项关键底账责任表",
+      "核验会签路径",
+      "正式安排边界",
+      "注释",
+      "管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    5,
+    9,
+    25,
+    38,
+    39,
+    40,
+    41,
+    63,
+    67,
+    71,
+    81,
+    83,
+    95,
+    97,
+    109,
+    140,
+    147,
+    149,
+    203,
+    209,
+    217,
+    219,
+    221,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-24.json",
+  "previous_lock_sha256": "55e4b1656228845fc9fea6cb45c5471fb867de1472ebb4daf7f937bbc8da8c7d",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-24.json",
+  "previous_content_lock_sha256": "7d99810e6504170fb52ef685fefa71723ad27f56abbbe0be14b22bf46e91d4f7",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-24.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-24.json",
+  "source_script_sha256": "a4c67d9707d6cc574517841ea6ed4fd78457e3606b5786ded447ed753eeaf91f"
+}

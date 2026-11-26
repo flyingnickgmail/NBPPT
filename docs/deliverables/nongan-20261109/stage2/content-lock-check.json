@@ -1,0 +1,225 @@
+{
+  "type": "内容锁定文档静态核查，非视觉验收或PPT测试",
+  "passed": true,
+  "pages": [
+    {
+      "slide": 1,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 2,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 3,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 4,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 5,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 6,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 7,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 8,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 9,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 10,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 11,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 12,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 13,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 14,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 15,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 16,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 17,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 18,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 19,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 20,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 21,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 22,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 23,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    },
+    {
+      "slide": 24,
+      "hash_matches": true,
+      "evidence_resolves": true,
+      "fields_complete": true,
+      "table_count_matches": true,
+      "notes_meet_density": true,
+      "locked": true
+    }
+  ],
+  "sample_visibility_confirmation": false,
+  "blueprints_generated": 0,
+  "pptx_generated": false
+}

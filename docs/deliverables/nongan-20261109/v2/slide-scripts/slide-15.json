@@ -1,0 +1,168 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 15,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "文旅宜以差异化产品带动消费，重资产扩张前先补齐运营证据",
+  "subtitle": "先补消费与运营数据，再决定新增配套投入",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "资源到产品的转化方向",
+      "columns": [
+        "资源",
+        "候选产品",
+        "先核验的运营结果"
+      ],
+      "rows": [
+        [
+          "黄龙府、辽塔、黄龙戏",
+          "文化体验与城市辨识度",
+          "体验消费与停留"
+        ],
+        [
+          "波罗湖湿地",
+          "生态、观鸟",
+          "生态承载与活动效果"
+        ],
+        [
+          "农业资源",
+          "农耕研学、乡村休闲",
+          "付费需求、复购与季节性"
+        ],
+        [
+          "太平池等",
+          "度假、户外、冰雪体验",
+          "过夜、消费与配套利用"
+        ]
+      ],
+      "evidence_ids": [
+        "E080",
+        "R038"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "历史数据范围待核",
+      "text": "材料列2024年游客75万人次、旅游收入1885万元；两者统计边界未明，不相除计算客单价。",
+      "evidence_ids": [
+        "E068",
+        "E069",
+        "C013"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "投入定位",
+      "text": "文旅作为消费与城市品牌抓手；避免同质化、重资产和过度依赖门票。",
+      "evidence_ids": [
+        "R038",
+        "R009",
+        "I005"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "游客与收入的统计范围未统一，不相除计算全县客单价。",
+    "不将“人均28元→300元”当作既定目标或市场预测。",
+    "文化湿地产品方向不保证收入和投资回报。"
+  ],
+  "caveats": [
+    "客流、旅游收入和过夜消费统计边界未统一，不能推断客单价弱或承诺跃升幅度。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先核产品、付费需求与运营结果，再决定配套投入和促消费措施。"
+  },
+  "evidence_ids": [
+    "E068",
+    "E069",
+    "E080",
+    "I005",
+    "R038",
+    "R009",
+    "C013",
+    "N017"
+  ],
+  "required_components": [
+    "资源产品矩阵",
+    "运营字段栏",
+    "历史数字边界",
+    "投入约束栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "资源产品矩阵",
+      "运营字段栏",
+      "历史数字边界",
+      "投入约束栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "缺运营数据，采用材料给出的产品结构和待核条件，不用大图装饰或编造趋势填页。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    87,
+    89,
+    122,
+    124
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-15.json",
+  "previous_lock_sha256": "d51f66f5e09499d049f6c76b8ac4f6f32ab67b5b84ac5be20beabeb97f35cf27",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-15.json",
+  "previous_content_lock_sha256": "eeec36f247e2368477919718d03f69e5a84aaf7fe22879b220d2a3baa878c32b",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-15.png"
+}

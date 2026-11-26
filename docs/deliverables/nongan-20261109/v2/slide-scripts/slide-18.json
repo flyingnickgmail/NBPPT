@@ -1,0 +1,196 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 18,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "首月同步核财力、访企业、查风险，先交付可信底账与责任清单",
+  "subtitle": "核账、走访与风险排查并行；以相对到任日组织任务",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "首月行动与交付",
+      "columns": [
+        "时间/任务",
+        "建议协同",
+        "交付物",
+        "验收"
+      ],
+      "rows": [
+        [
+          "首周：财力与到期责任",
+          "财政、审计、相关部门",
+          "财力、专项用途和未决事项",
+          "来源、用途、责任可核"
+        ],
+        [
+          "首周至首月：重点企业与项目",
+          "工信、发改、经合、园区",
+          "经营问题与项目条件清单",
+          "事实、责任与下一节点"
+        ],
+        [
+          "第2—4周：全域与重点点位",
+          "属地、生态、水利、民生部门",
+          "现行边界、设施运行与高频问题",
+          "现场、台账与回访交叉"
+        ],
+        [
+          "至30天：三账与包保",
+          "县级统筹及牵头部门",
+          "三本总账、风险包保和协同清单",
+          "谁办、何时办、凭什么验收"
+        ]
+      ],
+      "evidence_ids": [
+        "A006",
+        "R033",
+        "N006",
+        "N007",
+        "A003",
+        "A004"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "三类核查",
+      "text": "完整财力与资金用途；存量经营与项目条件；设施运行、历史问题及民生风险。",
+      "evidence_ids": [
+        "A002",
+        "A003",
+        "A006"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "排程边界",
+      "text": "相对到任日安排；季节性风险随实际到任时点校准，走访范围以现行管理边界为准。",
+      "evidence_ids": [
+        "C003",
+        "N012",
+        "A006"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "不把首月摸底等同全部问题已解决。",
+    "旧稿走访数量和费用区间不是本版获批任务或预算。",
+    "重大事项形成包保、责任和处置时间表，未核事实保持待定。"
+  ],
+  "caveats": [
+    "到任日期未给，按相对日程并依据采暖期、汛期等调整风险项；范围与走访规模由统一底账核定。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "首月完成可靠事实与责任，不以走访数量或活动声量代替解决问题。"
+  },
+  "evidence_ids": [
+    "R011",
+    "R012",
+    "R033",
+    "C003",
+    "C006",
+    "C007",
+    "C008",
+    "C010",
+    "C011",
+    "A002",
+    "A003",
+    "A004",
+    "A006",
+    "N006",
+    "N007"
+  ],
+  "required_components": [
+    "结论标题",
+    "首月相对时间轴",
+    "四行行动验收表",
+    "三类核查侧栏",
+    "包保与未决事项",
+    "注释与管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "首月相对时间轴",
+      "四行行动验收表",
+      "三类核查侧栏",
+      "包保与未决事项",
+      "注释与管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    25,
+    41,
+    63,
+    67,
+    71,
+    99,
+    109,
+    134,
+    147,
+    149,
+    161,
+    203,
+    205,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-18.json",
+  "previous_lock_sha256": "8bc8d5d1517bc2276592cbb40f40dcd031aa4608417bd567e3b4f793ac291eb7",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-18.json",
+  "previous_content_lock_sha256": "0d217290cf0984b606575a7274dab70ea164d690d5aa27766115a96271d15c13",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-18.png"
+}

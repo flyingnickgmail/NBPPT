@@ -1,0 +1,29 @@
+{
+  "slide": 5,
+  "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/prompts/slide-05.txt",
+  "prompt": "提示词执行元数据（不得出现在画面中）：target_language=zh-CN；language_source=source_material；effective_language=zh-CN；language_overrides=[]。\n生成一张完整、独立的16:9横向演示文稿设计蓝图（不是拼图），1920×1080构图。页面05/24，中文政府内部研判汇报，高信息密度、克制、专业、清晰的咨询报告完成度。所有可见文字为简体中文，GDP等必要指标按下面真实内容使用，不出现执行元数据。\n\n固定视觉系统：CyberPPT风格4“象牙白 + 深蓝强调”。连续纸面底色#F7F6F0；标题#101820，正文#303030，次级#6F7275；细线#C9CDD1；唯一主要强调色#12355B，浅色支撑#E8EDF2与#F0F1EE。不要整页深色背景、霓虹、玻璃、厚阴影、大白卡片、海报化排版、政府国徽、公章、虚构Logo、人物或无关照片。不是低保真线框图，不是网页仪表盘。用精确的图表、表格、分隔线和版面层级建立高质量视觉。\n\n网格：12栏，左右安全边距80px，栏间距24px，8px间距节奏。内容页页眉在y40—86，结论标题y112—228允许两行；主内容y280—880；管理含义条y920—1000；页脚y1030—1056。主图区/侧栏比例70:30，信息区4个，表格1个、注释至少3条、图例0个、微图0个。封面按低密度例外：只主标题、副标题、制稿日期/讨论稿语境，不放关键数字卡片和图表。\n\n字体气质：苹方/思源黑体；封面38pt、内容页结论25pt、模块12pt、正文与表格完整句10.5pt、图表标注10pt、刻度8.5pt、来源7.5pt。高密度靠有效分区与精练内容，不靠极小字号。大数字24pt。重要数字、图表标签、来源、页码、管理含义都应清晰，不与线条、节点或容器边界相撞。\n\n本页角色：矛盾。\n本页论证：收入11.31→8.40→6.95亿元与支出96.29→79.80→98.24亿元分区呈现；只观察本级收入与支出量级，不算财政缺口。配套税源核查、资产盘活、支出绩效与新增投资承受评估四项动作。\n图表/关系表达：收入与支出两幅三年同类柱图，各有单位和明确量尺；右侧财政动作清单；收入/支出示意比仅用小表附口径警示。\n不可缺组件：收入趋势；支出趋势；示意比小表；财政四动作；口径警示；管理含义条；来源脚注\n\n以下是本页锁定的真实内容（将其呈现在画面中；不要显示JSON字段名、语言字段、文件路径、哈希等执行信息；不得自行新增统计数字、排名、转化率、承诺预算或推测事实）：\n{\n  \"title\": \"地方级预算收入两年下降近四成，新增投资应先核财力与承受能力\",\n  \"subtitle\": \"只观察收支量级，不将二者相减作为财政缺口\",\n  \"context\": \"内部研究讨论稿\",\n  \"charts\": [\n    {\n      \"title\": \"地方级一般公共预算收入\",\n      \"type\": \"column\",\n      \"periods\": [\n        2023,\n        2024,\n        2025\n      ],\n      \"unit\": \"亿元\",\n      \"series\": [\n        {\n          \"label\": \"地方级预算收入\",\n          \"values\": [\n            11.31,\n            8.4,\n            6.95\n          ]\n        }\n      ],\n      \"evidence_ids\": [\n        \"E016\",\n        \"E017\",\n        \"E018\"\n      ]\n    },\n    {\n      \"title\": \"一般公共预算支出\",\n      \"type\": \"column\",\n      \"periods\": [\n        2023,\n        2024,\n        2025\n      ],\n      \"unit\": \"亿元\",\n      \"series\": [\n        {\n          \"label\": \"一般公共预算支出\",\n          \"values\": [\n            96.29,\n            79.8,\n            98.24\n          ]\n        }\n      ],\n      \"evidence_ids\": [\n        \"E019\",\n        \"E020\",\n        \"E021\"\n      ]\n    }\n  ],\n  \"tables\": [\n    {\n      \"title\": \"收入/支出示意比（非财政自给率）\",\n      \"columns\": [\n        \"年份\",\n        \"示意比\"\n      ],\n      \"rows\": [\n        [\n          \"2023\",\n          \"11.7%\"\n        ],\n        [\n          \"2024\",\n          \"10.5%\"\n        ],\n        [\n          \"2025\",\n          \"7.1%\"\n        ]\n      ],\n      \"evidence_ids\": [\n        \"D002\",\n        \"D003\",\n        \"D004\"\n      ],\n      \"body_typography_role\": \"T7\"\n    }\n  ],\n  \"kpis\": [],\n  \"text_blocks\": [\n    {\n      \"title\": \"财政四项动作\",\n      \"text\": \"核查税源；盘活资产；改善支出绩效；新增政府投资先评估承受能力。\",\n      \"evidence_ids\": [\n        \"R017\"\n      ],\n      \"body_typography_role\": \"T7\"\n    },\n    {\n      \"title\": \"复算说明\",\n      \"text\": \"按展示值复算，收入两年下降约38.5%；原文约38.6%的精度差异保留。\",\n      \"evidence_ids\": [\n        \"D001\",\n        \"C017\"\n      ],\n      \"body_typography_role\": \"T7\"\n    }\n  ],\n  \"annotations\": [\n    \"债务和转移支付缺失；示意比7.1%不是规范财政自给率。按展示值复算降幅约38.5%，原文写约38.6%，均保留并注明精度差异原因未知；收入下降原因未查清。\",\n    \"不等同全口径可用财力\",\n    \"同上\"\n  ],\n  \"so_what\": {\n    \"label\": \"管理含义\",\n    \"text\": \"产业项目先证明资金来源与财政承受能力，保护基本民生财力。\"\n  },\n  \"source_footer\": \"据用户提供研究稿；原始来源待核验\"\n}\n\n页眉文字：农安县研判与上任实施方案；页码05，深蓝小页码块。来源区域使用锁定的来源短句，并保留证据标签：E016、E017、E018、E019、E020、E021、D001、D002、D003、D004、I002、R017、C007、C017\n未知用“未提供/待核验”，不用0；建议目标和估算必须标示建议/估算。不要复制风格样张中的3C行业内容。16页的五件重点工作与五项不做是两组独立清单，不能画成材料未支持的一一因果对应。\n",
+  "target_language": "zh-CN",
+  "language_source": "source_material",
+  "effective_language": "zh-CN",
+  "language_overrides": [],
+  "selected_style_id": 4,
+  "content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-05.json",
+  "content_lock_sha256": "767013c1e837f015824fbbb7099e2253e9b8b42d67efcc5c8000d4624982dbd2",
+  "generation_status": "generated",
+  "blueprint_user_confirmed": false,
+  "sample_visibility_confirmed": true,
+  "imagegen_output_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-05.png",
+  "imagegen_generation_id": "exec-82be2d63-9107-4cfd-9ca3-2ba31f14c89a",
+  "imagegen_source_path": "/Users/wangliang/.codex/generated_images/01a1bf58-1c45-72b3-b658-2c24088a5453/exec-82be2d63-9107-4cfd-9ca3-2ba31f14c89a.png",
+  "imagegen_prompt": "编辑这张已生成的16:9中文政府汇报设计蓝图。继续锁定CyberPPT风格4“象牙白+深蓝强调”，底色#F7F6F0，深蓝#12355B。只执行以下局部修正，保留整页已有的高密度布局、所有图表、表格、标题与管理含义，不增加新事实，不重设计，不输出执行元数据：\n只修改口径警示区域第3条“同上。”，替换为“债务与转移支付底账未提供，不能计算债务规模或财政缺口。”不要改任何图表值与布局。",
+  "selected_style_name": "象牙白 + 深蓝强调",
+  "user_confirmed": false,
+  "revisions": [
+    {
+      "reason": "只修改口径警示区域第3条“同上。”，替换为“债务与转移支付底账未提供，不能计算债务规模或财政缺口。”不要改任何图表值与布局。",
+      "prompt": "编辑这张已生成的16:9中文政府汇报设计蓝图。继续锁定CyberPPT风格4“象牙白+深蓝强调”，底色#F7F6F0，深蓝#12355B。只执行以下局部修正，保留整页已有的高密度布局、所有图表、表格、标题与管理含义，不增加新事实，不重设计，不输出执行元数据：\n只修改口径警示区域第3条“同上。”，替换为“债务与转移支付底账未提供，不能计算债务规模或财政缺口。”不要改任何图表值与布局。",
+      "input_blueprint": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-05.png",
+      "source_image": "/Users/wangliang/.codex/generated_images/01a1bf58-1c45-72b3-b658-2c24088a5453/exec-82be2d63-9107-4cfd-9ca3-2ba31f14c89a.png"
+    }
+  ]
+}

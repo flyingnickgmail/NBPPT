@@ -1,0 +1,154 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 8,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "三条加工主链可由冷链贯通，招商应逐链明确产品与承接环节",
+  "subtitle": "三条加工主链＋跨链冷链支撑；完整保留材料四类方向",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "加工价值链与核验点",
+      "columns": [
+        "主链",
+        "原料与现有基础",
+        "候选加工环节/产品",
+        "落地核验点"
+      ],
+      "rows": [
+        [
+          "玉米及鲜食玉米",
+          "玉米、鲜食玉米",
+          "速冻、真空包装、淀粉糖、饲料等",
+          "订单、工艺、能耗环保"
+        ],
+        [
+          "生猪肉牛",
+          "生猪、肉牛",
+          "屠宰分割、熟食、副产品利用",
+          "检疫、环保、产能与订单"
+        ],
+        [
+          "特色果蔬调味品",
+          "三辣、珠葱等",
+          "复合调味料、方便食品",
+          "产品标准、订单与产销组织"
+        ]
+      ],
+      "evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "跨链支撑",
+      "text": "绿色食品冷链、物流和产销组织贯通三条加工主链。",
+      "evidence_ids": [
+        "R006",
+        "C005"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "政策接口",
+      "text": "长春到2028年规上农产品加工产值目标突破1000亿元；县域引进实施超亿元农业项目5个以上。前者是市级目标。",
+      "evidence_ids": [
+        "E081",
+        "E082"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "三链一底座是本次制作者重组建议，待确认；1000亿元是长春市2028政策目标，不是农安实际或县级目标。",
+    "以粮食安全为前提；没有增加值目标基线",
+    "候选加工环节，不代表在建项目；需市场订单核查"
+  ],
+  "caveats": [
+    "三链一底座是本次制作者重组建议，待确认；1000亿元是长春市2028政策目标，不是农安实际或县级目标。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "一链一方案以真实订单、环保和建设条件作为项目入口。"
+  },
+  "evidence_ids": [
+    "R002",
+    "R003",
+    "R004",
+    "R005",
+    "R006",
+    "E081",
+    "E082",
+    "C005"
+  ],
+  "required_components": [
+    "三链价值矩阵",
+    "冷链支撑带",
+    "市县政策区分栏",
+    "核验点标签",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "78:22",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "三链价值矩阵",
+      "冷链支撑带",
+      "市县政策区分栏",
+      "核验点标签",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    11,
+    63,
+    89,
+    119,
+    136,
+    147,
+    405
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

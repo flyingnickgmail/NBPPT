@@ -1,0 +1,191 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 14,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "粪污治理要核实点位运行和处理消纳，再与水利韧性统筹投入",
+  "subtitle": "已销号、新问题和待核设施分别建账，不用笼统风险判断代替核查",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "运行与工程责任",
+      "columns": [
+        "对象",
+        "先核事实",
+        "试点或治理动作",
+        "验收证据"
+      ],
+      "rows": [
+        [
+          "粪污收运处理",
+          "点位、实际运行、成本和消纳需求",
+          "合规选择试点和运营方式",
+          "收运处理、消纳、付费与运行记录"
+        ],
+        [
+          "水利与排涝",
+          "风险点、标准、工程成熟度",
+          "按需求分期安排",
+          "建设、维护与应急责任"
+        ],
+        [
+          "农村供水和河湖",
+          "设施、排口及水质问题",
+          "因地制宜治理",
+          "运行、水质和复发记录"
+        ],
+        [
+          "农业与生活污染",
+          "粪污、面源、秸秆和生活污水",
+          "生产与治理协同",
+          "日常检查和效果回访"
+        ]
+      ],
+      "evidence_ids": [
+        "R039",
+        "N004",
+        "W002",
+        "W003",
+        "A003"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "运营闭环",
+      "text": "收集 → 转运 → 处理 → 消纳 → 费用结算 → 持续运行与监测。逐环节核对象、成本和责任。",
+      "evidence_ids": [
+        "N004",
+        "A003"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "证据时间线",
+      "text": "官方披露过历史闲置问题整治；2026年又有辖区养殖场违法排污个案。分别核销号、运行与复发。",
+      "evidence_ids": [
+        "W002",
+        "W003"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "合规条件",
+      "text": "按适用制度择选运营方，以质量、成本和处理效果验收，不指定企业与本地采购。",
+      "evidence_ids": [
+        "W005",
+        "A003"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "个案不能推断全县设施普遍闲置或全部旧整改失效。",
+    "566处与全量托管目标未核，不设为本版承诺。",
+    "水利建设与设施日常运营分别核资金、维护和效果。"
+  ],
+  "caveats": [
+    "566处数量、闲置比例及约谈具体指控未核原件；不存在指定某企业、定向采购本地肥或预设全县100%托管的前提。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "用持续运行、合规消纳与污染复发结果检验治理，先试点再决定推广规模。"
+  },
+  "evidence_ids": [
+    "E065",
+    "E066",
+    "E067",
+    "E076",
+    "E077",
+    "R022",
+    "R039",
+    "C012",
+    "W002",
+    "W003",
+    "W005",
+    "N004",
+    "N013",
+    "A003"
+  ],
+  "required_components": [
+    "结论标题",
+    "六环节运营链",
+    "历史整改与新个案证据栏",
+    "四行工程与运营责任表",
+    "合规条件",
+    "注释与管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "六环节运营链",
+      "历史整改与新个案证据栏",
+      "四行工程与运营责任表",
+      "合规条件",
+      "注释与管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    77,
+    91,
+    113,
+    139
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-14.json",
+  "previous_lock_sha256": "108b7a16e39e71bbb6f0b4f57b662a26c092f0ade098a4a42afff3c8d6f9eb3b",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-14.json",
+  "previous_content_lock_sha256": "fa8a5fab309e3b836cffc8c201be2e14f629a88224e17c28169ddee7f39376c5",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-14.png"
+}

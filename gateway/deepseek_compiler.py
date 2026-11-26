@@ -143,10 +143,11 @@ Respond with ONLY a valid raw JSON object (no markdown fences) matching this exa
   "slide_outline": [
     {
       "slide_num": 1,
-      "page_type": "executive-message | evidence-infographic | architecture-diagram | roadmap",
+      "page_type": "cover-hero | executive-summary | data-chart-split | architecture-layers | comparison-matrix | phased-roadmap",
       "kicker": "01 核心主张",
-      "action_title_cn": "12~20字结论先行大标题（直接写结论，不要写空洞名词）",
-      "subtitle_cn": "15~28字副标题或核心论据说明",
+      "action_title_cn": "12~20字结论先行大标题（直接亮判断与核心数字，禁空洞名词）",
+      "subtitle_cn": "15~28字副标题或核心业务抓手说明",
+      "visual_spec_cn": "给绘图引擎的具体构图与图表形态指令（如：左侧62%横向对比柱图标出3项漏损金额，右侧38%列3条行动建议）",
       "cards": [
         {
           "header_cn": "4~8字模块标题（如：2026 Q1 准备期 / 智能寻源降本）",
@@ -195,19 +196,54 @@ def _extract_json_dict(raw_text: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+LAYOUT_BLUEPRINTS = {
+    "cover-hero": (
+        "Asymmetric editorial title slide with 45% open negative space on left/bottom; "
+        "bold large Chinese headline top-left anchored by one thick accent vertical rule, "
+        "and 2-3 high-contrast focal KPI stat callouts cleanly aligned on the right third."
+    ),
+    "executive-summary": (
+        "Executive synthesis grid: top 1-line full-width conclusion takeaway bar with hairline divider, "
+        "followed by 3 balanced vertical strategic pillars featuring oversized primary KPI numerals above compact concise text."
+    ),
+    "data-chart-split": (
+        "Asymmetric 62/38 split boardroom chart slide: LEFT 62% renders a crisp, flat data visualization or scaled comparison chart/flow "
+        "(direct data labels inside SVG/bars, clean axes, no cluttered gridlines); RIGHT 38% stacks 2-3 restrained insight cards explaining business impact."
+    ),
+    "architecture-layers": (
+        "3-tier horizontal enterprise architecture stack with clear directional data-flow arrows between top Touchpoints, "
+        "middle Core Intelligent Engine, and bottom Data Foundation layers, plus a thin vertical governance rail on the far right."
+    ),
+    "comparison-matrix": (
+        "High-clarity consulting comparison matrix / structured table with column headers, crisp thin cell rules, "
+        "strong contrast highlighting on the recommended/target column, and restrained check/delta callouts."
+    ),
+    "phased-roadmap": (
+        "Horizontal swimlane Gantt/milestone roadmap organized left-to-right across Phase 1 -> Phase 2 -> Phase 3, "
+        "showing crisp milestone bars, ownership tags, and an acceptance-criteria gate strip along the bottom."
+    ),
+}
+LAYOUT_ALIASES = {
+    "executive-message": "executive-summary",
+    "evidence-infographic": "data-chart-split",
+    "architecture-diagram": "architecture-layers",
+    "roadmap": "phased-roadmap",
+}
+
+
 def _build_slide_image_prompt(
     slide: Dict[str, Any],
     slide_idx: int,
     total_slides: int,
     palette: Dict[str, Any],
 ) -> str:
-    """
-    Build the exact `Use case: infographic-diagram` prompt for Codex's built-in `image_gen` tool,
-    modeled directly after the user's proven `~/.codex/skills/client-ci-ppt-image-deck` prompts.
-    """
+    """Build layout-specific McKinsey/Swiss editorial prompts for Codex `image_gen` (6 distinct slide compositions)."""
     title = slide.get("action_title_cn", f"核心战略模块 0{slide_idx}")
     subtitle = slide.get("subtitle_cn", "")
-    page_type = slide.get("page_type", "executive-message")
+    raw_type = (slide.get("page_type") or "executive-summary").strip().lower()
+    page_type = LAYOUT_ALIASES.get(raw_type, raw_type if raw_type in LAYOUT_BLUEPRINTS else "executive-summary")
+    layout_directive = LAYOUT_BLUEPRINTS[page_type]
+    visual_spec = (slide.get("visual_spec_cn") or "").strip()
     kicker = slide.get("kicker", f"0{slide_idx} 核心模块")
     brand = palette.get("brand_lockup", "用友 yonyou")
     ci_style = palette.get("ci_style_prompt", VISUAL_PALETTES["yonyou-ci-bg"]["ci_style_prompt"])
@@ -220,31 +256,31 @@ def _build_slide_image_prompt(
             hdr = c.get("header_cn", f"核心模块 {i}")
             met = c.get("metric_cn", "")
             items = "；".join(c.get("items_cn", [])[:2])
-            card_lines.append(f"Column/Card {i}: header '{hdr}', highlight '{met}', points '{items}'")
+            card_lines.append(f"Module {i}: heading '{hdr}', metric '{met}', copy '{items}'")
     else:
         for i, b in enumerate(bullets[:4], 1):
             parts = b.split("：", 1) if "：" in b else [f"要点 0{i}", b]
-            card_lines.append(f"Column/Card {i}: header '{parts[0][:10]}', body '{parts[-1][:24]}'")
+            card_lines.append(f"Module {i}: heading '{parts[0][:10]}', body '{parts[-1][:24]}'")
 
     flow_items = slide.get("bottom_flow_cn") or ["数据采集与底座", "AI智能决策引擎", "业务降本增效闭环"]
     flow_str = " -> ".join(flow_items[:4])
     footnote = slide.get("footnote_cn") or "规划指标基于业务基线测算，实际推进以合规口径与阶段验收为准"
+    visual_line = f"\nCustom visual diagram detail: {visual_spec}" if visual_spec else ""
 
     return (
-        f"Use case: infographic-diagram\n"
-        f"Asset type: one 16:9 Chinese management consulting PowerPoint slide, high resolution 1672x941, landscape. "
-        f"Render a complete flat slide edge-to-edge, not a photographed screen.\n"
-        f"Consistent design: {ci_style}\n"
-        f"Primary request: Generate slide P{slide_idx:02d} of a coherent {total_slides}-slide executive deck ({page_type}).\n"
-        f"Top-left title (verbatim Simplified Chinese): \"{title}\"\n"
+        f"Use case: consulting-editorial-slide\n"
+        f"Asset type: one 16:9 Chinese management consulting PowerPoint slide, high resolution 1672x941, landscape edge-to-edge flat layout.\n"
+        f"Consistent CI style: {ci_style}\n"
+        f"Specific layout composition ({page_type}, slide {slide_idx}/{total_slides}): {layout_directive}{visual_line}\n"
+        f"Top-left headline (verbatim Simplified Chinese): \"{title}\"\n"
         f"Subtitle: \"{subtitle}\"\n"
         f"Top-right small text lockup: \"{brand}\"\n"
-        f"Main content columns/cards ({len(card_lines)} aligned vertical cards with thin borders and red/blue top header bars):\n"
+        f"Structured content elements ({len(card_lines)} modules aligned strictly to the {page_type} composition):\n"
         + "\n".join(f"  - {cl}" for cl in card_lines)
-        + f"\nBottom horizontal process bar with arrows: {flow_str}\n"
-        f"Footer left: \"{kicker}\" | Footer note: \"{footnote}\" | Footer right: \"P{slide_idx:02d}\"\n"
-        f"Constraints: Flat consulting layout, precise aligned columns, ample whitespace, rigorous hierarchy. "
-        f"All Simplified Chinese text must be large, sharp, and verbatim. No 3D, no photos, no cartoon icons, no watermarks."
+        + f"\nBottom synthesis ribbon: {flow_str}\n"
+        f"Footer: \"{kicker}\" | \"{footnote}\" | \"P{slide_idx:02d}\"\n"
+        f"Anti-AI-slop rules: Swiss/McKinsey typographic hierarchy, >=30% clean negative space, max 2 accent tones plus neutral ink/paper/hairline rules, "
+        f"large razor-sharp legible Simplified Chinese characters only. NO generic gradient blobs, NO purple glow, NO 3D, NO stock photos, NO decorative emojis."
     )
 
 
@@ -318,9 +354,9 @@ def _build_codex_direct_prompt(spec: Dict[str, Any]) -> str:
 
     return (
         f"You are executing a non-interactive pure-image PPT generation job.\n"
-        f"Do NOT ask any clarifying questions. Do NOT run any shell/bash commands or inspect directories.\n"
+        f"Do NOT ask any clarifying questions. Use shell commands only to copy the images generated for THIS job.\n"
         f"Your ONLY task is to call your built-in `image_gen` tool once for each of the {total} slides below (in order from SLIDE 1 to SLIDE {total}) to render high-resolution 16:9 consulting slide images.\n"
-        f"As soon as all {total} slide images have been generated via `image_gen`, immediately reply with `CODEX_IMAGES_DONE`.\n\n"
+        f"Copy each generated image to ./staging/assets/slide_preview_N.png (N starts at 1). Never collect images from other jobs. After all copies are complete, reply with `CODEX_IMAGES_DONE`.\n\n"
         + "\n\n".join(per_slide_blocks)
     )
 
@@ -479,6 +515,7 @@ def _build_local_structured_spec(cn_prompt: str, task_type: str, extra_params: D
         },
         "visual_style": tpl_id,
         "slide_count": slide_count,
+        "requested_slide_count": max(0, raw_slide_count),
         "slide_count_mode": slide_count_mode,
         "video_duration_sec": duration,
         "video_aspect_ratio": aspect_ratio,
@@ -535,9 +572,96 @@ def _build_local_structured_spec(cn_prompt: str, task_type: str, extra_params: D
     return _enrich_spec_with_prompts(spec)
 
 
-async def _reason_with_codex_cli(codex_bin: str, user_payload: str, proxy_url: str = "") -> Optional[Dict[str, Any]]:
+async def _reason_with_glm_cli(glm_bin: str, user_payload: str) -> Optional[Dict[str, Any]]:
+    """Invoke local logged-in Zhipu GLM-5.4 CLI (`glm-run`) for fast high-craft Chinese PPT outline planning."""
+    env = os.environ.copy()
+    for private_name in ("NBPPT_ADMIN_API_KEY", "OVERSEAS_WORKER_SECRET"):
+        env.pop(private_name, None)
+
+    glm_model = os.getenv("GLM_MODEL", "GLM-5.4").strip() or "GLM-5.4"
+    prompt = (
+        f"{MASTER_AGENT_SYSTEM_PROMPT}\n"
+        f"IMPORTANT: Do NOT run any shell commands or tools. Respond immediately with the raw JSON object only.\n\n{user_payload}"
+    )
+    proc = await asyncio.create_subprocess_exec(
+        glm_bin,
+        "-m",
+        glm_model,
+        "-p",
+        prompt,
+        "--mode",
+        "plan",
+        "--disallowed-tools",
+        "Bash,Edit,Write,Read,Glob,Grep,WebSearch,Task",
+        "--cwd",
+        "/tmp",
+        stdin=asyncio.subprocess.DEVNULL,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+        env=env,
+    )
+    stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=180.0)
+    if proc.returncode != 0:
+        return None
+    return _extract_json_dict(stdout.decode("utf-8", errors="ignore"))
+
+
+async def _reason_with_agy_cli(agy_bin: str, user_payload: str, proxy_url: str = "") -> Optional[Dict[str, Any]]:
+    """Invoke local logged-in Google Antigravity CLI (`agy --print`) for zero-API outline planning."""
+    env = os.environ.copy()
+    for private_name in ("NBPPT_ADMIN_API_KEY", "OVERSEAS_WORKER_SECRET"):
+        env.pop(private_name, None)
+    if proxy_url:
+        env["HTTP_PROXY"] = proxy_url
+        env["HTTPS_PROXY"] = proxy_url
+        env["ALL_PROXY"] = proxy_url
+
+    prompt = (
+        f"{MASTER_AGENT_SYSTEM_PROMPT}\n"
+        f"IMPORTANT: Do NOT run any shell commands or tools. Respond immediately with the raw JSON object only.\n\n{user_payload}"
+    )
+    safe_prompt = prompt if not prompt.startswith("-") else ("\n" + prompt)
+    proc = await asyncio.create_subprocess_exec(
+        agy_bin,
+        "--output-format",
+        "json",
+        "--disable-slash-commands",
+        "--sandbox",
+        "--print",
+        safe_prompt,
+        cwd="/tmp",
+        stdin=asyncio.subprocess.DEVNULL,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+        env=env,
+    )
+    stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=120.0)
+    if proc.returncode != 0:
+        return None
+    raw = stdout.decode("utf-8", errors="ignore")
+    try:
+        envelope = json.loads(raw)
+        if isinstance(envelope, dict):
+            for key in ("structured_output", "result", "response", "text", "content"):
+                val = envelope.get(key)
+                if isinstance(val, dict):
+                    return val
+                if isinstance(val, str):
+                    parsed = _extract_json_dict(val)
+                    if parsed:
+                        return parsed
+    except Exception:
+        pass
+    return _extract_json_dict(raw)
+
+
+async def _reason_with_codex_cli(
+    codex_bin: str, user_payload: str, proxy_url: str = "", codex_model: str = "gpt-6.2-sol"
+) -> Optional[Dict[str, Any]]:
     """Invoke the user's logged-in Codex CLI (`codex exec --ignore-user-config`) for fast outline planning."""
     env = os.environ.copy()
+    for private_name in ("NBPPT_ADMIN_API_KEY", "OVERSEAS_WORKER_SECRET"):
+        env.pop(private_name, None)
     if proxy_url:
         env["HTTP_PROXY"] = proxy_url
         env["HTTPS_PROXY"] = proxy_url
@@ -552,7 +676,7 @@ async def _reason_with_codex_cli(codex_bin: str, user_payload: str, proxy_url: s
         "exec",
         "--ignore-user-config",
         "-m",
-        "gpt-6-astra",
+        codex_model or "gpt-6.2-sol",
         "-c",
         'model_reasoning_effort="low"',
         "--skip-git-repo-check",
@@ -563,7 +687,7 @@ async def _reason_with_codex_cli(codex_bin: str, user_payload: str, proxy_url: s
         stderr=asyncio.subprocess.PIPE,
         env=env,
     )
-    stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=55.0)
+    stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=120.0)
     if proc.returncode != 0:
         return None
     return _extract_json_dict(stdout.decode("utf-8", errors="ignore"))
@@ -662,6 +786,11 @@ async def compile_cn_request_to_english_spec(
     codex_bin = local_cli.get("codex_bin", "")
     codex_logged_in = local_cli.get("codex_logged_in", False)
     codex_model = local_cli.get("codex_model", "gpt-6-astra")
+    agy_bin = local_cli.get("agy_bin", "")
+    agy_installed = local_cli.get("agy_installed", False)
+    glm_bin = local_cli.get("glm_bin", "")
+    glm_installed = local_cli.get("glm_installed", False)
+    glm_model = local_cli.get("glm_model", "GLM-5.4")
 
     ds_key = settings.get("deepseek_api_key", "").strip()
     ds_url = settings.get("deepseek_base_url", "https://api.deepseek.com").rstrip("/")
@@ -689,10 +818,30 @@ async def compile_cn_request_to_english_spec(
 
     errors: List[str] = []
 
-    # 1. If user explicitly asked for Codex as planner
+    # 1a-glm. GLM-5.4 Chinese editorial planner when explicitly requested
+    if engine_pref == "glm_login" and glm_bin and glm_installed:
+        try:
+            llm_spec = await _reason_with_glm_cli(glm_bin, user_payload)
+            if llm_spec:
+                return _merge_llm_spec(base_spec, llm_spec, f"GLM 中文策划主编 ({glm_model})")
+        except Exception as e:
+            errors.append(f"glm: {type(e).__name__}")
+
+    # 1a. Google Antigravity (`agy`) subscription planner when explicitly requested
+    if engine_pref in ("agy_login", "google") and agy_bin and agy_installed:
+        try:
+            llm_spec = await _reason_with_agy_cli(agy_bin, user_payload, proxy_url=proxy_url)
+            if llm_spec:
+                return _merge_llm_spec(base_spec, llm_spec, "Google Antigravity Planner (agy)")
+        except Exception as e:
+            errors.append(f"agy: {type(e).__name__}")
+
+    # 1b. If user explicitly asked for Codex as planner
     if engine_pref == "codex_login" and codex_bin and codex_logged_in:
         try:
-            llm_spec = await _reason_with_codex_cli(codex_bin, user_payload, proxy_url=proxy_url)
+            llm_spec = await _reason_with_codex_cli(
+                codex_bin, user_payload, proxy_url=proxy_url, codex_model=codex_model
+            )
             if llm_spec:
                 return _merge_llm_spec(
                     base_spec,
@@ -701,6 +850,15 @@ async def compile_cn_request_to_english_spec(
                 )
         except Exception as e:
             errors.append(f"Codex: {type(e).__name__}")
+
+    # 1c. Auto zero-API subscription preference aligned to Track B benchmark: agy first (65-75s, 3-layout diversity), then Claude/cc-switch (35s) / Codex (65s) / GLM CLI
+    if engine_pref == "auto" and agy_bin and agy_installed:
+        try:
+            llm_spec = await _reason_with_agy_cli(agy_bin, user_payload, proxy_url=proxy_url)
+            if llm_spec:
+                return _merge_llm_spec(base_spec, llm_spec, "Google Antigravity Planner (agy)")
+        except Exception as e:
+            errors.append(f"agy: {type(e).__name__}")
 
     # 2. Claude / GLM-5 Planner (Default in 'auto' or 'claude_login' mode, and automatic fallback if Codex planner timed out)
     if anth_key:
@@ -718,7 +876,9 @@ async def compile_cn_request_to_english_spec(
     # 3. Fallback to Codex CLI in 'auto' mode
     if engine_pref != "codex_login" and codex_bin and codex_logged_in:
         try:
-            llm_spec = await _reason_with_codex_cli(codex_bin, user_payload, proxy_url=proxy_url)
+            llm_spec = await _reason_with_codex_cli(
+                codex_bin, user_payload, proxy_url=proxy_url, codex_model=codex_model
+            )
             if llm_spec:
                 return _merge_llm_spec(
                     base_spec,
@@ -727,6 +887,14 @@ async def compile_cn_request_to_english_spec(
                 )
         except Exception as e:
             errors.append(f"Codex: {type(e).__name__}")
+
+    if engine_pref == "auto" and glm_bin and glm_installed:
+        try:
+            llm_spec = await _reason_with_glm_cli(glm_bin, user_payload)
+            if llm_spec:
+                return _merge_llm_spec(base_spec, llm_spec, f"GLM 中文策划主编 ({glm_model})")
+        except Exception as e:
+            errors.append(f"glm: {type(e).__name__}")
 
     # 4. DeepSeek API
     if ds_key:

@@ -1,0 +1,66 @@
+{
+  "check_type": "document_static_integrity_only",
+  "checks": {
+    "source_sha256_matches": true,
+    "unique_evidence_ids": true,
+    "all_page_evidence_resolves": true,
+    "all_source_lines_valid": true,
+    "csv_count_matches": true,
+    "page_sequence_complete": true,
+    "all_pages_have_full_plan": true,
+    "all_density_fields_present": true,
+    "candidate_confirmation_state": true,
+    "revenue_calculation_correct": true,
+    "ratio_calculations_correct": true,
+    "student_calculation_correct": true,
+    "revenue_original_and_recalculation_both_preserved": true,
+    "numeric_components_sum": true
+  },
+  "static_checks_passed": true,
+  "evidence_count": 151,
+  "slide_count": 24,
+  "missing_evidence": {},
+  "calculations": {
+    "budget_revenue_change_percent": "-38.5",
+    "source_revenue_change_percent_preserved": "约-38.6%",
+    "revenue_change_discrepancy_documented": "C017",
+    "ratios_percent": [
+      "11.7",
+      "10.5",
+      "7.1"
+    ],
+    "students_change": -7266,
+    "gdp_2025_sum": "334.6",
+    "shares_totals": [
+      "100.0",
+      "100.0",
+      "100.0"
+    ]
+  },
+  "outputs": {
+    "stage1-review-v1.html": {
+      "bytes": 65173,
+      "sha256": "8cffcfcad2d20e85eeb67f9c19d561bbe95737de266afd481a84a42e9b278bb9"
+    },
+    "stage1-review-v1.md": {
+      "bytes": 56354,
+      "sha256": "ff07cbc237d77638b67285fe61dfc46b32e2b0bd77057118f34c845a41ac9baa"
+    },
+    "stage1-plan-v1.json": {
+      "bytes": 54161,
+      "sha256": "1545acd02f752f1713e472bf2d3c81129691245e1db9377eaf9151a75545c6d1"
+    },
+    "evidence.csv": {
+      "bytes": 142645,
+      "sha256": "e51c466f446faf44d2bfe729b48475bb2ef2a6f84ea9a3366fee94dc9d08c1c2"
+    },
+    "evidence.json": {
+      "bytes": 196702,
+      "sha256": "e289ac0b80d8482fb213297385065d585b785267c4bbdc636b435619939a5af5"
+    }
+  },
+  "pptx_generated": false,
+  "external_fact_verification": false,
+  "program_tests_run": false,
+  "visual_qa_run": false
+}

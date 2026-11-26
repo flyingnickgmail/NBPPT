@@ -1,0 +1,162 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 11,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "同批次项目应贯通签约到税收就业，现有不同口径数字不能拼转化率",
+  "subtitle": "同项目编号、同批次、同口径跟踪；未知节点保持未提供",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "历史数字口径对照",
+      "columns": [
+        "材料数字",
+        "期间与对象",
+        "不能作为"
+      ],
+      "rows": [
+        [
+          "22个亿元以上签约项目",
+          "2024年，全县招商",
+          "后续年份落地率分母"
+        ],
+        [
+          "62.7亿元到位内资，同比增长30%",
+          "2024年，全县到位资金",
+          "园区签约额转化结果"
+        ],
+        [
+          "33个签约项目、计划投资114亿元",
+          "此前报道，绿电园区",
+          "已开工或已投产项目"
+        ],
+        [
+          "656户入驻工业企业",
+          "时点未指定，开发区",
+          "绿电园区新增投产企业"
+        ]
+      ],
+      "evidence_ids": [
+        "E039",
+        "E047",
+        "E048",
+        "E049",
+        "E050",
+        "E051"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "项目兑现五阶段",
+      "text": "签约 → 开工 → 形成投资 → 投产 → 税收与就业。阶段采用等宽，不编码缺失数量。",
+      "evidence_ids": [
+        "R008",
+        "C010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "动态项目库字段",
+      "text": "项目编号、批次、各阶段证据、责任人、风险与下一节点；60%落地率先统一分母和验收定义。",
+      "evidence_ids": [
+        "R008",
+        "R029",
+        "C010"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "项目、企业、签约与到位资金的对象和期间不同，不得拼成同批次转化率。",
+    "下游数量保持未提供，流程等宽不编码转化数量。",
+    "60%建议落地率须先定义同批次分母、时限和验收条件。"
+  ],
+  "caveats": [
+    "下游节点保持“未提供”；流程宽度不编码转化数量；60%落地率须先定义同批次分母。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "用同一项目编号追踪结果，终止签约数字替代实际贡献。"
+  },
+  "evidence_ids": [
+    "E039",
+    "E047",
+    "E048",
+    "E049",
+    "E050",
+    "E051",
+    "R008",
+    "R029",
+    "C010"
+  ],
+  "required_components": [
+    "等宽项目流程",
+    "节点证据要求",
+    "历史数字口径表",
+    "动态项目库栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "等宽项目流程",
+      "节点证据要求",
+      "历史数字口径表",
+      "动态项目库栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    65,
+    67,
+    71,
+    147,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-11.json",
+  "previous_lock_sha256": "b284279847fb179439d1ebd0c66ebb28612ae6ddf6d3a0ef200b1ae2989baa6e",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 10,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "招商按订单、可靠供能与本地贡献筛选，算力先作条件化备选",
+  "subtitle": "候选方向可以增加，评价标准与投入边界保持统一",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "统一产业适配核查",
+      "columns": [
+        "候选方向",
+        "需求与承接",
+        "供能/环保条件",
+        "投入与贡献"
+      ],
+      "rows": [
+        [
+          "食品加工",
+          "原料组织、产品订单与冷链",
+          "工艺、环保与循环处理",
+          "投资主体、资金与本地经营"
+        ],
+        [
+          "新能源相关制造",
+          "客户订单与技术可行性",
+          "可靠供能与能效条件",
+          "建设节点、产能利用与岗位"
+        ],
+        [
+          "汽车等配套制造",
+          "真实配套需求，不复制整车",
+          "材料工艺与园区适配",
+          "订单、投入与税收就业"
+        ],
+        [
+          "算力（备选）",
+          "先核客户、需求与服务方式",
+          "可靠电力、网络、能效和建设条件",
+          "资金及经营测算，不承诺收益"
+        ]
+      ],
+      "evidence_ids": [
+        "R007",
+        "E078",
+        "E079",
+        "A005",
+        "N016"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "同一标准",
+      "text": "核需求、投入、可靠供能、环保、建设条件与本地贡献。存量扩产与新项目一并筛选。",
+      "evidence_ids": [
+        "A001",
+        "A005"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "暂不承诺",
+      "text": "未核的0.40元普遍电价、旗舰年税收、轨交开工与算力上架时点不作招商保证。",
+      "evidence_ids": [
+        "N011",
+        "N015",
+        "N016"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "候选方向是研究建议，不是已批准产业项目。",
+    "产业定位和可接洽线索不等于已获得订单与资金。"
+  ],
+  "caveats": [
+    "缺订单、技术、供能合同与资金证据的算力、储能等项目只列线索，不承诺机柜投运、满产税收或地铁工程带动。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "存量扩产和新招商执行同一套证据标准，先选能形成真实经营的项目。"
+  },
+  "evidence_ids": [
+    "E078",
+    "E079",
+    "R007",
+    "R009",
+    "I003",
+    "A001",
+    "A005",
+    "N015",
+    "N016"
+  ],
+  "required_components": [
+    "候选产业矩阵",
+    "统一准入清单",
+    "禁止冲动投入栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "75:25",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "候选产业矩阵",
+      "统一准入清单",
+      "禁止冲动投入栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    9,
+    65,
+    67,
+    69,
+    120,
+    124
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-10.json",
+  "previous_lock_sha256": "6c94d71f108991dbb0864cdf47bd7597922396331174c8c463d5472e4c082685",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-10.json",
+  "previous_content_lock_sha256": "6f3fd49da3b9d29ad7eeccc7fa2d3cb2bd455bdfc84f0fe2d7ef76c480977f4a",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-10.png"
+}

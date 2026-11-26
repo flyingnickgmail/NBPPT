@@ -1,0 +1,150 @@
+{
+  "type": "stage2_image_provenance_and_review_package_checks",
+  "checks": {
+    "all_24_images_exist": true,
+    "all_24_generation_records_exist": true,
+    "all_images_same_dimensions": true,
+    "all_images_approximately_16_9": true,
+    "all_content_lock_hashes_match": true,
+    "all_v2_notes_meet_planned_density": true,
+    "all_generation_input_hashes_preserved": true,
+    "all_review_images_have_bound_evidence_hashes": true,
+    "viewer_contains_24_full_images": true,
+    "no_blueprint_user_confirmation_fabricated": true,
+    "no_pptx_generated": true,
+    "pdf_24_pages_in_reportlab": true
+  },
+  "passed": true,
+  "slide_count": 24,
+  "image_dimensions": [
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ]
+  ],
+  "pdf_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/农安县24页深蓝蓝图审阅稿-v1.pdf",
+  "html_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/农安县24页深蓝蓝图预览-v1.html",
+  "visual_review_not_pptx_qa": true,
+  "pixel_registration_complete": false,
+  "user_approved_blueprints": false,
+  "pptx_generated": false,
+  "package_files": {
+    "农安县24页深蓝蓝图审阅稿-v1.pdf": {
+      "bytes": 53555552,
+      "sha256": "c373a1ad6f63eaec29a0051a9362172cbbdb3867bd34c60dd9fe2c81ed7aaf0f"
+    },
+    "农安县24页深蓝蓝图预览-v1.html": {
+      "bytes": 57892076,
+      "sha256": "9a08fb334d3fffa01f29e608649d4dcf3efa3d60558c56f6a41529db0ff8f2c6"
+    },
+    "blueprint-review-manifest-v1.json": {
+      "bytes": 365698,
+      "sha256": "b195fd7c07769bd439a6b09e5c4e17767d15b859d64bc4aaf81e001204657e1e"
+    }
+  },
+  "pdf_independent_readback": {
+    "actual_pdf_page_count": 24,
+    "all_pages_16_9": true,
+    "each_page_has_image": true,
+    "sample_render_pages": [
+      1,
+      20
+    ]
+  },
+  "pdf_sample_render_paths": [
+    "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/qa-pdf/page-01.png",
+    "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/qa-pdf/page-20.png"
+  ]
+}

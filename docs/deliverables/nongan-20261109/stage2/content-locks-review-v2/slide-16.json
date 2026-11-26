@@ -1,0 +1,153 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 16,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "资源宜集中到五件重点工作，并用五项边界约束低效投入",
+  "subtitle": "以启动条件约束投入，以跨线任务支撑重点工作",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "五件重点工作与启动条件",
+      "columns": [
+        "重点工作",
+        "启动与验收条件"
+      ],
+      "rows": [
+        [
+          "绿电园区",
+          "核适用电价、供能和项目成熟度"
+        ],
+        [
+          "农产品精深加工",
+          "核原料、产品、工艺与本地贡献"
+        ],
+        [
+          "产业链招商",
+          "同批次验收投资、投产、税收就业"
+        ],
+        [
+          "水利韧性",
+          "核风险、标准、资金与运维"
+        ],
+        [
+          "财政与历史问题治理",
+          "核承受能力、责任与处置节点"
+        ]
+      ],
+      "evidence_ids": [
+        "R009",
+        "R017"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "跨线支撑",
+      "text": "人口与公共服务、干部专业能力、民情数据共同支撑五件重点工作。",
+      "evidence_ids": [
+        "R034",
+        "R040",
+        "R042"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "五项不做（原文）",
+      "text": "概念园、高财政兜底基金、地产重新拉动、同质化文旅、唯签约额考核。",
+      "evidence_ids": [
+        "R009"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "重点工作与投入边界为研究建议，不是已批准年度计划。",
+    "不补造优先级评分、投资配额或项目回报。"
+  ],
+  "caveats": [
+    "优先级是材料建议而非已批准年度计划；不造评分、排序和投入配额。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "明确启动条件与不做边界，使资源投向可执行、可追责。"
+  },
+  "evidence_ids": [
+    "R009",
+    "R017",
+    "R034",
+    "R040",
+    "R042"
+  ],
+  "required_components": [
+    "重点工作决策矩阵",
+    "不做边界",
+    "跨线支撑栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "75:25",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "重点工作决策矩阵",
+      "不做边界",
+      "跨线支撑栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    81,
+    83,
+    95,
+    97,
+    124,
+    137,
+    140,
+    151,
+    209
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-16.json",
+  "previous_lock_sha256": "664d7c40d077299e72e65acef2e313068d4a92f206c4cb3a9dcb0b5467133400",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

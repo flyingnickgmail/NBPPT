@@ -1,0 +1,238 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 5,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "先核完整财力和支出责任，再安排新增投资与专项资金使用",
+  "subtitle": "本级收入、转移支付、结转与债务信息共同构成财力判断",
+  "context": "内部研究讨论稿",
+  "charts": [
+    {
+      "title": "地方级一般公共预算收入",
+      "type": "column",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "亿元",
+      "series": [
+        {
+          "label": "地方级预算收入",
+          "values": [
+            11.31,
+            8.4,
+            6.95
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E016",
+        "E017",
+        "E018"
+      ]
+    },
+    {
+      "title": "一般公共预算支出",
+      "type": "column",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "亿元",
+      "series": [
+        {
+          "label": "一般公共预算支出",
+          "values": [
+            96.29,
+            79.8,
+            98.24
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E019",
+        "E020",
+        "E021"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "收入/支出示意比（非财政自给率）",
+      "columns": [
+        "年份",
+        "示意比"
+      ],
+      "rows": [
+        [
+          "2023",
+          "11.7%"
+        ],
+        [
+          "2024",
+          "10.5%"
+        ],
+        [
+          "2025",
+          "7.1%"
+        ]
+      ],
+      "evidence_ids": [
+        "D002",
+        "D003",
+        "D004"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "核完整财力",
+      "text": "核库款、转移支付、结转和到期支出，不把本级收入与支出直接相减认作资金缺口。",
+      "evidence_ids": [
+        "W004",
+        "A002"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "保基本、核用途",
+      "text": "按实际预算制度核基本保障、专项用途、拨付节点及项目证据。",
+      "evidence_ids": [
+        "N006",
+        "A002"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "整改与新增投资",
+      "text": "审计问题逐项列责任、时限和复核证据；新增政府投资先核资金来源与承受能力。",
+      "evidence_ids": [
+        "R017",
+        "W007",
+        "A002"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "示意比不是完整财力覆盖情况，也不是债务或资金缺口指标。",
+    "收入降幅按展示值复算约38.5%，原文约38.6%的精度差异保留。",
+    "新稿对具体挪用和历史责任的转述未核原件，不作事实认定。"
+  ],
+  "caveats": [
+    "7.1%仅注明本级一般预算收入/支出覆盖关系，不代表未弥补缺口；不认定91.29亿元现金缺口或未经核实的挪用事实。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "完整财力、资金用途与新增承诺分别核验，守住基本保障和项目支出边界。"
+  },
+  "evidence_ids": [
+    "E016",
+    "E017",
+    "E018",
+    "E019",
+    "E020",
+    "E021",
+    "D001",
+    "D002",
+    "D003",
+    "D004",
+    "I002",
+    "R017",
+    "C007",
+    "C017",
+    "W004",
+    "W007",
+    "N006",
+    "N009",
+    "A002"
+  ],
+  "required_components": [
+    "收入趋势",
+    "支出趋势",
+    "示意比小表",
+    "财政四动作",
+    "口径警示",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "收入趋势",
+      "支出趋势",
+      "示意比小表",
+      "财政四动作",
+      "口径警示",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    41,
+    47,
+    55,
+    56,
+    59,
+    137,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-05.json",
+  "previous_lock_sha256": "767013c1e837f015824fbbb7099e2253e9b8b42d67efcc5c8000d4624982dbd2",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-05.json",
+  "previous_content_lock_sha256": "d599cc08f512d6fa2651774ea940d69262329e1cf9ae5701693348c18fcc07a7",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-05.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-05.json",
+  "source_script_sha256": "6bcfd31945e61a3846548fabf1bd0f4ad6a65df35a08f573e113da2708db681e"
+}

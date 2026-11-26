@@ -1,0 +1,195 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 22,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "项目发布与舆情回应应以事实和处置节点为依据，形成持续回访",
+  "subtitle": "公开信息与真实处置同步，建议时限不替代事实核验",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "风险类别与责任建议",
+      "columns": [
+        "类别",
+        "主要责任方向"
+      ],
+      "rows": [
+        [
+          "回迁、征拆、物业、停工",
+          "政法、住建、属地"
+        ],
+        [
+          "欠薪、政府欠款",
+          "人社、财政、主管部门"
+        ],
+        [
+          "校园与医疗",
+          "教育、卫健、分管县领导"
+        ],
+        [
+          "食品安全",
+          "市监、卫健、公安"
+        ],
+        [
+          "洪涝与安全生产",
+          "应急、水利、公安、消防"
+        ],
+        [
+          "干部作风",
+          "纪委监委核实处置"
+        ]
+      ],
+      "evidence_ids": [
+        "R033",
+        "R035",
+        "C011"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "项目发布链",
+      "text": "成熟度 → 土地/能耗/环评 → 财政风险 → 审定与省市口径校核 → 发布 → 30/60/90天回访。",
+      "evidence_ids": [
+        "R036"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "建议2—4—24响应",
+      "text": "2小时核验分级；原则4小时首轮回应；24小时公开实质进度或下一节点。",
+      "evidence_ids": [
+        "R035"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "沟通与回访",
+      "text": "先摸清情况、守底线、办急事；历史问题不回避。群众问题持续跟踪复发、超期与回访结果。",
+      "evidence_ids": [
+        "R037",
+        "R042"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "2—4—24是建议机制，不冒充既定或上级法定时限。",
+    "事实未查清时公开核验进度，不为时限制造结论。",
+    "个案责任需正式通报和档案核实；项目先审查后发布并持续回访。"
+  ],
+  "caveats": [
+    "2—4—24为建议机制，不冒充既定制度；事实未核清时公开核验进度，不能为满足时限制造结论。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "以真实进度和可核验处置兑现承诺，首年部署形成闭环。"
+  },
+  "evidence_ids": [
+    "R035",
+    "R036",
+    "R037",
+    "R042",
+    "R033",
+    "C011"
+  ],
+  "required_components": [
+    "项目发布流程",
+    "2/4/24响应线",
+    "风险责任表",
+    "群众回访栏",
+    "首月沟通原则",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "75:25",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "项目发布流程",
+      "2/4/24响应线",
+      "风险责任表",
+      "群众回访栏",
+      "首月沟通原则",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    97,
+    99,
+    149,
+    186,
+    190,
+    192,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    203,
+    205,
+    209
+  ],
+  "direct_component_source_locations": [
+    {
+      "component": "风险类别与责任建议",
+      "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+      "source_lines": [
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ],
+      "note": "同一用户原件的责任表，补充到组件级定位，不新增外部事实"
+    }
+  ],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-22.json",
+  "previous_lock_sha256": "37f7cddf3ef170b0147b4b64bb20f27d3a3ef570a7ff531d4d0b95e6b5f8b02e",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

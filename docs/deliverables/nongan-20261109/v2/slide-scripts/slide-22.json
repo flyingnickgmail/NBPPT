@@ -1,0 +1,212 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 22,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "项目发布与舆情回应应以事实和处置节点为依据，形成持续回访",
+  "subtitle": "公开信息与真实处置同步，建议时限不替代事实核验",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "风险类别与责任建议",
+      "columns": [
+        "类别",
+        "主要责任方向"
+      ],
+      "rows": [
+        [
+          "回迁、征拆、物业、停工",
+          "政法、住建、属地"
+        ],
+        [
+          "欠薪、政府欠款",
+          "人社、财政、主管部门"
+        ],
+        [
+          "校园与医疗",
+          "教育、卫健、分管县领导"
+        ],
+        [
+          "食品安全",
+          "市监、卫健、公安"
+        ],
+        [
+          "洪涝与安全生产",
+          "应急、水利、公安、消防"
+        ],
+        [
+          "干部作风",
+          "纪委监委核实处置"
+        ]
+      ],
+      "evidence_ids": [
+        "R033",
+        "R035",
+        "C011"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "项目发布链",
+      "text": "成熟度 → 土地/能耗/环评 → 财政风险 → 审定与省市口径校核 → 发布 → 30/60/90天回访。",
+      "evidence_ids": [
+        "R036"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "建议2—4—24响应",
+      "text": "2小时核验分级；原则4小时首轮回应；24小时公开实质进度或下一节点。",
+      "evidence_ids": [
+        "R035"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "沟通与回访",
+      "text": "先摸清情况、守底线、办急事；历史问题不回避。群众问题持续跟踪复发、超期与回访结果。",
+      "evidence_ids": [
+        "R037",
+        "R042"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "2—4—24是建议机制，不冒充上级规定或既定制度。",
+    "事实未核清时公开核验进度，不为时限制造结论。",
+    "试点、意向、规划和已运行严格区分，不提前宣传全量成效。"
+  ],
+  "caveats": [
+    "建议响应时限不替代事实核验和法定程序，试点进度不能宣传为全县制度已落地。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "公开承诺与实际处置节点一致，回访同时检验经营、项目和民生效果。"
+  },
+  "evidence_ids": [
+    "R035",
+    "R036",
+    "R037",
+    "R042",
+    "R033",
+    "C011",
+    "A001",
+    "A003",
+    "A004",
+    "N011",
+    "N015",
+    "N016"
+  ],
+  "required_components": [
+    "项目发布流程",
+    "2/4/24响应线",
+    "风险责任表",
+    "群众回访栏",
+    "首月沟通原则",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "75:25",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "项目发布流程",
+      "2/4/24响应线",
+      "风险责任表",
+      "群众回访栏",
+      "首月沟通原则",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    97,
+    99,
+    149,
+    186,
+    190,
+    192,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    203,
+    205,
+    209
+  ],
+  "direct_component_source_locations": [
+    {
+      "component": "风险类别与责任建议",
+      "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+      "source_lines": [
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ],
+      "note": "同一用户原件的责任表，补充到组件级定位，不新增外部事实"
+    }
+  ],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-22.json",
+  "previous_lock_sha256": "37f7cddf3ef170b0147b4b64bb20f27d3a3ef570a7ff531d4d0b95e6b5f8b02e",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-22.json",
+  "previous_content_lock_sha256": "a5cc8fae227ca790e8725b6fe0bfff19f6dc6411229173a704f2190c8c272212",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-22.png"
+}

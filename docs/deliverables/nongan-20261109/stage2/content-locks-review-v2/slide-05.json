@@ -1,0 +1,208 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 5,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "地方级预算收入两年下降近四成，新增投资应先核财力与承受能力",
+  "subtitle": "只观察收支量级，不将二者相减作为财政缺口",
+  "context": "内部研究讨论稿",
+  "charts": [
+    {
+      "title": "地方级一般公共预算收入",
+      "type": "column",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "亿元",
+      "series": [
+        {
+          "label": "地方级预算收入",
+          "values": [
+            11.31,
+            8.4,
+            6.95
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E016",
+        "E017",
+        "E018"
+      ]
+    },
+    {
+      "title": "一般公共预算支出",
+      "type": "column",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "亿元",
+      "series": [
+        {
+          "label": "一般公共预算支出",
+          "values": [
+            96.29,
+            79.8,
+            98.24
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E019",
+        "E020",
+        "E021"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "收入/支出示意比（非财政自给率）",
+      "columns": [
+        "年份",
+        "示意比"
+      ],
+      "rows": [
+        [
+          "2023",
+          "11.7%"
+        ],
+        [
+          "2024",
+          "10.5%"
+        ],
+        [
+          "2025",
+          "7.1%"
+        ]
+      ],
+      "evidence_ids": [
+        "D002",
+        "D003",
+        "D004"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "财政四项动作",
+      "text": "核查税源；盘活资产；改善支出绩效；新增政府投资先评估承受能力。",
+      "evidence_ids": [
+        "R017"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "复算说明",
+      "text": "按展示值复算，收入两年下降约38.5%；原文约38.6%的精度差异保留。",
+      "evidence_ids": [
+        "D001",
+        "C017"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "示意比不是规范财政自给率，不等同全口径可用财力。",
+    "按展示值复算收入两年下降约38.5%；原文约38.6%的差异原因未知。",
+    "债务与转移支付底账未提供，不能计算债务规模或财政缺口。"
+  ],
+  "caveats": [
+    "债务和转移支付缺失；示意比7.1%不是规范财政自给率。按展示值复算降幅约38.5%，原文写约38.6%，均保留并注明精度差异原因未知；收入下降原因未查清。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "产业项目先证明资金来源与财政承受能力，保护基本民生财力。"
+  },
+  "evidence_ids": [
+    "E016",
+    "E017",
+    "E018",
+    "E019",
+    "E020",
+    "E021",
+    "D001",
+    "D002",
+    "D003",
+    "D004",
+    "I002",
+    "R017",
+    "C007",
+    "C017"
+  ],
+  "required_components": [
+    "收入趋势",
+    "支出趋势",
+    "示意比小表",
+    "财政四动作",
+    "口径警示",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "收入趋势",
+      "支出趋势",
+      "示意比小表",
+      "财政四动作",
+      "口径警示",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    41,
+    47,
+    55,
+    56,
+    59,
+    137,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-05.json",
+  "previous_lock_sha256": "767013c1e837f015824fbbb7099e2253e9b8b42d67efcc5c8000d4624982dbd2",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

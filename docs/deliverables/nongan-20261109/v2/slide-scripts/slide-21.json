@@ -1,0 +1,209 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 21,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "先明确资金来源、用途和审查条件，再作分期投入承诺",
+  "subtitle": "不将旧稿估算相加；经营、公共配套与持续运营分别核算",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "资金与承诺条件",
+      "columns": [
+        "事项",
+        "资金安排原则",
+        "承诺前必须核验",
+        "主要验收"
+      ],
+      "rows": [
+        [
+          "首月摸底和企业服务",
+          "先核存量行政与服务经费",
+          "范围、任务和预算依据",
+          "底账、问题与服务结果"
+        ],
+        [
+          "项目前期工作",
+          "按成熟度安排必要前期",
+          "需求、手续、方案与边界",
+          "可推进项目与前期成果"
+        ],
+        [
+          "农业加工经营",
+          "以企业和市场投资为主",
+          "订单、主体、资金与经营测算",
+          "建设、投产和经营"
+        ],
+        [
+          "新能源及备选产业经营",
+          "不以财政兜底替代商业可行",
+          "合同供能、客户、融资与风险",
+          "真实投入、运营和贡献"
+        ],
+        [
+          "园区公共配套",
+          "核公共责任和必要投入",
+          "用能、公用设施、承受能力",
+          "建设与运行条件"
+        ],
+        [
+          "水利与公共服务",
+          "分期论证并按程序争取资金",
+          "需求、标准、资金和维护",
+          "服务效果与维护责任"
+        ],
+        [
+          "生态设施持续运营",
+          "单列收运处理和日常维护",
+          "点位、成本、合规选择与消纳",
+          "持续运行与污染防控"
+        ]
+      ],
+      "evidence_ids": [
+        "A009",
+        "R041",
+        "A002",
+        "A003"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "经营与公共责任分开",
+      "text": "经营性项目以企业和市场投资为主；公共配套、公共服务和持续运维明确财政职责与合法来源。",
+      "evidence_ids": [
+        "R041",
+        "A009"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "远景使用边界",
+      "text": "中长期只列方向与形成条件，不把未论证税收、国资收益和社会投资量当作首年财力。",
+      "evidence_ids": [
+        "N015",
+        "A009"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "旧稿估算没有删除原始记录，但不作为本版主文预算。",
+    "社会资本意向不等于融资落实，企业税额不等于县级可用财力。",
+    "各类资金按适用制度和正式程序核验。",
+    "新增建设与后续运营维护同时核算，不以概念收益填缺口。"
+  ],
+  "caveats": [
+    "旧稿各预算区间保留在原始证据和本版排除记录；没有项目边界、现金流与承受能力论证，不作为正式预算或资金已落实事实。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "承诺跟随合法用途、现金流和承受能力，建设与运营费用同时考虑。"
+  },
+  "evidence_ids": [
+    "R012",
+    "R014",
+    "R016",
+    "R020",
+    "R021",
+    "R022",
+    "R023",
+    "R024",
+    "R025",
+    "R041",
+    "C007",
+    "A009",
+    "A002",
+    "N015",
+    "W004"
+  ],
+  "required_components": [
+    "结论标题",
+    "七行资金来源用途表",
+    "经营与公共责任分工",
+    "中长期条件边界",
+    "四条资金注释",
+    "管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "78:22",
+    "table_count": 1,
+    "note_count": 4,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "七行资金来源用途表",
+      "经营与公共责任分工",
+      "中长期条件边界",
+      "四条资金注释",
+      "管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    41,
+    105,
+    134,
+    135,
+    136,
+    138,
+    139,
+    140,
+    141,
+    143,
+    182,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-21.json",
+  "previous_lock_sha256": "f83de0f9a52648ec89fd0cb170d84462d6741f50476e6a80e0f64ce576d593d5",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-21.json",
+  "previous_content_lock_sha256": "9a74d72c3a7c4ebd3ffcb3c61d43ac9b81fe7f5cc2bdbbeeecfc1d4ed6303ec0",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-21.png"
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 8,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "加工招商要同时补产品订单和种养循环条件，避免只扩产不管消纳",
+  "subtitle": "三条加工主链、跨链冷链与生态运营相互衔接",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "加工价值链与核验点",
+      "columns": [
+        "主链",
+        "原料与现有基础",
+        "候选加工环节/产品",
+        "落地核验点"
+      ],
+      "rows": [
+        [
+          "玉米及鲜食玉米",
+          "玉米、鲜食玉米",
+          "速冻、真空包装、淀粉糖、饲料等",
+          "订单、工艺、能耗环保"
+        ],
+        [
+          "生猪肉牛",
+          "生猪、肉牛",
+          "屠宰分割、熟食、副产品利用",
+          "检疫、环保、产能与订单"
+        ],
+        [
+          "特色果蔬调味品",
+          "三辣、珠葱等",
+          "复合调味料、方便食品",
+          "产品标准、订单与产销组织"
+        ]
+      ],
+      "evidence_ids": [
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "跨链支撑",
+      "text": "绿色食品冷链、物流和产销组织贯通玉米、生猪肉牛与特色果蔬调味品。",
+      "evidence_ids": [
+        "R003",
+        "R004",
+        "R005",
+        "R006"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "订单与循环条件",
+      "text": "核原料、产品需求、工艺环保与处理成本；粪污收运、处理和消纳以第14页点位试点验证。",
+      "evidence_ids": [
+        "N004",
+        "A003"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "政策接口",
+      "text": "长春到2028年规上农产品加工产值目标突破1000亿元；县域农业产业化项目接口按原政策核验。",
+      "evidence_ids": [
+        "E081",
+        "E082"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "候选加工环节不是已落地项目。",
+    "市级政策目标与县级实绩、计划分别呈现。",
+    "不指定本地供应商，不以未经测算的政府采购托底经营收益。"
+  ],
+  "caveats": [
+    "原料、订单、处理成本和有机肥需求需核验；1000亿元是长春市目标，不是农安产值承诺。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "每条链同时回答卖给谁、怎样加工、废弃物如何合规处理。"
+  },
+  "evidence_ids": [
+    "R002",
+    "R003",
+    "R004",
+    "R005",
+    "R006",
+    "E081",
+    "E082",
+    "C005",
+    "N004",
+    "N010",
+    "N013",
+    "W005",
+    "A003"
+  ],
+  "required_components": [
+    "三链价值矩阵",
+    "冷链支撑带",
+    "市县政策区分栏",
+    "核验点标签",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "78:22",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "三链价值矩阵",
+      "冷链支撑带",
+      "市县政策区分栏",
+      "核验点标签",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    11,
+    63,
+    89,
+    119,
+    136,
+    147,
+    405
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-08.json",
+  "previous_lock_sha256": "0815583c11454e5e89c719a9e2073600567cdb92a79a4f493b809a6ed0c05456",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-08.json",
+  "previous_content_lock_sha256": "6676d5e378440c97a2a7fb8853e6cc12d7fe5cdc4e096bfdef8ba9453808809d",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-08.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-08.json",
+  "source_script_sha256": "d0eefe82c061ee590b906e7b6c2b0338c583d97a39aa80411c2edc2996ac9392"
+}

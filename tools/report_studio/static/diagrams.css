@@ -1,0 +1,8 @@
+.visual-diagram{background:#F5F1E9;color:#252824;border:1px solid #D9D9CC;overflow:hidden}
+.visual-diagram .chart-head h3{color:#252824}.semantic-question{color:#696C63;font-size:15px;margin:0 0 18px;line-height:1.7}
+.semantic-svg{display:block;width:100%;height:auto;overflow:visible}.semantic-node{cursor:pointer;transition:opacity .2s}.semantic-node:focus-visible{outline:2px solid #B45F36;outline-offset:6px}.semantic-node:hover{filter:brightness(.9)}
+.semantic-tools{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;border-top:1px solid #D9D9CC;margin-top:12px}.semantic-tools button{background:transparent;color:#6B4936;border:1px solid #CCBFAA;font-size:12px;padding:6px 12px}.semantic-download-status{font-size:12px;color:#667C6C;align-self:center}
+.semantic-relations{font-size:13px;color:#696C63;margin:18px 0}.semantic-relation{display:block;text-align:left;width:100%;font-size:13px;border:0;border-bottom:1px solid #D9D9CC;background:none;color:#4C5348;border-radius:0;padding:10px 0}
+.visual-diagram .visual-note{color:#696C63}.visual-diagram .source-line a{color:#8F4D30}
+@media(max-width:600px){.visual-diagram.chart{padding:17px 12px}.semantic-question{font-size:14px}.semantic-tools button{padding:7px 11px}}
+@media print{.semantic-tools,.semantic-relations{display:none}.semantic-node{opacity:1!important;filter:none!important}.visual-diagram{break-inside:auto}}

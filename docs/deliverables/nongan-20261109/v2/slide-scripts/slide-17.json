@@ -1,0 +1,176 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 17,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "六条战线与三本总账统一事项，园区服务先核权责再改善协同",
+  "subtitle": "责任明确、核权在先；组织机制服务经营和项目结果",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "项目服务协同",
+      "columns": [
+        "事项类别",
+        "责任与处理方式"
+      ],
+      "rows": [
+        [
+          "依法可在园区办理",
+          "明确受理、补正、办结和回访责任"
+        ],
+        [
+          "需县级部门协同",
+          "明确牵头、材料与流转节点"
+        ],
+        [
+          "需上级协调或正式授权",
+          "先核依据与程序，不作无权限承诺"
+        ]
+      ],
+      "evidence_ids": [
+        "A004",
+        "N005",
+        "N014"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "1个总调度",
+      "text": "统筹经营、项目、财政、生态民生和问题处置。",
+      "evidence_ids": [
+        "R010",
+        "A001"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "6条战线",
+      "text": "农业增值、绿电工业、企业服务与招商项目、财政债务、城乡民生、党建治理。",
+      "evidence_ids": [
+        "R010",
+        "A004"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "3本总账",
+      "text": "项目建设、财政债务、民生稳定；用统一事项编号关联，不新增账本。",
+      "evidence_ids": [
+        "R010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "六问与回访",
+      "text": "目标、项目、资金、责任、风险和时间同时写清；用企业和群众回访核是否真正办结。",
+      "evidence_ids": [
+        "R010",
+        "A004"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "六条战线是方案建议，不冒充已批准机构设置。",
+    "不以“赋权30条”或全部下放作为首年硬承诺。"
+  ],
+  "caveats": [
+    "单份清单“仅2项”未核，不能代表园区全部权限；机构、人员和授权调整须按正式权限程序研究。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "用具体事项检验服务效率，按合法权限和真实堵点改进流程。"
+  },
+  "evidence_ids": [
+    "R010",
+    "R034",
+    "E070",
+    "E071",
+    "C015",
+    "N005",
+    "N014",
+    "A004"
+  ],
+  "required_components": [
+    "结论标题",
+    "1到6到3组织图",
+    "事项六问",
+    "项目协同责任表",
+    "核权边界",
+    "管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "68:32",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "1到6到3组织图",
+      "事项六问",
+      "项目协同责任表",
+      "核权边界",
+      "管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    93,
+    95,
+    128,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-17.json",
+  "previous_lock_sha256": "9ae2d84ab1e520e82c1e1279d9846b7fed3e7f1de5d539421d442e4f146b0d23",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-17.json",
+  "previous_content_lock_sha256": "e50d097a2e1661eb697aa89f18c53bcd9ee5544658b020713915cfc892111630",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-17.png"
+}

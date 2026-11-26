@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "approved_content": true,
+    "all24_locks": true,
+    "all_hashes_match": true,
+    "all_reference_images_exist": true,
+    "all_prompts_language_and_style": true
+  },
+  "passed": true,
+  "blueprint_approval": false,
+  "pptx_generated": false
+}

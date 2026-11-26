@@ -1,0 +1,189 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 11,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "企业服务和项目兑现分别建账，用同口径证据贯通经营与新增贡献",
+  "subtitle": "统一事项管理，分别核经营事实、项目阶段与统计范围",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "历史数字口径对照",
+      "columns": [
+        "材料数字",
+        "期间与对象",
+        "不能作为"
+      ],
+      "rows": [
+        [
+          "22个亿元以上签约项目",
+          "2024年，全县招商",
+          "后续年份落地率分母"
+        ],
+        [
+          "62.7亿元到位内资，同比增长30%",
+          "2024年，全县到位资金",
+          "园区签约额转化结果"
+        ],
+        [
+          "33个签约项目、计划投资114亿元",
+          "此前报道，绿电园区",
+          "已开工或已投产项目"
+        ],
+        [
+          "656户入驻工业企业",
+          "时点未指定，开发区",
+          "绿电园区新增投产企业"
+        ]
+      ],
+      "evidence_ids": [
+        "E039",
+        "E047",
+        "E048",
+        "E049",
+        "E050",
+        "E051"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "项目兑现链",
+      "text": "签约 → 开工 → 形成投资 → 投产 → 税收与就业；等宽表示阶段，未提供数量不补零。",
+      "evidence_ids": [
+        "R008",
+        "C010"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "存量服务链",
+      "text": "问题受理 → 责任与时限 → 协同处置 → 企业回访 → 经营证据核验。",
+      "evidence_ids": [
+        "A001",
+        "N007"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "统计与分母",
+      "text": "按法定标准核达标和名录；批次、范围、时限统一后再定落地率，不强迫企业注册或虚报。",
+      "evidence_ids": [
+        "N007",
+        "R029",
+        "W005"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "不把入库数量当作真实经营增量。",
+    "企业、项目及签约、资金到位、投产不能混用。",
+    "旧稿签约数量与落地率仅作参考，正式考核以统一项目库确定。"
+  ],
+  "caveats": [
+    "不拼不同年份、对象和名录的转化率；不得以本地纳统或注册要求替代真实经营和依法统计。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "项目看建设贡献，存量看经营改善；服务与考核都能追到具体事项。"
+  },
+  "evidence_ids": [
+    "E039",
+    "E047",
+    "E048",
+    "E049",
+    "E050",
+    "E051",
+    "R008",
+    "R029",
+    "C010",
+    "A001",
+    "N007",
+    "N012",
+    "W001"
+  ],
+  "required_components": [
+    "等宽项目流程",
+    "节点证据要求",
+    "历史数字口径表",
+    "动态项目库栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "等宽项目流程",
+      "节点证据要求",
+      "历史数字口径表",
+      "动态项目库栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    65,
+    67,
+    71,
+    147,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-11.json",
+  "previous_lock_sha256": "b284279847fb179439d1ebd0c66ebb28612ae6ddf6d3a0ef200b1ae2989baa6e",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-11.json",
+  "previous_content_lock_sha256": "4c47ac57b8bc7091c5d91710bd03a15b753d3601bd54604ce5bfa7a3126b8d09",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-11.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-11.json",
+  "source_script_sha256": "28e773173629039529eab972f22fdafb83f321e2a968158b3b7665b4e2d206d1"
+}

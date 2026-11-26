@@ -8,6 +8,7 @@ Can be mounted directly at `/mcp` in FastAPI or launched standalone via FastMCP.
 """
 import json
 import uuid
+import asyncio
 from typing import Dict, Any, Optional
 import httpx
 
@@ -16,9 +17,12 @@ from gateway.config import (
     OVERSEAS_WORKER_SECRET,
     DEFAULT_DEMO_API_KEY,
     TASK_FREEZE_CREDITS,
+    get_runtime_settings,
 )
 from gateway.billing_tcc import BillingManager
 from gateway.deepseek_compiler import compile_cn_request_to_english_spec
+from gateway.reports import REPORT_MCP_TOOLS, execute_report_tool
+from gateway.auth import authenticate_key
 
 MCP_TOOLS_MANIFEST = [
     {
@@ -71,6 +75,7 @@ MCP_TOOLS_MANIFEST = [
         },
     },
 ]
+MCP_TOOLS_MANIFEST.extend(REPORT_MCP_TOOLS)
 
 
 async def execute_mcp_tool_call(
@@ -80,7 +85,13 @@ async def execute_mcp_tool_call(
     arguments: Dict[str, Any],
 ) -> Dict[str, Any]:
     """Execute an MCP tool call end-to-end with TCC credit freeze, compilation, worker dispatch, and settlement."""
-    key = api_key or DEFAULT_DEMO_API_KEY
+    if not api_key or api_key == DEFAULT_DEMO_API_KEY:
+        raise PermissionError("Authentication required")
+    key = api_key
+    if tool_name in {tool['name'] for tool in REPORT_MCP_TOOLS}:
+        principal = await authenticate_key(billing, key)
+        return await execute_report_tool(principal['user_id'], tool_name, arguments)
+    runtime_cfg = get_runtime_settings()
     if tool_name == "create_pro_presentation":
         task_type = "ppt"
         cn_prompt = arguments.get("topic_and_requirements", "新一代 AI 产品商业路演")
@@ -116,6 +127,7 @@ async def execute_mcp_tool_call(
     try:
         # 2. Bilingual Task Spec Compilation
         en_spec = await compile_cn_request_to_english_spec(cn_prompt, task_type, extra_params)
+        en_spec["requested_slide_count"] = extra_params.get("slide_count", 0)
         await billing.save_compiled_spec(job_id, en_spec)
 
         # 3. Call Overseas / Local Worker Stream
@@ -123,14 +135,15 @@ async def execute_mcp_tool_call(
         async with httpx.AsyncClient(timeout=600.0, trust_env=False) as client:
             async with client.stream(
                 "POST",
-                f"{OVERSEAS_WORKER_URL}/internal/execute-stream",
-                headers={"X-Worker-Secret": OVERSEAS_WORKER_SECRET},
+                f"{runtime_cfg['overseas_worker_url']}/internal/execute-stream",
+                headers={"X-Worker-Secret": runtime_cfg['overseas_worker_secret']},
                 json={
                     "job_id": job_id,
                     "task_type": task_type,
                     "max_budget_usd": 0.85,
                     "execution_mode": "auto",
                     "english_spec": en_spec,
+                    "runtime_keys": runtime_cfg,
                 },
             ) as resp:
                 resp.raise_for_status()
@@ -159,6 +172,9 @@ async def execute_mcp_tool_call(
             "deliverables": final_payload.get("cdn_urls", {}),
             "billing_settlement": settle_info,
         }
+    except asyncio.CancelledError:
+        await asyncio.shield(billing.cancel_refund(job_id, "Client disconnected"))
+        raise
     except Exception as exc:
         await billing.cancel_refund(job_id, str(exc))
         raise RuntimeError(f"任务中断，预冻结的 {freeze_amount} 算力点已全额退回。原因: {exc}")

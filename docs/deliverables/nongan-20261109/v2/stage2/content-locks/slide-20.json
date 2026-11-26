@@ -1,0 +1,203 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 20,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "首年用经营、项目和治理结果验收，增长幅度先核基线再确定",
+  "subtitle": "保留结果导向，减少未经核定的数字承诺",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "首年八项结果框架",
+      "columns": [
+        "结果领域",
+        "建议验收重点",
+        "先补基线/定义",
+        "证据与建议责任"
+      ],
+      "rows": [
+        [
+          "存量企业经营",
+          "问题闭环与同口径经营改善",
+          "规上名录、产销与实际经营",
+          "工信/统计/园区：企业与口径核查"
+        ],
+        [
+          "项目实际建设",
+          "实际投资、开工、投产",
+          "同批次阶段与验收定义",
+          "发改/经合/园区：建设和资金证据"
+        ],
+        [
+          "财力与资金合规",
+          "收入企稳、资金用途与整改",
+          "完整财力、税源与拨付口径",
+          "财政/税务/审计：账目和整改复核"
+        ],
+        [
+          "农业加工增值",
+          "成熟项目与加工经营",
+          "原稿≥5仅参考，先核项目成熟度",
+          "农业农村等：订单与项目证据"
+        ],
+        [
+          "绿电条件招商",
+          "合同条件与实质落地",
+          "原稿≥8家仅参考，核新增定义",
+          "园区/能源主体：建设与运行证据"
+        ],
+        [
+          "生态设施运营",
+          "持续运行、合规消纳与复发",
+          "点位、成本、处理需求和效果",
+          "属地/主管部门：运行与回访"
+        ],
+        [
+          "项目审批协同",
+          "具体堵点缓解与办结",
+          "事项权限、受理与补正节点",
+          "园区/相关部门：流转与企业回访"
+        ],
+        [
+          "群众问题闭环",
+          "高频问题处置与重复情况",
+          "投诉基期、重复和完成定义",
+          "责任部门：处置、复发与回访"
+        ]
+      ],
+      "evidence_ids": [
+        "A008",
+        "R030",
+        "R018",
+        "R032",
+        "N001",
+        "A003",
+        "A004"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "正式指标形成顺序",
+      "text": "核基线与定义 → 核项目、资源和责任 → 会签目标 → 按实际结果验收。",
+      "evidence_ids": [
+        "A008",
+        "C014"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "不直接沿用规上工业≥8%，先核转载1.5%的原件和同口径基期。",
+    "签约量、落地率和投诉改善目标须先定义分母、范围与期间。",
+    "本页为建议验收框架，不是已批准年度考核表。"
+  ],
+  "caveats": [
+    "全部为建议指标框架，正式数值与期限待主管部门会签；不得把待核数字当已实现成效。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先统一什么算改善与兑现，再确定可追责的数值目标。"
+  },
+  "evidence_ids": [
+    "R018",
+    "R026",
+    "R027",
+    "R028",
+    "R029",
+    "R030",
+    "R031",
+    "R032",
+    "R033",
+    "C014",
+    "A008",
+    "N001",
+    "N007",
+    "A003",
+    "A004"
+  ],
+  "required_components": [
+    "结论标题",
+    "八行结果验收表",
+    "基线与定义列",
+    "目标形成顺序侧栏",
+    "注释",
+    "管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "82:18",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "八行结果验收表",
+      "基线与定义列",
+      "目标形成顺序侧栏",
+      "注释",
+      "管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    138,
+    147,
+    149,
+    203
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-20.json",
+  "previous_lock_sha256": "1614f6c7a2d2538df6b4d47584fcad34c3cf17ab0ccfc0f837425efa9cb7b1b8",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-20.json",
+  "previous_content_lock_sha256": "9e6d4e6498954005c63f91d7b8d8e113ddb72a4a6418f8874620d60508827823",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-20.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-20.json",
+  "source_script_sha256": "aa64eff8843237a867eeb2c2117d93873632d1e105d2e2b4564802f70ece221c"
+}

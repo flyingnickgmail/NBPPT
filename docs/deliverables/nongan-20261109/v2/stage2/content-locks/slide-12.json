@@ -1,0 +1,206 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 12,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "户籍人口与在校生均下降，公共服务调整须以常住人口底表为前提",
+  "subtitle": "户籍人口不替代常住人口；学生变化不直接等于老龄化与净外流",
+  "context": "内部研究讨论稿",
+  "charts": [
+    {
+      "title": "年末户籍人口",
+      "type": "point",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "人",
+      "series": [
+        {
+          "label": "户籍人口",
+          "values": [
+            1101671,
+            1097744,
+            1084784
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E052",
+        "E053",
+        "E054"
+      ]
+    },
+    {
+      "title": "在校生变化",
+      "type": "dumbbell",
+      "periods": [
+        2023,
+        2025
+      ],
+      "unit": "人",
+      "series": [
+        {
+          "label": "在校生",
+          "values": [
+            93938,
+            86672
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E055",
+        "E056",
+        "D005"
+      ],
+      "difference_label": "减少7266人；2024年值未提供，不插值"
+    }
+  ],
+  "tables": [
+    {
+      "title": "就业指标边界",
+      "columns": [
+        "2025年指标",
+        "原值",
+        "限制"
+      ],
+      "rows": [
+        [
+          "城镇新增就业",
+          "3800人",
+          "新增量，不是存量"
+        ],
+        [
+          "农村劳动力转移就业",
+          "21.2万人",
+          "不等同青年净流出"
+        ]
+      ],
+      "evidence_ids": [
+        "E062",
+        "E063"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "人口统一底表",
+      "text": "统计、公安、民政、卫健、教育共同会签：常住、户籍、年龄、迁移与乡镇变化。",
+      "evidence_ids": [
+        "C006",
+        "I004"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "户籍人口与常住人口口径不同，跨年相减不能算净流出。",
+    "2020年年龄结构如使用须明确历史期间，不替代最新结构。",
+    "2024年学生缺数不插值；转移就业不等于迁移流量。"
+  ],
+  "caveats": [
+    "人口分母、期间和范围未统一；旧年龄比例不能冒充当前结构，也不能由转移就业推断净迁移。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "以同口径人口和需求底表连接就业、教育、医疗与养老安排。"
+  },
+  "evidence_ids": [
+    "E052",
+    "E053",
+    "E054",
+    "E055",
+    "E056",
+    "D005",
+    "E062",
+    "E063",
+    "I004",
+    "C006",
+    "N008",
+    "A010"
+  ],
+  "required_components": [
+    "人口趋势图",
+    "学生哑铃图",
+    "就业与口径表",
+    "人口字段清单",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 1,
+    "component_inventory": [
+      "人口趋势图",
+      "学生哑铃图",
+      "就业与口径表",
+      "人口字段清单",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    25,
+    75,
+    81,
+    85,
+    107,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-12.json",
+  "previous_lock_sha256": "86787ca21331601e138f732e1d6ac3dbe02dae8e5237ff7e358ae756214ff019",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-12.json",
+  "previous_content_lock_sha256": "409228e24d4669afbc5469dbc482543c6ca2f60d3713f0139fefc493603c2475",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-12.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-12.json",
+  "source_script_sha256": "a69b551756903693fb4419272023face5fc4d04963500696d49e6d5f4c696179"
+}

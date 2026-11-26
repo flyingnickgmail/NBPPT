@@ -1,0 +1,98 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 1,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "农安县全面情况研判与县委书记上任实施方案",
+  "subtitle": "守底线、稳存量、促增量、重兑现",
+  "context": "内部研究讨论稿｜内容修订版v2｜2026年11月09日",
+  "charts": [],
+  "tables": [],
+  "kpis": [],
+  "text_blocks": [],
+  "annotations": [],
+  "caveats": [
+    "制稿日不是事实全面核验日，不使用未经授权的公章、徽标或文件编号。"
+  ],
+  "so_what": null,
+  "evidence_ids": [
+    "C001",
+    "C016",
+    "A001",
+    "A002",
+    "A006"
+  ],
+  "required_components": [
+    "主标题",
+    "副标题",
+    "版本与语境"
+  ],
+  "expected_density": {
+    "level": "低（封面专用）",
+    "information_regions": 3,
+    "main_sidebar_ratio": "不适用",
+    "table_count": 0,
+    "note_count": 0,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "主标题",
+      "副标题",
+      "版本与语境"
+    ],
+    "low_density_risk": "主动低密度，不用数据卡片填满。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    1,
+    5,
+    126,
+    161,
+    217,
+    219,
+    221
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-01.json",
+  "previous_lock_sha256": "8f9512b23027a5e563092c1bac0b10eb6ab7cd8f51f8535f0e3bea1dfdfbda1e",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-01.json",
+  "previous_content_lock_sha256": "65c91cbbe9ae92c5e46aa4d3df2ee40eca8536bab123aeae4e0c740433d8b283",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-01.png"
+}

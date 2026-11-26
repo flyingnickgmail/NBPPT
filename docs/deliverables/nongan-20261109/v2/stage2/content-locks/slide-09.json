@@ -1,0 +1,187 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 9,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "绿电优势应按适用电价、可靠供能和配套条件逐项兑现",
+  "subtitle": "官方报道证据已补强，合同条件与运营清单仍须核验",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "园区证据与兑现条件",
+      "columns": [
+        "层次",
+        "可用信息",
+        "还需核验"
+      ],
+      "rows": [
+        [
+          "投运报道",
+          "2026年9月11日正式投运",
+          "验收、实时运行与供能条件"
+        ],
+        [
+          "规划与一期",
+          "规划14.08平方公里；总体50亿元；一期6亿元",
+          "建设边界、已完成投资与资金"
+        ],
+        [
+          "一期配置",
+          "66千伏、20公里线路、10.6万千瓦风电",
+          "可靠负荷、调度、保底与配套"
+        ],
+        [
+          "企业与项目",
+          "9月官方报道29家企业；旧稿另有33项目签约线索",
+          "期间、对象及开工投产等状态分开"
+        ]
+      ],
+      "evidence_ids": [
+        "W001",
+        "E047",
+        "E048",
+        "N011"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [
+    {
+      "label": "符合条件工业企业绿电封顶价（据材料）",
+      "value": "0.42",
+      "unit": "元/千瓦时",
+      "evidence_ids": [
+        "E046"
+      ]
+    }
+  ],
+  "text_blocks": [
+    {
+      "title": "四项合同条件",
+      "text": "适用电价与构成、可靠供能及消纳、蒸汽天然气中水等配套、企业建设与经营条件。",
+      "evidence_ids": [
+        "W001",
+        "I003"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "数量使用边界",
+      "text": "29家是特定报道时点的企业状态，不与33个项目、656户开发区企业拼成转化率。",
+      "evidence_ids": [
+        "W001",
+        "C010"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "官方报道支持0.42元口径，不等于核验了企业全部用电成本。",
+    "规划、装机与电压不能直接推算可靠供电负荷。",
+    "项目/企业、签约/到位/投产分开，不合计不同边界金额。"
+  ],
+  "caveats": [
+    "新闻报道不是企业供能合同；0.40元与综合0.55—0.56元等范围未核统一适用条件，不作普遍承诺。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先把政策与供能条件核成企业可执行约定，再纳入招商与项目测算。"
+  },
+  "evidence_ids": [
+    "E040",
+    "E041",
+    "E042",
+    "E043",
+    "E044",
+    "E045",
+    "E046",
+    "E047",
+    "E048",
+    "I003",
+    "C010",
+    "W001",
+    "N011",
+    "A005"
+  ],
+  "required_components": [
+    "政策数字",
+    "状态分层表",
+    "四项兑现条件",
+    "规划额与到位额区分",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "68:32",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "政策数字",
+      "状态分层表",
+      "四项兑现条件",
+      "规划额与到位额区分",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    9,
+    67,
+    71,
+    120,
+    147
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-09.json",
+  "previous_lock_sha256": "c9a0a83756c8895e830ec5d7a9744ddc760e46a6651cedf7c92ea8b8e5f3c536",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-09.json",
+  "previous_content_lock_sha256": "af059f0bd6519d381c72bd7773fcabd10c2ca19686b25c8b11578b52a71af56d",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-09.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-09.json",
+  "source_script_sha256": "f96216896f13c51193a74d3f5dd346fc72cbbefb900af04318fe3c01d900ec7c"
+}

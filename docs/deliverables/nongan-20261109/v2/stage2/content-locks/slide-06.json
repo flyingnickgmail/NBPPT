@@ -1,0 +1,201 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 6,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "稳住存量企业经营与推进项目投资，应作为两条并行工作线",
+  "subtitle": "先核经营与统计口径，再确定增长幅度和帮扶任务",
+  "context": "内部研究讨论稿",
+  "charts": [
+    {
+      "title": "2025年投资同比",
+      "type": "diverging_bar",
+      "periods": [
+        "固定资产投资",
+        "房地产开发投资",
+        "项目投资"
+      ],
+      "unit": "%",
+      "series": [
+        {
+          "label": "同比",
+          "values": [
+            -11.2,
+            -68.6,
+            8.4
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E022",
+        "E023",
+        "E024"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "经营与统计线索分口径",
+      "columns": [
+        "指标/期间",
+        "材料值",
+        "证据状态"
+      ],
+      "rows": [
+        [
+          "2025年全工业增加值同比",
+          "7.8%",
+          "原稿与公报转载一致，原件待核"
+        ],
+        [
+          "2025年规上工业增加值同比",
+          "1.5%",
+          "转载线索，待核原件与可比名录"
+        ],
+        [
+          "2025年规上服务业营业收入/同比",
+          "3.5亿元 / −40.4%",
+          "转载线索，不代表全部服务业"
+        ]
+      ],
+      "evidence_ids": [
+        "E035",
+        "N001",
+        "N002",
+        "N003",
+        "W006"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "稳企业",
+      "text": "逐户核真实经营问题、订单、资金、用能和人员需求；达标企业依法培育，不摊派虚报或强迫注册。",
+      "evidence_ids": [
+        "N007",
+        "A001"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "促项目",
+      "text": "以手续、资金、要素与建设节点推进实际投资和投产。",
+      "evidence_ids": [
+        "R008",
+        "A001"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "投资同比的口径和权重不同，不能合成贡献拆解。",
+    "经营变化先查可比范围和企业事实，不能从转载数据直接认定原因。"
+  ],
+  "caveats": [
+    "1.5%和−40.4%仅找到公报转载，原件和可比名录待核；不能断言退库、业务外流或人才流失。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "企业经营问题和新项目成熟度分账调度，以同口径实绩汇合。"
+  },
+  "evidence_ids": [
+    "E022",
+    "E023",
+    "E024",
+    "E034",
+    "E035",
+    "E036",
+    "E037",
+    "E038",
+    "R008",
+    "R027",
+    "N001",
+    "N002",
+    "N003",
+    "N007",
+    "W006",
+    "A001"
+  ],
+  "required_components": [
+    "投资同比图",
+    "工业指标表",
+    "不可加总注释",
+    "项目接续解释",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "65:35",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "投资同比图",
+      "工业指标表",
+      "不可加总注释",
+      "项目接续解释",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    65,
+    71,
+    73,
+    147,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-06.json",
+  "previous_lock_sha256": "d6d10431f2f398439fe6aa2ecbf066069f8ae66fcc87aa040727dae1e6e6b419",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-06.json",
+  "previous_content_lock_sha256": "9ef69266cbb20be0fb8ce503e57bdc5fff918b3144f81ea948d36431fe41c350",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-06.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-06.json",
+  "source_script_sha256": "eb1c4c3125bbdffd1ead18243a88ec4eb85e881dd237e3dbe92e0b3c7aac8674"
+}

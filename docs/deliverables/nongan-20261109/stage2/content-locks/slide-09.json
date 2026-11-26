@@ -1,0 +1,162 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 9,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "绿电园区具备招商线索，0.42元封顶政策应先核适用与供能条件",
+  "subtitle": "运行状态、规划条件、签约线索与实际兑现分层呈现",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "园区条件分层",
+      "columns": [
+        "层次",
+        "材料所述",
+        "不能替代的证据"
+      ],
+      "rows": [
+        [
+          "已报道状态",
+          "增量配电网2026年9月投运",
+          "实时供能与验收记录"
+        ],
+        [
+          "规划条件",
+          "14.08平方公里；能源项目总投资50亿元",
+          "建成面积与实际投资"
+        ],
+        [
+          "一期配置",
+          "66千伏变电站；约20公里线路；10.6万千瓦风电",
+          "可靠供电负荷与稳供合同"
+        ],
+        [
+          "签约线索",
+          "此前报道33项目、计划投资114亿元",
+          "开工、投产、资金到位与税收"
+        ]
+      ],
+      "evidence_ids": [
+        "E040",
+        "E041",
+        "E042",
+        "E043",
+        "E044",
+        "E045",
+        "E047",
+        "E048"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [
+    {
+      "label": "符合条件工业企业绿电封顶价（据材料）",
+      "value": "0.42",
+      "unit": "元/千瓦时",
+      "evidence_ids": [
+        "E046"
+      ]
+    }
+  ],
+  "text_blocks": [
+    {
+      "title": "四项兑现条件",
+      "text": "电价适用与构成；稳供与消纳；公共配套；项目实际建设。",
+      "evidence_ids": [
+        "I003",
+        "E046",
+        "C010"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "投运状态与价格原始信息未外核；电压与装机不能推算可靠供电负荷，不能承诺企业节省费用。",
+    "本轮未联网核验运行与供能状态",
+    "规划不等于已建成面积"
+  ],
+  "caveats": [
+    "投运状态与价格原始信息未外核；电压与装机不能推算可靠供电负荷，不能承诺企业节省费用。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "政策优势只有写入可执行供能条件并匹配项目，才可进入招商承诺。"
+  },
+  "evidence_ids": [
+    "E040",
+    "E041",
+    "E042",
+    "E043",
+    "E044",
+    "E045",
+    "E046",
+    "E047",
+    "E048",
+    "I003",
+    "C010"
+  ],
+  "required_components": [
+    "政策数字",
+    "状态分层表",
+    "四项兑现条件",
+    "规划额与到位额区分",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "68:32",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "政策数字",
+      "状态分层表",
+      "四项兑现条件",
+      "规划额与到位额区分",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    9,
+    67,
+    71,
+    120,
+    147
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

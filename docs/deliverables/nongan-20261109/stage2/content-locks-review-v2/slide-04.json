@@ -1,0 +1,218 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 4,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "经济总量增长而增速放缓，第二产业占比上升仍需核查实际带动",
+  "subtitle": "2023—2025年：总量、实际同比和结构分开观察",
+  "context": "内部研究讨论稿",
+  "charts": [
+    {
+      "title": "地区生产总值",
+      "type": "column",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "亿元",
+      "series": [
+        {
+          "label": "GDP（地区生产总值）",
+          "values": [
+            308.0,
+            320.2,
+            334.6
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003"
+      ]
+    },
+    {
+      "title": "三次产业结构",
+      "type": "stacked_percent_column",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "%",
+      "series": [
+        {
+          "label": "第一产业",
+          "values": [
+            44.3,
+            40.5,
+            39.7
+          ]
+        },
+        {
+          "label": "第二产业",
+          "values": [
+            12.6,
+            19.0,
+            19.0
+          ]
+        },
+        {
+          "label": "第三产业",
+          "values": [
+            43.1,
+            40.5,
+            41.3
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E015"
+      ]
+    },
+    {
+      "title": "实际同比增速",
+      "type": "point",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "%",
+      "series": [
+        {
+          "label": "实际同比",
+          "values": [
+            5.6,
+            4.8,
+            4.4
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E006"
+      ]
+    }
+  ],
+  "tables": [],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "带动效果待核",
+      "text": "结构变化可观察；新增税源、利润与就业需另补台账。",
+      "evidence_ids": [
+        "I002"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "GDP现价总量与实际同比独立展示，不能由前者反推后者。",
+    "跨年核算可比性需查公报；结构变化不能直接归因于新增项目。"
+  ],
+  "caveats": [
+    "总量和同比不使用同一推导公式；跨年核算可比性需查公报，不能把结构跃升完全归因新项目。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "以税源与就业核查补上结构变化背后的效果证据。"
+  },
+  "evidence_ids": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E011",
+    "E012",
+    "E013",
+    "E014",
+    "E015",
+    "I002"
+  ],
+  "required_components": [
+    "GDP主图",
+    "产业结构图",
+    "增速微图",
+    "带动待核栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 0,
+    "note_count": 2,
+    "legend_count": 1,
+    "microchart_count": 1,
+    "component_inventory": [
+      "GDP主图",
+      "产业结构图",
+      "增速微图",
+      "带动待核栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    5,
+    47,
+    51,
+    52,
+    53,
+    54,
+    55,
+    59
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-04.json",
+  "previous_lock_sha256": "6d06cf2b65775a28814ffc36f4b184e43b8bd43a11d640d9f0096af8d8807aa0",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

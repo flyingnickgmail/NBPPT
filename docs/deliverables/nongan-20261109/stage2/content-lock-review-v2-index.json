@@ -1,0 +1,194 @@
+[
+  {
+    "slide": 1,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-01.json",
+    "sha256": "65c91cbbe9ae92c5e46aa4d3df2ee40eca8536bab123aeae4e0c740433d8b283",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-01.json",
+    "generation_input_lock_sha256": "8f9512b23027a5e563092c1bac0b10eb6ab7cd8f51f8535f0e3bea1dfdfbda1e"
+  },
+  {
+    "slide": 2,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-02.json",
+    "sha256": "7f66efc40478d069b78f057db67d254152720b6c66b054b80bda8051dc878093",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-02.json",
+    "generation_input_lock_sha256": "6c0da0f68d3a51710bc08cbfe36b441c4358600ae146f347ad20aaa0670bb248"
+  },
+  {
+    "slide": 3,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-03.json",
+    "sha256": "59d1f841169c569e6440a1d890deecc2266c4775c0855aa4c54b9db4fdacf495",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-03.json",
+    "generation_input_lock_sha256": "4c59e7f5a61253059227e979c0c71e1515234d748d86f9acd2812158f16b4140"
+  },
+  {
+    "slide": 4,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-04.json",
+    "sha256": "f68f1857e391c546336f981acd93d90bc8f561e4cba70e74b53b06bdb7b02340",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-04.json",
+    "generation_input_lock_sha256": "6d06cf2b65775a28814ffc36f4b184e43b8bd43a11d640d9f0096af8d8807aa0"
+  },
+  {
+    "slide": 5,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-05.json",
+    "sha256": "d599cc08f512d6fa2651774ea940d69262329e1cf9ae5701693348c18fcc07a7",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-05.json",
+    "generation_input_lock_sha256": "767013c1e837f015824fbbb7099e2253e9b8b42d67efcc5c8000d4624982dbd2"
+  },
+  {
+    "slide": 6,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-06.json",
+    "sha256": "9ef69266cbb20be0fb8ce503e57bdc5fff918b3144f81ea948d36431fe41c350",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-06.json",
+    "generation_input_lock_sha256": "d6d10431f2f398439fe6aa2ecbf066069f8ae66fcc87aa040727dae1e6e6b419"
+  },
+  {
+    "slide": 7,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-07.json",
+    "sha256": "0339610758408551cec6d7fec949bff46426037fa981af6f970af1febaf2e7ca",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-07.json",
+    "generation_input_lock_sha256": "a5a82bd9bcc8457a1f5cb83fbf1061f0f8d180bf461d243f8f08631e2cb9c84a"
+  },
+  {
+    "slide": 8,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-08.json",
+    "sha256": "6676d5e378440c97a2a7fb8853e6cc12d7fe5cdc4e096bfdef8ba9453808809d",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-08.json",
+    "generation_input_lock_sha256": "0815583c11454e5e89c719a9e2073600567cdb92a79a4f493b809a6ed0c05456"
+  },
+  {
+    "slide": 9,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-09.json",
+    "sha256": "af059f0bd6519d381c72bd7773fcabd10c2ca19686b25c8b11578b52a71af56d",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-09.json",
+    "generation_input_lock_sha256": "c9a0a83756c8895e830ec5d7a9744ddc760e46a6651cedf7c92ea8b8e5f3c536"
+  },
+  {
+    "slide": 10,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-10.json",
+    "sha256": "6f3fd49da3b9d29ad7eeccc7fa2d3cb2bd455bdfc84f0fe2d7ef76c480977f4a",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-10.json",
+    "generation_input_lock_sha256": "6c94d71f108991dbb0864cdf47bd7597922396331174c8c463d5472e4c082685"
+  },
+  {
+    "slide": 11,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-11.json",
+    "sha256": "4c47ac57b8bc7091c5d91710bd03a15b753d3601bd54604ce5bfa7a3126b8d09",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-11.json",
+    "generation_input_lock_sha256": "b284279847fb179439d1ebd0c66ebb28612ae6ddf6d3a0ef200b1ae2989baa6e"
+  },
+  {
+    "slide": 12,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-12.json",
+    "sha256": "409228e24d4669afbc5469dbc482543c6ca2f60d3713f0139fefc493603c2475",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-12.json",
+    "generation_input_lock_sha256": "86787ca21331601e138f732e1d6ac3dbe02dae8e5237ff7e358ae756214ff019"
+  },
+  {
+    "slide": 13,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-13.json",
+    "sha256": "703d4af973d7da2ae7fc0a0f9b2a7cee0c8698d1633a2681788d6877ea7952d6",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-13.json",
+    "generation_input_lock_sha256": "2df171b109094d88f5d411cdb2ad0e77dd3b93bd8dd54a786fb1d2d4571882e9"
+  },
+  {
+    "slide": 14,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-14.json",
+    "sha256": "fa8a5fab309e3b836cffc8c201be2e14f629a88224e17c28169ddee7f39376c5",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-14.json",
+    "generation_input_lock_sha256": "108b7a16e39e71bbb6f0b4f57b662a26c092f0ade098a4a42afff3c8d6f9eb3b"
+  },
+  {
+    "slide": 15,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-15.json",
+    "sha256": "eeec36f247e2368477919718d03f69e5a84aaf7fe22879b220d2a3baa878c32b",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-15.json",
+    "generation_input_lock_sha256": "d51f66f5e09499d049f6c76b8ac4f6f32ab67b5b84ac5be20beabeb97f35cf27"
+  },
+  {
+    "slide": 16,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-16.json",
+    "sha256": "3284280fa942164be236f21a764f004bdf188625831bb3097fdd462dc2a1a16a",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-16.json",
+    "generation_input_lock_sha256": "664d7c40d077299e72e65acef2e313068d4a92f206c4cb3a9dcb0b5467133400"
+  },
+  {
+    "slide": 17,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-17.json",
+    "sha256": "e50d097a2e1661eb697aa89f18c53bcd9ee5544658b020713915cfc892111630",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-17.json",
+    "generation_input_lock_sha256": "9ae2d84ab1e520e82c1e1279d9846b7fed3e7f1de5d539421d442e4f146b0d23"
+  },
+  {
+    "slide": 18,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-18.json",
+    "sha256": "0d217290cf0984b606575a7274dab70ea164d690d5aa27766115a96271d15c13",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-18.json",
+    "generation_input_lock_sha256": "8bc8d5d1517bc2276592cbb40f40dcd031aa4608417bd567e3b4f793ac291eb7"
+  },
+  {
+    "slide": 19,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-19.json",
+    "sha256": "3c074cda44b1a76f8e1aefbbdeeb95d019d7badc37fba8f5cfb8b62cc92d8e0a",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-19.json",
+    "generation_input_lock_sha256": "b167841558e1f1cc419cb21b6d4510592bf13fede58ce3f78aca19b60d537596"
+  },
+  {
+    "slide": 20,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-20.json",
+    "sha256": "9e6d4e6498954005c63f91d7b8d8e113ddb72a4a6418f8874620d60508827823",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-20.json",
+    "generation_input_lock_sha256": "1614f6c7a2d2538df6b4d47584fcad34c3cf17ab0ccfc0f837425efa9cb7b1b8"
+  },
+  {
+    "slide": 21,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-21.json",
+    "sha256": "9a74d72c3a7c4ebd3ffcb3c61d43ac9b81fe7f5cc2bdbbeeecfc1d4ed6303ec0",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-21.json",
+    "generation_input_lock_sha256": "f83de0f9a52648ec89fd0cb170d84462d6741f50476e6a80e0f64ce576d593d5"
+  },
+  {
+    "slide": 22,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-22.json",
+    "sha256": "a5cc8fae227ca790e8725b6fe0bfff19f6dc6411229173a704f2190c8c272212",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-22.json",
+    "generation_input_lock_sha256": "37f7cddf3ef170b0147b4b64bb20f27d3a3ef570a7ff531d4d0b95e6b5f8b02e"
+  },
+  {
+    "slide": 23,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-23.json",
+    "sha256": "42282bb4662068d5747f392d3bd0541ff6c853beb67804fa5e36cc923b8c1aac",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-23.json",
+    "generation_input_lock_sha256": "75c917ea40efeae18932a970f376ca12fcdabb3a32c848c8d934c4d5d0839725"
+  },
+  {
+    "slide": 24,
+    "path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-24.json",
+    "sha256": "7d99810e6504170fb52ef685fefa71723ad27f56abbbe0be14b22bf46e91d4f7",
+    "user_confirmed": false,
+    "generation_input_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-24.json",
+    "generation_input_lock_sha256": "55e4b1656228845fc9fea6cb45c5471fb867de1472ebb4daf7f937bbc8da8c7d"
+  }
+]

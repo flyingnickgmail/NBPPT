@@ -1,0 +1,232 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 23,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "新增材料先校准期间、对象与证据级别，再进入结论和目标",
+  "subtitle": "事实、转载线索、判断与建议分开；新旧原值均保留",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "八类关键口径",
+      "columns": [
+        "原表述或线索",
+        "不能直接推出",
+        "新版使用方式"
+      ],
+      "rows": [
+        [
+          "本级收入与一般预算支出差额",
+          "未弥补现金缺口、债务规模",
+          "完整财力与支出责任另核"
+        ],
+        [
+          "跨年户籍人口减常住人口",
+          "净外流人数、迁移率",
+          "同期间同口径人口底表"
+        ],
+        [
+          "加工总产值与农业增加值",
+          "县内加工转化率",
+          "核同口径链条产出和经营"
+        ],
+        [
+          "全工业7.8%与规上1.5%线索",
+          "同口径表现、自动设8%目标",
+          "分口径展示，转载待原件"
+        ],
+        [
+          "项目/企业及签约/到位/投产",
+          "统一转化率与新增贡献",
+          "同批次、对象、阶段建账"
+        ],
+        [
+          "社零35.2与66.3亿元",
+          "消费增长88%",
+          "先核基期、范围与名录"
+        ],
+        [
+          "游客与旅游收入",
+          "全县游客客单价与必达目标",
+          "范围待核，不相除定目标"
+        ],
+        [
+          "历史整改及后续违法个案",
+          "全县至今未整改或均失效",
+          "销号、运行与复发分开"
+        ]
+      ],
+      "evidence_ids": [
+        "N008",
+        "N009",
+        "N010",
+        "N001",
+        "C010",
+        "C002",
+        "C013",
+        "W002",
+        "W003",
+        "W004"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "证据四层",
+      "text": "官方原文已读；转载待原件；用户材料可追溯；设计建议需正式论证。各自明示。",
+      "evidence_ids": [
+        "W001",
+        "W006",
+        "C001"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "保留差异",
+      "text": "预算收入降幅原文约38.6%与展示值复算约38.5%并列；区划、企业数、产业定位与电价范围不静默归一。",
+      "evidence_ids": [
+        "C017",
+        "N011",
+        "N012"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "新增细节不自动成为权威事实。",
+    "同比与绝对值可能涉及可比名录，未核前不解释变动原因。",
+    "原稿与新稿冲突均保留出处，不擅自挑选有利数值。",
+    "图像文字和证据ID可能有生成误差，正式信息层只取锁定来源。"
+  ],
+  "caveats": [
+    "保留原值、时点及差异，不推断差异原因；原始公报和政府预算等未取得的材料继续待核。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "每个数字、判断与建议各有边界，避免增加细节却降低结论可信度。"
+  },
+  "evidence_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C010",
+    "C012",
+    "C013",
+    "C014",
+    "C015",
+    "C017",
+    "E035",
+    "R026",
+    "N008",
+    "N009",
+    "N010",
+    "N011",
+    "N012",
+    "W002",
+    "W003",
+    "W004",
+    "W006"
+  ],
+  "required_components": [
+    "结论标题",
+    "八类口径表",
+    "四层证据图例",
+    "原值与差异栏",
+    "注释",
+    "管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "76:24",
+    "table_count": 1,
+    "note_count": 4,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "八类口径表",
+      "四层证据图例",
+      "原值与差异栏",
+      "注释",
+      "管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    5,
+    11,
+    43,
+    55,
+    65,
+    67,
+    71,
+    87,
+    91,
+    134,
+    136,
+    138,
+    147,
+    149,
+    151,
+    161,
+    217,
+    219,
+    221,
+    537
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-23.json",
+  "previous_lock_sha256": "75c917ea40efeae18932a970f376ca12fcdabb3a32c848c8d934c4d5d0839725",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-23.json",
+  "previous_content_lock_sha256": "42282bb4662068d5747f392d3bd0541ff6c853beb67804fa5e36cc923b8c1aac",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-23.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-23.json",
+  "source_script_sha256": "1d219f5f4d331bd17967a2dafe70648a469d2ccbf5ee0f0af0cfad06faa9cc13"
+}

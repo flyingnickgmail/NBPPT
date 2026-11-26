@@ -1,0 +1,186 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 12,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "户籍人口与在校生均下降，公共服务调整须以常住人口底表为前提",
+  "subtitle": "户籍人口不替代常住人口；学生变化不直接等于老龄化与净外流",
+  "context": "内部研究讨论稿",
+  "charts": [
+    {
+      "title": "年末户籍人口",
+      "type": "point",
+      "periods": [
+        2023,
+        2024,
+        2025
+      ],
+      "unit": "人",
+      "series": [
+        {
+          "label": "户籍人口",
+          "values": [
+            1101671,
+            1097744,
+            1084784
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E052",
+        "E053",
+        "E054"
+      ]
+    },
+    {
+      "title": "在校生变化",
+      "type": "dumbbell",
+      "periods": [
+        2023,
+        2025
+      ],
+      "unit": "人",
+      "series": [
+        {
+          "label": "在校生",
+          "values": [
+            93938,
+            86672
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "E055",
+        "E056",
+        "D005"
+      ],
+      "difference_label": "减少7266人；2024年值未提供，不插值"
+    }
+  ],
+  "tables": [
+    {
+      "title": "就业指标边界",
+      "columns": [
+        "2025年指标",
+        "原值",
+        "限制"
+      ],
+      "rows": [
+        [
+          "城镇新增就业",
+          "3800人",
+          "新增量，不是存量"
+        ],
+        [
+          "农村劳动力转移就业",
+          "21.2万人",
+          "不等同青年净流出"
+        ]
+      ],
+      "evidence_ids": [
+        "E062",
+        "E063"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "人口统一底表",
+      "text": "统计、公安、民政、卫健、教育共同会签：常住、户籍、年龄、迁移与乡镇变化。",
+      "evidence_ids": [
+        "C006",
+        "I004"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "2024年在校生未给，不插值；户籍不替代常住，转移就业不替代净外流。",
+    "不是常住人口",
+    "不是常住人口，不计算城镇化率/参保覆盖率"
+  ],
+  "caveats": [
+    "2024年在校生未给，不插值；户籍不替代常住，转移就业不替代净外流。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先形成统计、公安、民政、卫健、教育共用底表，再调整设施与服务。"
+  },
+  "evidence_ids": [
+    "E052",
+    "E053",
+    "E054",
+    "E055",
+    "E056",
+    "D005",
+    "E062",
+    "E063",
+    "I004",
+    "C006"
+  ],
+  "required_components": [
+    "人口趋势图",
+    "学生哑铃图",
+    "就业与口径表",
+    "人口字段清单",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "70:30",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 1,
+    "component_inventory": [
+      "人口趋势图",
+      "学生哑铃图",
+      "就业与口径表",
+      "人口字段清单",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    25,
+    75,
+    81,
+    85,
+    107,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

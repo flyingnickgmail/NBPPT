@@ -1,0 +1,215 @@
+{
+  "schema": "cyberppt.visual_system.v1",
+  "selected_style_id": 4,
+  "selected_style_name": "象牙白 + 深蓝强调",
+  "user_direction": "给政府的蓝色风格",
+  "selection_basis": "用户明确指定蓝色，固定8种中4号为深蓝方案；无需重新决定颜色",
+  "selected": true,
+  "sample_visibility_confirmed": true,
+  "canvas": {
+    "ratio": "16:9",
+    "blueprint_px": [
+      1920,
+      1080
+    ],
+    "ppt_in": [
+      13.333333,
+      7.5
+    ]
+  },
+  "palette": {
+    "background": "#F7F6F0",
+    "title": "#101820",
+    "body": "#303030",
+    "secondary": "#6F7275",
+    "line": "#C9CDD1",
+    "accent": "#12355B",
+    "accent_light": "#E8EDF2",
+    "panel": "#F0F1EE",
+    "footer": "#F7F6F0"
+  },
+  "grid": {
+    "columns": 12,
+    "safe_margin_px": {
+      "left": 80,
+      "right": 80,
+      "top": 44,
+      "bottom": 36
+    },
+    "gutter_px": 24,
+    "base_spacing_px": 8,
+    "header_y_px": [
+      40,
+      86
+    ],
+    "title_y_px": [
+      112,
+      228
+    ],
+    "content_y_px": [
+      280,
+      880
+    ],
+    "management_implication_y_px": [
+      920,
+      1000
+    ],
+    "footer_y_px": [
+      1030,
+      1056
+    ],
+    "page_specific_columns": "以已批准逐页计划主图/侧栏比例为准，不统一强制三卡片"
+  },
+  "font_family": "PingFang SC",
+  "font_fallbacks": [
+    "Noto Sans CJK SC",
+    "Microsoft YaHei"
+  ],
+  "typography_scale": {
+    "C0": {
+      "font_size_pt": 38,
+      "weight": "bold",
+      "use": "封面标题"
+    },
+    "T1": {
+      "font_size_pt": 16,
+      "weight": "bold",
+      "use": "页码或章节徽章"
+    },
+    "T2": {
+      "font_size_pt": 25,
+      "weight": "bold",
+      "use": "内容页结论标题"
+    },
+    "T3": {
+      "font_size_pt": 11,
+      "weight": "regular",
+      "use": "副标题与语境"
+    },
+    "T4": {
+      "font_size_pt": 12,
+      "weight": "bold",
+      "use": "图表与模块标题"
+    },
+    "T5": {
+      "font_size_pt": 8,
+      "weight": "medium",
+      "use": "证据或状态短标签"
+    },
+    "T6": {
+      "font_size_pt": 12,
+      "weight": "bold",
+      "use": "证据小节标题"
+    },
+    "T7": {
+      "font_size_pt": 10.5,
+      "weight": "regular",
+      "use": "正文与完整表格句子"
+    },
+    "T8": {
+      "font_size_pt": 11,
+      "weight": "bold",
+      "use": "结论条"
+    },
+    "T9": {
+      "font_size_pt": 11,
+      "weight": "bold",
+      "use": "管理含义标签"
+    },
+    "T10": {
+      "font_size_pt": 10.5,
+      "weight": "regular",
+      "use": "管理含义正文与行动单元格"
+    },
+    "T11": {
+      "font_size_pt": 8.5,
+      "weight": "regular",
+      "use": "轴刻度、单位、简短表头"
+    },
+    "T12": {
+      "font_size_pt": 10,
+      "weight": "medium",
+      "use": "图表直接标注"
+    },
+    "T13": {
+      "font_size_pt": 24,
+      "weight": "bold",
+      "use": "关键数字"
+    },
+    "T14": {
+      "font_size_pt": 7.5,
+      "weight": "regular",
+      "use": "来源与限制脚注"
+    }
+  },
+  "chart_language": [
+    "主指标深蓝，次级同色系或灰色；直接标注，不靠颜色猜含义",
+    "原生柱线、点图、哑铃、堆积柱、表格；不新增无证据比例、评分和图表值",
+    "同比与绝对量分图，未知节点显示未提供而非0",
+    "流程等宽表达阶段，不画假转化漏斗",
+    "百分比与金额保留原始期间与单位"
+  ],
+  "visual_surface": {
+    "system": "连续象牙白纸面，靠浅蓝灰色阶、细线、深蓝栏头和留白分区",
+    "panel_fill": "#F0F1EE",
+    "chart_fill": "#F7F6F0",
+    "implication_fill": "#E8EDF2",
+    "footer_fill": "#F7F6F0",
+    "large_white_cards_allowed": false,
+    "rules": [
+      "不做深蓝整页驾驶舱",
+      "不堆大白圆角卡片",
+      "不套红头文件，不仿造公章或国徽",
+      "无厚阴影、霓虹、玻璃材质或无关装饰"
+    ]
+  },
+  "table_style": {
+    "header_fill": "#12355B",
+    "header_text": "#F7F6F0",
+    "body_fill": "#F7F6F0",
+    "alternate_fill": "#F0F1EE",
+    "line": "#C9CDD1",
+    "body_semantic_roles": [
+      "T7",
+      "T10"
+    ],
+    "complete_sentences_as_micro_labels_forbidden": true
+  },
+  "header_footer": {
+    "header": "农安县研判与上任实施方案｜当前章节",
+    "footer": "据用户提供研究稿（精确证据定位见内容锁定）；原始来源待核验",
+    "page_number": "内容页页眉右上角深蓝页码块，01封面例外；页脚仅来源",
+    "management_implication_label": "管理含义"
+  },
+  "icon_library": "tabler-outline",
+  "density_rules": [
+    "逐页沿用批准信息区、表格、注释、图例、微图数量和主侧比例",
+    "封面低密度，内容页高密度但正文不缩到语义字号下限之外",
+    "每页均保留结论、证据、解释、管理含义、来源",
+    "所有主要文字与简单图表最终原生可编辑"
+  ],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ],
+    "metadata_visible_on_slides": false
+  },
+  "stage2_execution_checklist": [
+    "已完整读取visual-system.md",
+    "已在本会话独立展示固定8张真实样张",
+    "用户已指定蓝色，4号映射记录",
+    "用户已确认8张样张正常显示，准许生成全部24页蓝图",
+    "蓝图前逐页建立真实内容锁定文件并记录SHA-256",
+    "蓝图全部由ImageGen生成，不用本地绘图替代",
+    "蓝图确认后才冻结组件签名和全部可见元素登记",
+    "仅蓝图确认后才进入逐页正式PPTX制作"
+  ],
+  "status": "visual_system_locked_blueprints_awaiting_approval",
+  "sample_confirmation_quote": "样张正常，按4号深蓝继续",
+  "layout_refinement_note": "蓝图阶段统一内容页页码到页眉右上角；原24页论点、图表、信息区与密度未降低。"
+}

@@ -1,0 +1,620 @@
+/* Multi-scheme Interactive Automotive Hero Studio layout & controls. */
+.cover.automotive-cover {
+  max-width: 1460px;
+  margin: auto;
+  background: var(--paper);
+  padding: 56px 64px 28px;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.34fr);
+  gap: 36px;
+  align-items: center;
+  box-shadow: none;
+  border: 0;
+}
+
+.cover.automotive-cover .cover-copy {
+  min-width: 0;
+  max-width: none;
+}
+
+.auto-hero-studio,
+.auto-hero-studio.automotive-art {
+  position: relative;
+  right: auto;
+  top: auto;
+  width: 100%;
+  max-width: none;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  min-width: 0;
+}
+
+.auto-hero-stage,
+.auto-hero-cockpit,
+.auto-hero-editorial {
+  background: radial-gradient(circle at 52% 42%, color-mix(in srgb, var(--soft) 80%, var(--surface)), var(--surface) 78%);
+  border: 1px solid var(--line);
+  padding: 16px 18px 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.auto-hero-stage[hidden],
+.auto-hero-cockpit[hidden],
+.auto-hero-editorial[hidden],
+.hero-xray-slider-wrap[hidden],
+.hero-sub-btn[hidden] {
+  display: none !important;
+}
+
+.auto-hero-stage-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.auto-hero-badge {
+  font: 600 11px/1.4 system-ui, sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.auto-hero-engine-tag {
+  font: 10px/1.4 var(--data-mono, ui-monospace, monospace);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  background: var(--paper);
+}
+
+.auto-hero-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 680 / 430;
+  cursor: grab;
+  touch-action: pan-y;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+
+.auto-hero-canvas-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+.auto-hero-canvas,
+.auto-hero-anchors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.auto-hero-canvas[hidden] {
+  display: none !important;
+}
+
+.auto-hero-anchors {
+  pointer-events: none;
+}
+
+.hero-gl-shadow {
+  fill: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.hero-gl-tire-shadow {
+  fill: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.hero-gl-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 30%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 5;
+}
+
+.hero-anchor-line {
+  stroke: color-mix(in srgb, var(--muted) 42%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.hero-anchor-line.is-active {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: none;
+}
+
+.hero-anchor-dot {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.hero-anchor-dot.is-active {
+  fill: var(--accent);
+}
+
+.auto-hero-pin-dock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.auto-hero-pin {
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  position: relative;
+  align-content: start;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.auto-hero-pin:hover,
+.auto-hero-pin.is-hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.auto-hero-pin .pin-dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.auto-hero-pin .pin-val {
+  font: 700 15px/1.25 var(--data-mono, ui-monospace, monospace);
+  color: var(--ink);
+  padding-right: 12px;
+}
+
+.auto-hero-pin .pin-lbl {
+  font: 11px/1.35 system-ui, sans-serif;
+  color: var(--muted);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.auto-hero-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.hero-sub-btn {
+  font: 11px/1.4 system-ui, sans-serif;
+  padding: 6px 11px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.hero-sub-btn:hover {
+  border-color: var(--accent);
+}
+
+.hero-sub-btn.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.hero-xray-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 11px system-ui, sans-serif;
+  color: var(--ink);
+  margin-left: auto;
+}
+
+.hero-xray-slider {
+  width: 130px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.hero-xray-pct {
+  font: 600 11px var(--data-mono, ui-monospace, monospace);
+  color: var(--accent);
+  min-width: 34px;
+}
+
+.auto-hero-studio .auto-art-label {
+  font: 11px/1.5 var(--data-mono, ui-monospace, monospace);
+  color: var(--muted);
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+/* Mode 2: Dynamic Data Cockpit — visible immediately at t=0ms with no opacity trap */
+.hero-cockpit-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hero-cockpit-kpi {
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  padding: 10px 12px 11px;
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  opacity: 1;
+  animation: heroRise 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+.hero-cockpit-kpi:hover {
+  border-color: var(--accent);
+}
+
+.hero-cockpit-kpi .kpi-lbl {
+  font: 11px/1.35 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.hero-cockpit-kpi .kpi-val {
+  font: 700 19px/1.25 var(--reading-serif, Georgia, serif);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-cockpit-kpi .kpi-src {
+  font: 10px var(--data-mono, ui-monospace, monospace);
+  color: var(--accent);
+}
+
+.hero-cockpit-chart {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 12px 14px 10px;
+}
+
+.hero-cockpit-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.hero-chart-kicker {
+  font: 700 14px/1.4 var(--reading-serif, Georgia, serif);
+  color: var(--ink);
+}
+
+.hero-chart-unit {
+  font: 10px var(--data-mono, ui-monospace, monospace);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hero-cockpit-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-grid-line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.hero-ref-80 {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  opacity: 0.75;
+}
+
+.hero-axis-txt {
+  fill: var(--muted);
+  font: 10px var(--data-mono, ui-monospace, monospace);
+}
+
+.hero-lbl-txt {
+  fill: var(--ink);
+  font: 11px system-ui, sans-serif;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+}
+
+.hero-val-txt {
+  fill: var(--ink);
+  font: 700 11.5px var(--data-mono, ui-monospace, monospace);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+.hero-bar {
+  fill: var(--soft);
+  stroke: var(--line);
+  stroke-width: 1;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: heroBarGrow 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+.hero-bar.is-head {
+  fill: color-mix(in srgb, var(--accent) 28%, var(--surface));
+  stroke: var(--accent);
+}
+
+.hero-cum-line {
+  stroke: var(--accent);
+  stroke-width: 2.3;
+  animation: heroLineDraw 640ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.hero-cum-dot {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.hero-flow-ribbon {
+  stroke: color-mix(in srgb, var(--accent) 44%, transparent);
+  cursor: pointer;
+  transition: stroke 140ms ease;
+}
+
+.hero-flow-ribbon:hover {
+  stroke: var(--accent);
+}
+
+.hero-flow-node {
+  fill: var(--ink);
+}
+
+.hero-fan-band {
+  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.hero-cockpit-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-cockpit-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hero-cockpit-empty {
+  font: 12px/1.6 system-ui, sans-serif;
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+/* Mode 4: Minimalist Editorial Board — balanced visual density */
+.auto-hero-editorial {
+  padding: 22px 24px;
+  min-height: 390px;
+  align-content: space-between;
+  gap: 16px;
+}
+
+.hero-ed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-ed-eyebrow {
+  margin: 0;
+  font: 600 10px/1.5 var(--data-mono, ui-monospace, monospace);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.hero-ed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hero-ed-plate {
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px 16px 14px;
+  cursor: pointer;
+  display: grid;
+  gap: 8px;
+  transition: border-color 140ms ease;
+}
+
+.hero-ed-plate.is-primary {
+  border-left: 3px solid var(--accent);
+}
+
+.hero-ed-plate:hover {
+  border-color: var(--accent);
+}
+
+.hero-ed-plate .plate-meta {
+  display: flex;
+  justify-content: space-between;
+  font: 10px var(--data-mono, ui-monospace, monospace);
+  color: var(--accent);
+}
+
+.hero-ed-plate .plate-lbl {
+  font: 12px/1.45 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.hero-ed-plate .plate-val {
+  font: 700 26px/1.2 var(--reading-serif, Georgia, serif);
+  color: var(--ink);
+}
+
+.hero-ed-plate .plate-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--soft);
+  margin-top: 2px;
+}
+
+.hero-ed-plate .plate-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.72;
+}
+
+.hero-ed-foot {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font: 11px/1.5 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.hero-ed-chapter {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+
+/* Unified chart-head right action group (fix 导出矢量图 / 重播读图 spacing) */
+.chart-head-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.chart-head-actions .chart-motion-controls {
+  margin-left: 0;
+}
+
+@keyframes heroBarGrow {
+  from { transform: scaleY(0.72); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes heroLineDraw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes heroRise {
+  from { transform: translateY(6px); opacity: 0.94; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 960px) {
+  .cover.automotive-cover {
+    grid-template-columns: 1fr;
+    padding: 40px 28px 24px;
+    gap: 22px;
+  }
+  .auto-hero-pin-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cover.automotive-cover {
+    padding: 32px 18px 22px;
+  }
+  .auto-hero-stage,
+  .auto-hero-cockpit,
+  .auto-hero-editorial {
+    padding: 14px 12px;
+  }
+  .auto-hero-subbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hero-cockpit-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hero-cockpit-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hero-cockpit-tabs {
+    display: contents;
+  }
+  .hero-ed-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-xray-slider-wrap {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .chart-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chart-head-actions {
+    margin-left: auto;
+  }
+  .chart-head .chart-head-actions .chart-motion-controls {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bar,
+  .hero-cum-line,
+  .hero-cockpit-kpi {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .auto-hero-subbar,
+  .hero-cockpit-controls {
+    display: none !important;
+  }
+}

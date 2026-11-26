@@ -1,0 +1,174 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 19,
+  "locked": false,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2.json",
+  "source_outline_sha256": "d831af56a2fbe07afe08c4d76333cc7f40459fce0484efd7e3a4ae3f67d69fd0",
+  "title": "百天形成成熟项目包、运营试点和服务改进，按证据决定推广",
+  "subtitle": "项目、运营与服务各有交付，扩围取决于核验结果",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "百天三类交付",
+      "columns": [
+        "交付方向",
+        "先决条件",
+        "具体成果",
+        "验收与推广条件"
+      ],
+      "rows": [
+        [
+          "成熟项目包",
+          "真实需求、资金、要素与建设条件",
+          "一项目一责任与节点清单",
+          "条件齐备且形成实际推进证据"
+        ],
+        [
+          "粪污运营试点",
+          "点位、成本、消纳与合规选择方式",
+          "收运处理、付费、消纳与监测方案",
+          "持续运行和处理效果可验证"
+        ],
+        [
+          "项目服务试点",
+          "事项核权、真实材料和跨部门责任",
+          "受理补正流转办结回访记录",
+          "实际堵点缓解，依法评估推广"
+        ]
+      ],
+      "evidence_ids": [
+        "A007",
+        "A003",
+        "A004",
+        "R008"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "阶段衔接",
+      "text": "30天底账 → 60天条件与试点方案核验 → 100天项目/试点交付和下一阶段安排。",
+      "evidence_ids": [
+        "A006",
+        "A007"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "未决事项",
+      "text": "资金、用地能耗环保、授权与经营条件分别列明；未解决前不作开工、运营和普遍赋权承诺。",
+      "evidence_ids": [
+        "A007",
+        "N014"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "三类是任务分组，不是新增机构或账本。",
+    "试点规模和项目量由底账与成熟度确定，不补造完成率。",
+    "旧稿项目量和费用估算保留证据记录，不进入本版硬承诺。"
+  ],
+  "caveats": [
+    "原50/30/10项目量和30项赋权等均无统一名录或依据，不作为本版先定的硬数；试点不代表替代法定程序。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先用可核验试点解决具体堵点，再决定增投、扩围与制度调整。"
+  },
+  "evidence_ids": [
+    "R013",
+    "R014",
+    "R008",
+    "R029",
+    "C010",
+    "C014",
+    "A003",
+    "A004",
+    "A007",
+    "N013",
+    "N014"
+  ],
+  "required_components": [
+    "结论标题",
+    "30/60/100天里程碑",
+    "三类成果验收表",
+    "未决事项与推广条件",
+    "注释",
+    "管理含义",
+    "来源页脚"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "72:28",
+    "table_count": 1,
+    "note_count": 3,
+    "legend_count": 0,
+    "microchart_count": 0,
+    "component_inventory": [
+      "结论标题",
+      "30/60/100天里程碑",
+      "三类成果验收表",
+      "未决事项与推广条件",
+      "注释",
+      "管理含义",
+      "来源页脚"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    67,
+    71,
+    135,
+    147,
+    149,
+    151
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-19.json",
+  "previous_lock_sha256": "b167841558e1f1cc419cb21b6d4510592bf13fede58ce3f78aca19b60d537596",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "v2_revised_content_awaiting_confirmation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-19.json",
+  "previous_content_lock_sha256": "3c074cda44b1a76f8e1aefbbdeeb95d019d7badc37fba8f5cfb8b62cc92d8e0a",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-19.png"
+}

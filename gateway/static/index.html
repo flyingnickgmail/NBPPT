@@ -12,10 +12,200 @@
     } catch (e) {}
   </script>
   <title>ProMedia Studio — 智能演示文稿与动态图形工作台</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, ul, pre { margin: 0; }
+    ul { list-style: none; padding: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    [hidden], .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .bottom-1\.5 { bottom: 0.375rem; }
+    .right-2 { right: 0.5rem; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-3\.5 { padding-bottom: 0.875rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-1 > :not(:first-child) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not(:first-child) { margin-top: 0.375rem; }
+    .space-y-2 > :not(:first-child) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not(:first-child) { margin-top: 0.625rem; }
+    .space-y-3 > :not(:first-child) { margin-top: 0.75rem; }
+    .space-y-4 > :not(:first-child) { margin-top: 1rem; }
+    .space-y-5 > :not(:first-child) { margin-top: 1.25rem; }
+    .w-1\.5 { width: 0.375rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .w-2 { width: 0.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .h-4 { height: 1rem; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .w-full { width: 100%; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .h-16 { height: 4rem; }
+    .min-h-16 { min-height: 4rem; }
+    .h-24 { height: 6rem; }
+    .min-w-0 { min-width: 0; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[210px\] { min-height: 210px; }
+    .max-h-48 { max-height: 12rem; }
+    .max-h-\[300px\] { max-height: 300px; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-\[1560px\] { max-width: 1560px; }
+    .aspect-video { aspect-ratio: 16 / 9; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-all { word-break: break-all; }
+    .object-cover { object-fit: cover; }
+    .object-contain { object-fit: contain; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .bg-black { background-color: #000; }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+    .bg-emerald-500 { background-color: #10B981; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-75 { opacity: 0.75; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition-property: all; transition-duration: 150ms; }
+    .transition-all { transition-property: all; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .group:hover .group-hover\:scale-\[1\.02\] { transform: scale(1.02); }
+    .text-\[10px\] { font-size: 10px; line-height: 1.4; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.45; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-\[15px\] { font-size: 15px; line-height: 1.35; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-white { color: #fff; }
+    .text-center { text-align: center; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration: underline; }
+    .underline-offset-2 { text-underline-offset: 2px; }
+    @media (min-width: 640px) {
+      .sm\:flex { display: flex; }
+      .sm\:inline { display: inline; }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:flex { display: flex; }
+      .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\:col-span-5 { grid-column: span 5 / span 5; }
+      .xl\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+    @media (min-width: 1536px) {
+      .\32 xl\:flex { display: flex; }
+    }
+  </style>
   <style>
     :root {
       color-scheme: light dark;
@@ -211,7 +401,7 @@
 
   <!-- Top Editorial Navigation Bar -->
   <header class="sticky top-0 z-30 border-b" style="background-color: var(--bg-header); border-color: var(--border-hairline); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);">
-    <div class="max-w-[1560px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-[1560px] mx-auto px-4 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
 
       <!-- Brand Identity -->
       <div class="flex items-center gap-3.5">
@@ -225,28 +415,35 @@
       </div>
 
       <!-- Center: Discreet System Telemetry Strip -->
-      <div class="hidden xl:flex items-center gap-5 text-xs px-4 py-1.5 studio-inset">
+      <div class="hidden xl:flex items-center gap-4 text-xs px-4 py-1.5 studio-inset">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          <span style="color: var(--text-muted);">推理引擎</span>
+          <span style="color: var(--text-muted);">零API订阅轨</span>
           <span id="badgeMasterEngine" class="font-mono-code font-medium" style="color: var(--text-primary);">检测中</span>
+          <span id="hubSubStrip" class="flex items-center gap-1"></span>
         </div>
         <span style="color: var(--border-strong);">/</span>
         <div class="flex items-center gap-2">
-          <span style="color: var(--text-muted);">本机母版库</span>
-          <span class="font-medium" style="color: var(--text-primary);">用友BG · ABU9 · 归藏Swiss</span>
+          <span style="color: var(--text-muted);">主图</span>
+          <span class="font-mono-code font-medium" style="color: var(--accent-brand);">Codex image_gen</span>
         </div>
         <span style="color: var(--border-strong);">/</span>
         <div class="flex items-center gap-2">
-          <span style="color: var(--text-muted);">海外防封沙盒</span>
-          <span id="badgeAntiBan" class="font-mono-code font-medium" style="color: var(--status-ok-text);">Semaphore(1) 串行保护</span>
+          <span style="color: var(--text-muted);">保护</span>
+          <span id="badgeAntiBan" class="font-mono-code font-medium" style="color: var(--status-ok-text);">Semaphore(1)</span>
         </div>
       </div>
 
       <!-- Right Controls: Wallet, Settings, MCP, and Theme Switcher -->
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="/reports" class="btn-secondary hidden md:flex px-2.5 py-1.5 text-xs font-medium items-center gap-1 whitespace-nowrap">
+          <span>研究报告台</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="/prototype" target="_blank" class="btn-secondary hidden 2xl:flex px-2.5 py-1.5 text-xs font-medium items-center gap-1 whitespace-nowrap">
+          <span>中台原型</span>
+        </a>
         <!-- Credits Capsule -->
-        <div class="flex items-center gap-2.5 studio-inset px-3 py-1.5 text-xs">
+        <div class="flex items-center gap-2 studio-inset px-2.5 py-1.5 text-xs whitespace-nowrap">
           <span style="color: var(--text-muted);">算力可用</span>
           <span class="font-mono-code font-semibold" style="color: var(--text-primary);" id="walletBalance">--</span>
           <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">(冻结 <span id="walletFrozen">0</span>)</span>
@@ -256,21 +453,22 @@
         </div>
 
         <!-- Account & Anti-Ban Settings -->
-        <button onclick="openModelSettingsModal()" class="btn-secondary px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-3.5 h-3.5" style="color: var(--text-secondary);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <button onclick="openModelSettingsModal()" class="btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" style="color: var(--text-secondary);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
           <span>账号与防封配置</span>
         </button>
 
         <!-- MCP Endpoint -->
-        <button onclick="openMcpModal()" class="btn-secondary px-2.5 py-1.5 text-xs font-medium hidden sm:flex items-center gap-1.5 cursor-pointer">
+        <button onclick="openMcpModal()" class="btn-secondary px-2.5 py-1.5 text-xs font-medium hidden sm:flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
           <span class="font-mono-code text-[11px]">MCP</span>
         </button>
 
         <!-- Theme Switcher Button (Light / Dark) -->
+        <button onclick="logoutSession()" class="btn-secondary px-2.5 py-1.5 text-xs whitespace-nowrap">退出登录</button>
         <button id="themeToggleBtn" onclick="toggleColorScheme()" aria-label="切换浅色或深色主题"
-          class="btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+          class="btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
           <!-- Sun Icon (shown in dark mode) -->
           <svg id="iconSun" class="w-3.5 h-3.5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
@@ -303,28 +501,38 @@
 
         <!-- 1. Segmented Task Mode -->
         <div>
-          <label class="block text-xs font-medium mb-2" style="color: var(--text-secondary);">交付物类型（按需调度算力）</label>
-          <div class="seg-group grid grid-cols-3 gap-1">
-            <button type="button" onclick="selectTaskType('ppt')" id="btnType_ppt" class="seg-item active py-2 px-2 text-xs text-center cursor-pointer">
+          <label class="block text-xs font-medium mb-2" style="color: var(--text-secondary);">交付物类型（按需调度订阅与算力）</label>
+          <div class="seg-group grid grid-cols-2 sm:grid-cols-4 gap-1">
+            <button type="button" onclick="selectTaskType('ppt')" id="btnType_ppt" class="seg-item active py-2 px-1.5 text-xs text-center cursor-pointer">
               <div>仅生成 PPT</div>
-              <div class="text-[10px] opacity-75 font-normal">大纲推演+填母版</div>
+              <div class="text-[10px] opacity-75 font-normal">Codex/母版</div>
             </button>
-            <button type="button" onclick="selectTaskType('video')" id="btnType_video" class="seg-item py-2 px-2 text-xs text-center cursor-pointer">
+            <button type="button" onclick="selectTaskType('video')" id="btnType_video" class="seg-item py-2 px-1.5 text-xs text-center cursor-pointer">
               <div>图形化视频</div>
-              <div class="text-[10px] opacity-75 font-normal">Claude 矢量动效</div>
+              <div class="text-[10px] opacity-75 font-normal">Claude 动效</div>
             </button>
-            <button type="button" onclick="selectTaskType('composite')" id="btnType_composite" class="seg-item py-2 px-2 text-xs text-center cursor-pointer">
+            <button type="button" onclick="selectTaskType('composite')" id="btnType_composite" class="seg-item py-2 px-1.5 text-xs text-center cursor-pointer">
               <div>PPT + 视频</div>
-              <div class="text-[10px] opacity-75 font-normal">全案同步输出</div>
+              <div class="text-[10px] opacity-75 font-normal">全案同步</div>
+            </button>
+            <button type="button" onclick="selectTaskType('html')" id="btnType_html" class="seg-item py-2 px-1.5 text-xs text-center cursor-pointer">
+              <div>动态 HTML</div>
+              <div class="text-[10px] opacity-75 font-normal">交互报告+路演</div>
             </button>
           </div>
+          <a href="/reports" id="reportsWorkspaceLink" class="btn-secondary mt-2 w-full py-2 px-3 text-xs flex items-center justify-between" style="border-color:#0052D9;color:var(--text-primary);">
+            <span>进入完整动态研究报告工作台（图文编辑 / 全景图 / 导出）</span><span aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <!-- 2. Natural Language Command Textarea -->
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="promptInput" class="text-xs font-medium" style="color: var(--text-secondary);">输入主题、业务背景或粗略提纲</label>
-            <span class="text-[11px]" style="color: var(--text-muted);">支持自然语言指定模板</span>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="promptInput" class="text-xs font-medium" style="color: var(--text-secondary);">输入主题、业务背景、材料原文或粗略提纲</label>
+            <div class="flex items-center gap-2 shrink-0">
+              <label for="promptFileInput" class="text-[11px] font-medium cursor-pointer underline underline-offset-2 whitespace-nowrap" style="color: var(--accent-brand);">导入 Word/Excel/PDF/文本 ↗</label>
+              <input hidden type="file" id="promptFileInput" accept=".txt,.md,.docx,.xlsx,.pptx,.pdf,.csv,.tsv" />
+            </div>
           </div>
           <textarea id="promptInput" rows="4"
             class="studio-input w-full p-3.5 text-sm leading-relaxed"
@@ -350,21 +558,19 @@
         <!-- 3. GitHub PPT Skills & Template Library -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-medium" style="color: var(--text-secondary);">PPT 技能引擎与母版库（已集成 GitHub 知名 PPT Skills）</label>
+            <label class="text-xs font-medium" style="color: var(--text-secondary);">知识技能库与母版资产中心（实时扫描）</label>
             <span id="tplCountBadge" class="text-[11px] font-mono-code" style="color: var(--accent-brand);">28 套母版就绪</span>
           </div>
 
           <!-- Installed GitHub PPT Skills Strip -->
-          <div class="studio-inset p-2.5 mb-2.5 text-[11px] space-y-1">
+          <div class="studio-inset p-2.5 mb-2.5 text-[11px] space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="font-medium" style="color: var(--text-primary);">已挂载 GitHub 开源 PPT 技能栈：</span>
-              <span class="font-mono-code text-[10px]" style="color: var(--text-muted);">.claude/skills + ~/.codex/skills</span>
+              <span class="font-medium" style="color: var(--text-primary);">已接入技能包与母版资产（/api/hub/assets）：</span>
+              <span id="hubAssetsSummary" class="font-mono-code text-[10px]" style="color: var(--text-muted);">检测中</span>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-0.5">
-              <span class="px-2 py-0.5 rounded studio-subtle font-mono-code text-[10px]" style="color: var(--accent-brand);">GordenSun/GordenPPTSkill (21套真母版)</span>
-              <span class="px-2 py-0.5 rounded studio-subtle font-mono-code text-[10px]" style="color: var(--text-secondary);">zarazhangrui/frontend-slides</span>
-              <span class="px-2 py-0.5 rounded studio-subtle font-mono-code text-[10px]" style="color: var(--text-secondary);">hugohe3/ppt-master</span>
-              <span class="px-2 py-0.5 rounded studio-subtle font-mono-code text-[10px]" style="color: var(--text-secondary);">用友BG / ABU9 母版</span>
+            <div id="hubSkillsDynamic" class="flex flex-wrap gap-1.5 pt-0.5">
+              <span class="px-2 py-0.5 rounded studio-subtle font-mono-code text-[10px]" style="color: var(--accent-brand);">GordenPPTSkill (21套)</span>
+              <span class="px-2 py-0.5 rounded studio-subtle font-mono-code text-[10px]" style="color: var(--text-secondary);">咨询视觉研究报告 (5类交互图)</span>
             </div>
           </div>
 
@@ -462,7 +668,7 @@
               <span class="text-[10px] font-mono-code" style="color: var(--accent-brand);">保留原版阴影/渐变/字号</span>
             </div>
             <a id="tplLivePreviewLink" href="#" target="_blank" class="block rounded overflow-hidden border" style="border-color: var(--border-hairline);">
-              <img id="tplLivePreviewImg" src="" alt="Gorden Template Preview" class="w-full h-auto object-cover" />
+              <img id="tplLivePreviewImg" src="" alt="Gorden Template Preview" class="w-full h-auto object-cover" onerror="document.getElementById('tplLivePreviewBox').classList.add('hidden')" />
             </a>
           </div>
         </div>
@@ -473,9 +679,11 @@
             <div>
               <label for="masterEngineSelect" class="block text-[11px] mb-1 font-medium" style="color: var(--text-secondary);">① 详细内容与提示词规划</label>
               <select id="masterEngineSelect" class="studio-input w-full px-2.5 py-1.5 text-xs">
-                <option value="claude_login" selected>Claude / GLM-5 (写详细PPT内容+提示词)</option>
-                <option value="codex_login">个人 Codex (写详细内容+提示词)</option>
-                <option value="auto">自动优选</option>
+                <option value="auto" selected>自动优选（agy → 个人订阅）</option>
+                <option value="glm_login">GLM-5.4 中文咨询主编 (glm-run · 零API)</option>
+                <option value="agy_login">Google Antigravity (agy · 零API订阅)</option>
+                <option value="claude_login">Claude / GLM-5 (写详细PPT内容+提示词)</option>
+                <option value="codex_login">个人 Codex (写详细PPT内容+提示词)</option>
               </select>
             </div>
             <div>
@@ -511,10 +719,56 @@
           </div>
         </div>
 
+        <!-- Co-Production Option for Dynamic HTML Consulting Report -->
+        <div class="studio-inset p-3 space-y-2">
+          <label class="flex items-center justify-between gap-2 text-xs font-medium cursor-pointer" style="color: var(--text-primary);">
+            <span>同时联产「动态交互 HTML 咨询报告」</span>
+            <input id="coProduceHtmlCheck" type="checkbox" checked class="rounded" />
+          </label>
+          <div class="grid grid-cols-1 gap-2">
+            <div>
+              <label for="coProduceReportMode" class="block text-[10px] mb-1" style="color: var(--text-muted);">报告生成引擎</label>
+              <select id="coProduceReportMode" class="studio-input w-full px-2 py-1 text-[11px]">
+                <option value="ai" selected>AI 智能选图（5类咨询图种+引文）</option>
+                <option value="local">本地高速排版（零模型等待）</option>
+              </select>
+            </div>
+            <div>
+              <label for="coProduceEngineMode" class="block text-[10px] mb-1" style="color: var(--text-muted);">AI 主笔路线</label>
+              <select id="coProduceEngineMode" class="studio-input w-full px-2 py-1 text-[11px]">
+                <option value="dual" selected>双核精研（Codex结构+中文主编润色）</option>
+                <option value="glm">GLM-5.4 中文主编</option>
+                <option value="codex">Codex 数据严谨</option>
+                <option value="agy">Google Antigravity (agy)</option>
+              </select>
+            </div>
+            <div>
+              <label for="coProduceBrandSelect" class="block text-[10px] mb-1" style="color: var(--text-muted);">报告品牌色板</label>
+              <select id="coProduceBrandSelect" class="studio-input w-full px-2 py-1 text-[11px]">
+                <option value="">跟随左侧所选母版</option>
+              </select>
+            </div>
+            <div>
+              <label for="coProduceHeroStyle" class="block text-[10px] mb-1" style="color: var(--text-muted);">首屏主视觉</label>
+              <select id="coProduceHeroStyle" class="studio-input w-full px-2 py-1 text-[11px]">
+                <option value="auto" selected>自动（汽车主题 3D 展厅 · 支持页内切换 4 方案）</option>
+                <option value="3d">3D 实景展厅（360°旋转+分层拆解）</option>
+                <option value="cockpit">动态数据驾驶舱（实时动态图表+KPI）</option>
+                <option value="xray">CAD 工程透视扫描（剖切电池底盘）</option>
+                <option value="editorial">极简数据封面</option>
+              </select>
+            </div>
+            <label class="flex items-center justify-between gap-2 text-[11px] cursor-pointer pt-0.5" style="color: var(--text-secondary);">
+              <span>PPTX 导出采用高管紧凑版（约 12 页）</span>
+              <input id="coProduceCompactCheck" type="checkbox" class="rounded" />
+            </label>
+          </div>
+        </div>
+
         <!-- Submit Action Button -->
         <button id="submitBtn" onclick="startMasterAgentTask()"
           class="btn-primary-ink w-full py-3 px-4 font-medium text-sm flex items-center justify-center gap-2 cursor-pointer">
-          <span>① 规划详细内容 → ② 交由 Codex/Claude 生成 → ③ 主 Agent 验收</span>
+          <span>① 规划详细内容 → ② 交由 Codex/Claude 生成 → ③ 文件检查</span>
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>
@@ -540,7 +794,7 @@
         </div>
 
         <div id="sseLogs" class="studio-inset p-3 h-24 overflow-y-auto font-mono-code text-xs space-y-1" style="color: var(--text-secondary);">
-          <div>[就绪] ① Claude 编写详细PPT脚本与提示词 → ② 直接发给 Codex (image_gen 纯图片PPT) 或 Claude 执行 → ③ 主 Agent 验收交差</div>
+          <div>[就绪] ① 编写脚本与提示词 → ② Codex 或 Claude 执行 → ③ 文件检查；内容仍需复核</div>
         </div>
       </div>
 
@@ -585,7 +839,7 @@
       <div id="qaReportCard" class="hidden studio-card p-4 border-l-4" style="border-left-color: var(--status-ok-text);">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-2">
-            <span class="badge-ok text-[11px] font-mono-code px-2 py-0.5 rounded font-semibold">STAGE 3 · 主 Agent 终审验收报告</span>
+            <span class="badge-ok text-[11px] font-mono-code px-2 py-0.5 rounded font-semibold">阶段三 · 文件检查报告（内容未审核）</span>
             <span id="qaVerdictTitle" class="text-xs font-semibold" style="color: var(--text-primary);">验收通过</span>
           </div>
           <span id="qaMetaStats" class="text-[11px] font-mono-code" style="color: var(--text-muted);"></span>
@@ -646,6 +900,36 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- 4. Dynamic Interactive HTML Consulting Report & WeChat Share Card -->
+      <div id="dynamicHtmlCard" class="studio-card p-5 flex flex-col gap-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border-hairline);">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-semibold" style="color: var(--text-primary);">动态交互 HTML 咨询报告与微信短链分发</h3>
+              <span id="htmlReportStatusBadge" class="text-[11px] font-mono-code px-2 py-0.5 rounded studio-subtle" style="color: var(--text-secondary);">待命</span>
+            </div>
+            <p id="htmlReportStatusMsg" class="text-xs mt-0.5" style="color: var(--text-muted);">勾选左侧「同时联产」或选择「动态 HTML」，同一份材料即可输出自带全屏路演与 5 类交互图表的离线网页及微信免登录短链。</p>
+          </div>
+          <div id="htmlReportActions" class="hidden flex flex-wrap items-center gap-2">
+            <a id="htmlReportPreviewBtn" href="#" target="_blank" rel="noopener" class="btn-secondary px-3 py-1.5 text-xs font-medium">
+              在线预览 / 全屏路演 ↗
+            </a>
+            <a id="htmlReportDownloadBtn" href="#" download class="btn-primary-ink px-3 py-1.5 text-xs font-medium">
+              下载离线单文件 (.html)
+            </a>
+            <a id="htmlReportPptxBtn" href="#" download class="btn-secondary px-3 py-1.5 text-xs font-medium">
+              导出同源 .PPTX
+            </a>
+            <button id="htmlReportShareBtn" type="button" class="btn-secondary px-3 py-1.5 text-xs font-semibold cursor-pointer" style="border-color: var(--accent-brand); color: var(--accent-brand);">
+              微信只读短链
+            </button>
+          </div>
+        </div>
+        <div id="recentHtmlReports" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <div class="col-span-2 py-3 text-center studio-inset" style="color: var(--text-muted);">登录后自动加载我保存的动态交互报告</div>
+        </div>
       </div>
     </section>
   </main>
@@ -785,7 +1069,7 @@
       "type": "streamable-http",
       "url": "http://127.0.0.1:8000/mcp",
       "headers": {
-        "Authorization": "Bearer sk-mcp-demo-pro-8899"
+        "Authorization": "Bearer YOUR_PRIVATE_API_KEY"
       }
     }
   }
@@ -793,8 +1077,77 @@
     </div>
   </div>
 
+  <!-- Modal 4: WeChat Read-Only Shortlink Share -->
+  <div id="hubShareModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="studio-card max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-hairline);">
+        <div>
+          <h3 id="hubShareTitle" class="text-base font-semibold" style="color: var(--text-primary);">微信免登录只读短链</h3>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">外发同事/客户只读浏览，不带编辑与后台权限</p>
+        </div>
+        <button onclick="closeHubShareModal()" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">关闭</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="hubShareTtl" class="block text-xs mb-1" style="color: var(--text-secondary);">有效期</label>
+          <select id="hubShareTtl" class="studio-input w-full px-2.5 py-1.5 text-xs">
+            <option value="168" selected>7 天（推荐）</option>
+            <option value="24">24 小时</option>
+            <option value="720">30 天</option>
+            <option value="0">长期有效</option>
+          </select>
+        </div>
+        <div>
+          <label for="hubSharePasscode" class="block text-xs mb-1" style="color: var(--text-secondary);">访问口令（可选）</label>
+          <input id="hubSharePasscode" type="text" maxlength="32" placeholder="留空免口令" class="studio-input w-full px-2.5 py-1.5 text-xs" />
+        </div>
+      </div>
+      <button id="hubShareCreateBtn" type="button" onclick="createHubShare()" class="btn-primary-ink w-full py-2 text-xs font-medium cursor-pointer">
+        生成只读短链并复制
+      </button>
+      <div id="hubShareStatus" class="text-xs font-mono-code" style="color: var(--accent-brand);"></div>
+      <div id="hubShareList" class="space-y-2 text-xs"></div>
+    </div>
+  </div>
+
   <script>
-    const API_KEY = "sk-mcp-demo-pro-8899";
+    // Credentials stay in an HttpOnly session cookie, never in URLs or storage.
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = async (...args) => {
+      const response = await nativeFetch(...args);
+      if (response.status === 401) showLogin();
+      if (response.status === 403) throw new Error("需要管理员权限或会话来源校验失败");
+      return response;
+    };
+
+    function showLogin() {
+      if (document.getElementById("loginPanel")) return;
+      const panel = document.createElement("div");
+      panel.id = "loginPanel";
+      panel.style.cssText = "position:fixed;inset:0;z-index:9999;background:#111e;display:grid;place-items:center";
+      panel.innerHTML = '<form style="background:white;color:#111;padding:32px;border-radius:12px;min-width:300px"><h2>登录 NBPPT</h2><p>输入管理员提供的访问密钥</p><input type="password" autocomplete="current-password" required aria-label="访问密钥" style="border:1px solid #999;padding:8px;width:100%"><button type="submit" style="margin-top:16px">登录</button><p role="alert"></p></form>';
+      panel.querySelector("form").onsubmit = async event => {
+        event.preventDefault();
+        const input = panel.querySelector("input");
+        const response = await nativeFetch("/api/session", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({api_key:input.value})});
+        input.value = "";
+        if (response.ok) { panel.remove(); if(new URLSearchParams(location.search).get('next')==='reports'){location.assign('/reports');return;} await refreshHealthAndWallet(); }
+        else panel.querySelector('[role="alert"]').textContent = "登录失败，请检查访问密钥或 HTTPS 配置。";
+      };
+      document.body.appendChild(panel);
+    }
+
+    async function logoutSession() {
+      const response = await fetch("/api/session", {method:"DELETE"});
+      if (response.ok) location.reload();
+    }
+
+    function escapedData(value) {
+      if (typeof value === "string") return value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      if (Array.isArray(value)) return value.map(escapedData);
+      if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k,v]) => [k,escapedData(v)]));
+      return value;
+    }
     let currentTaskType = "ppt";
     let currentTemplateId = "auto";
 
@@ -854,10 +1207,18 @@
 
     function selectTaskType(t) {
       currentTaskType = t;
-      ["ppt", "video", "composite"].forEach(k => {
+      ["ppt", "video", "composite", "html"].forEach(k => {
         const el = document.getElementById("btnType_" + k);
         if (el) el.classList.toggle("active", k === t);
       });
+      const coCheck = document.getElementById("coProduceHtmlCheck");
+      const btnText = document.querySelector("#submitBtn span");
+      if (t === "html") {
+        if (coCheck) coCheck.checked = true;
+        if (btnText) btnText.textContent = "直出动态交互 HTML 咨询报告（5类图种 + 全屏路演）";
+      } else {
+        if (btnText) btnText.textContent = "① 规划详细内容 → ② 交由 Codex/Claude 生成 → ③ 文件检查";
+      }
     }
 
     function updateTemplateLivePreview(tplId, customTitle) {
@@ -889,6 +1250,7 @@
         sel.value = tplId;
       }
       updateTemplateLivePreview(tplId);
+      syncHtmlReportPptxLink();
     }
 
     function fillPreset(idx) {
@@ -912,14 +1274,326 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    let activeShareJobId = "";
+    let lastHtmlReportJobId = "";
+
+    function buildReportPptxUrl(jobId) {
+      if (!jobId) return "#";
+      const rawBrand = document.getElementById("coProduceBrandSelect")?.value || "";
+      const tpl = (rawBrand && rawBrand !== "__default__")
+        ? rawBrand
+        : ((currentTemplateId && currentTemplateId !== "auto") ? currentTemplateId : "");
+      const compact = Boolean(document.getElementById("coProduceCompactCheck")?.checked);
+      const qs = new URLSearchParams();
+      if (tpl) qs.set("template_id", tpl);
+      if (compact) qs.set("compact", "true");
+      const q = qs.toString();
+      return `/api/reports/jobs/${jobId}/download.pptx` + (q ? `?${q}` : "");
+    }
+
+    function syncHtmlReportPptxLink() {
+      const pptxBtn = document.getElementById("htmlReportPptxBtn");
+      if (pptxBtn && lastHtmlReportJobId) pptxBtn.href = buildReportPptxUrl(lastHtmlReportJobId);
+      document.querySelectorAll("a.report-pptx-link[data-job-id]").forEach(a => {
+        a.href = buildReportPptxUrl(a.dataset.jobId);
+      });
+    }
+
+    async function loadHubMetadata() {
+      try {
+        const [subRes, assetRes] = await Promise.all([
+          nativeFetch("/api/hub/subscriptions"),
+          nativeFetch("/api/hub/assets"),
+        ]);
+        if (subRes.ok) {
+          const snap = await subRes.json();
+          const channels = snap.channels || {};
+          const strip = document.getElementById("hubSubStrip");
+          if (strip) {
+            strip.replaceChildren();
+            ["agy", "glm", "gemini", "codex", "claude"].forEach(name => {
+              const info = channels[name];
+              if (!info) return;
+              const chip = document.createElement("span");
+              const ready = Boolean(info.available && info.logged_in);
+              chip.className = "font-mono-code text-[10px] px-1.5 py-0.5 rounded " + (ready ? "badge-ok" : "studio-subtle");
+              chip.textContent = ready ? `${name} ✓` : `${name} ✕`;
+              strip.appendChild(chip);
+            });
+          }
+          const badge = document.getElementById("badgeMasterEngine");
+          if (badge && (!badge.textContent || badge.textContent === "检测中")) {
+            const active = ["glm", "agy", "codex", "claude", "gemini"].filter(k => channels[k]?.available && channels[k]?.logged_in);
+            badge.textContent = active.length ? `在线(${active.join("/")})` : "待配置订阅";
+          }
+        }
+        if (assetRes.ok) {
+          const assets = await assetRes.json();
+          const skills = assets.skills || [];
+          const templates = assets.templates || [];
+          const box = document.getElementById("hubSkillsDynamic");
+          if (box && skills.length) {
+            box.replaceChildren();
+            skills.forEach(sk => {
+              const pill = document.createElement("span");
+              const missing = sk.status === "missing_link";
+              pill.className = "px-2 py-0.5 rounded font-mono-code text-[10px] " + (missing ? "badge-warn" : "studio-subtle");
+              pill.textContent = missing ? `${sk.name} (缺失链接)` : sk.name;
+              box.appendChild(pill);
+            });
+          }
+          const summary = document.getElementById("hubAssetsSummary");
+          if (summary) summary.textContent = `${skills.length} 技能 · ${templates.length} 母版包`;
+          const brandSel = document.getElementById("coProduceBrandSelect");
+          if (brandSel && brandSel.options.length <= 1 && templates.length) {
+            const defOpt = document.createElement("option");
+            defOpt.value = "__default__";
+            defOpt.textContent = "默认编辑风格（暖纸白 / 铜橙）";
+            brandSel.appendChild(defOpt);
+            templates.forEach(tpl => {
+              const opt = document.createElement("option");
+              opt.value = tpl.id;
+              opt.textContent = tpl.name;
+              brandSel.appendChild(opt);
+            });
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateDynamicHtmlPanel(jobId, stateObj) {
+      const badge = document.getElementById("htmlReportStatusBadge");
+      const msg = document.getElementById("htmlReportStatusMsg");
+      const acts = document.getElementById("htmlReportActions");
+      const prevBtn = document.getElementById("htmlReportPreviewBtn");
+      const dlBtn = document.getElementById("htmlReportDownloadBtn");
+      const pptxBtn = document.getElementById("htmlReportPptxBtn");
+      const shareBtn = document.getElementById("htmlReportShareBtn");
+      if (badge) {
+        const label = stateObj.state === "completed" ? "已就绪" : stateObj.state === "failed" ? "失败" : "生成中";
+        badge.textContent = label;
+        badge.className = "text-[11px] font-mono-code px-2 py-0.5 rounded " + (stateObj.state === "completed" ? "badge-ok" : stateObj.state === "failed" ? "badge-warn" : "studio-subtle");
+      }
+      if (msg && stateObj.message) msg.textContent = stateObj.message;
+      if (acts) acts.classList.toggle("hidden", stateObj.state !== "completed");
+      if (stateObj.state === "completed") {
+        if (jobId) lastHtmlReportJobId = jobId;
+        if (prevBtn) prevBtn.href = stateObj.preview_url || `/api/reports/preview/${jobId}`;
+        if (dlBtn) dlBtn.href = `/api/reports/jobs/${jobId}/download`;
+        if (pptxBtn) pptxBtn.href = buildReportPptxUrl(jobId);
+        if (shareBtn) shareBtn.onclick = () => openHubShareModal(jobId, stateObj.title || "动态交互报告");
+      }
+    }
+
+    async function pollHtmlReportJob(jobId, syncMainProgress = false) {
+      let pct = 18;
+      for (;;) {
+        const resp = await fetch(`/api/reports/jobs/${jobId}`);
+        if (!resp.ok) throw new Error("读取动态报告状态失败");
+        const st = await resp.json();
+        updateDynamicHtmlPanel(jobId, st);
+        if (syncMainProgress) {
+          pct = st.state === "completed" ? 100 : Math.min(92, pct + 12);
+          document.getElementById("progressBar").style.width = `${pct}%`;
+          document.getElementById("progressPct").textContent = `${pct}%`;
+        }
+        if (st.state === "completed") {
+          appendLog(`[动态HTML完成] 《${st.title || "研究报告"}》已通过引文与结构校验，可预览、下载或生成微信短链`, true);
+          await loadRecentHtmlReports();
+          return st;
+        }
+        if (st.state === "failed") {
+          appendLog(`[动态HTML失败] ${st.message || "生成失败"}`, true);
+          return st;
+        }
+        await new Promise(r => setTimeout(r, 1800));
+      }
+    }
+
+    async function loadRecentHtmlReports() {
+      const box = document.getElementById("recentHtmlReports");
+      if (!box) return;
+      try {
+        const resp = await nativeFetch("/api/reports/jobs");
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const items = (data.items || []).slice(0, 6);
+        box.replaceChildren();
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "col-span-2 py-3 text-center studio-inset";
+          empty.style.color = "var(--text-muted)";
+          empty.textContent = "暂无已保存的动态报告；在左侧发起一次联产或直接选择「动态 HTML」即可生成。";
+          box.appendChild(empty);
+          return;
+        }
+        items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "studio-inset p-3 flex flex-col gap-2";
+          const head = document.createElement("div");
+          head.className = "flex items-center justify-between gap-2";
+          const ttl = document.createElement("strong");
+          ttl.className = "truncate";
+          ttl.style.color = "var(--text-primary)";
+          ttl.textContent = item.title || "研究报告";
+          const tag = document.createElement("span");
+          tag.className = "font-mono-code text-[10px] px-1.5 py-0.5 rounded " + (item.state === "completed" ? "badge-ok" : item.state === "failed" ? "badge-warn" : "studio-subtle");
+          tag.textContent = item.state === "completed" ? "已保存" : item.state === "failed" ? "失败" : "进行中";
+          head.append(ttl, tag);
+          card.appendChild(head);
+          if (item.state === "completed") {
+            const row = document.createElement("div");
+            row.className = "flex flex-wrap gap-1.5";
+            const aPrev = document.createElement("a");
+            aPrev.href = item.preview_url || `/api/reports/preview/${item.id}`;
+            aPrev.target = "_blank";
+            aPrev.rel = "noopener";
+            aPrev.className = "btn-secondary px-2 py-1 text-[11px]";
+            aPrev.textContent = "预览/路演 ↗";
+            const aDl = document.createElement("a");
+            aDl.href = `/api/reports/jobs/${item.id}/download`;
+            aDl.className = "btn-secondary px-2 py-1 text-[11px]";
+            aDl.textContent = "下载 .html";
+            const aPptx = document.createElement("a");
+            aPptx.href = buildReportPptxUrl(item.id);
+            aPptx.dataset.jobId = item.id;
+            aPptx.className = "btn-secondary px-2 py-1 text-[11px] report-pptx-link";
+            aPptx.textContent = "同源 .pptx";
+            const bShare = document.createElement("button");
+            bShare.type = "button";
+            bShare.className = "btn-secondary px-2 py-1 text-[11px] cursor-pointer";
+            bShare.textContent = "微信短链";
+            bShare.onclick = () => openHubShareModal(item.id, item.title || "动态交互报告");
+            row.append(aPrev, aDl, aPptx, bShare);
+            card.appendChild(row);
+          }
+          box.appendChild(card);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function openHubShareModal(jobId, title) {
+      activeShareJobId = jobId;
+      document.getElementById("hubShareTitle").textContent = `微信只读短链 · ${title || "研究报告"}`;
+      document.getElementById("hubShareStatus").textContent = "";
+      document.getElementById("hubShareModal").classList.remove("hidden");
+      loadHubShares();
+    }
+    function closeHubShareModal() {
+      document.getElementById("hubShareModal").classList.add("hidden");
+    }
+    async function loadHubShares() {
+      const box = document.getElementById("hubShareList");
+      if (!box || !activeShareJobId) return;
+      box.replaceChildren();
+      try {
+        const res = await fetch(`/api/reports/jobs/${activeShareJobId}/shares`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const items = data.items || [];
+        if (!items.length) {
+          const empty = document.createElement("p");
+          empty.style.color = "var(--text-muted)";
+          empty.textContent = "尚无分享短链，点击上方按钮即可生成。";
+          box.appendChild(empty);
+          return;
+        }
+        items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "studio-inset p-2.5 space-y-1.5";
+          const top = document.createElement("div");
+          top.className = "flex justify-between items-center";
+          const s1 = document.createElement("span");
+          s1.className = "font-medium";
+          s1.textContent = (item.active ? "有效" : "已失效") + (item.has_passcode ? " · 口令保护" : " · 免口令");
+          const s2 = document.createElement("span");
+          s2.style.color = "var(--text-muted)";
+          s2.textContent = `浏览 ${item.views || 0} 次`;
+          top.append(s1, s2);
+          const urlLine = document.createElement("div");
+          urlLine.className = "font-mono-code break-all text-[11px]";
+          const absUrl = location.origin + item.share_url;
+          urlLine.style.color = "var(--accent-brand)";
+          urlLine.textContent = absUrl;
+          const bar = document.createElement("div");
+          bar.className = "flex gap-1.5";
+          const cp = document.createElement("button");
+          cp.type = "button";
+          cp.className = "btn-secondary px-2 py-0.5 text-[11px] cursor-pointer";
+          cp.textContent = "复制";
+          cp.onclick = async () => {
+            try { await navigator.clipboard?.writeText(absUrl); } catch {}
+            document.getElementById("hubShareStatus").textContent = "已复制：" + absUrl;
+          };
+          const op = document.createElement("a");
+          op.href = item.share_url;
+          op.target = "_blank";
+          op.rel = "noopener";
+          op.className = "btn-secondary px-2 py-0.5 text-[11px]";
+          op.textContent = "打开 ↗";
+          bar.append(cp, op);
+          if (item.active) {
+            const rv = document.createElement("button");
+            rv.type = "button";
+            rv.className = "btn-secondary px-2 py-0.5 text-[11px] cursor-pointer";
+            rv.style.color = "#DC2626";
+            rv.textContent = "撤回失效";
+            rv.onclick = async () => {
+              await fetch(`/api/reports/shares/${item.token}`, { method: "DELETE" });
+              await loadHubShares();
+            };
+            bar.appendChild(rv);
+          }
+          card.append(top, urlLine, bar);
+          box.appendChild(card);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    async function createHubShare() {
+      if (!activeShareJobId) return;
+      const btn = document.getElementById("hubShareCreateBtn");
+      btn.disabled = true;
+      try {
+        const ttlVal = document.getElementById("hubShareTtl").value;
+        const passVal = document.getElementById("hubSharePasscode").value.trim();
+        const res = await fetch(`/api/reports/jobs/${activeShareJobId}/share`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ttl_hours: ttlVal === "0" ? null : Number(ttlVal), passcode: passVal }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "创建短链失败");
+        document.getElementById("hubSharePasscode").value = "";
+        const absUrl = location.origin + data.share_url;
+        try { await navigator.clipboard?.writeText(absUrl); } catch {}
+        document.getElementById("hubShareStatus").textContent = "短链已生成并复制：" + absUrl;
+        await loadHubShares();
+      } catch (e) {
+        document.getElementById("hubShareStatus").textContent = e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     async function refreshHealthAndWallet() {
       try {
+        await loadHubMetadata();
         const [hResp, wResp] = await Promise.all([
-          fetch("/health"),
-          fetch(`/api/wallet?api_key=${API_KEY}`)
+          fetch("/api/session"),
+          fetch("/api/wallet")
         ]);
         if (hResp.ok) {
-          const h = await hResp.json();
+          const session = await hResp.json();
+          loadRecentHtmlReports();
+          document.querySelectorAll('[onclick="openModelSettingsModal()"], [onclick="openTopupModal()"]').forEach(el => { el.hidden = !session.admin; });
+          const detail = session.admin ? await fetch("/api/health/details") : null;
+          const h = detail && detail.ok ? await detail.json() : {};
           const cli = h.local_cli_status || {};
           const mc = h.models_configured || {};
           const engineBadge = document.getElementById("badgeMasterEngine");
@@ -941,8 +1615,8 @@
         }
         if (wResp.ok) {
           const w = await wResp.json();
-          document.getElementById("walletBalance").textContent = w.balance;
-          document.getElementById("walletFrozen").textContent = w.frozen;
+          document.getElementById("walletBalance").textContent = w.user.credits_available;
+          document.getElementById("walletFrozen").textContent = w.user.credits_frozen;
         }
       } catch (e) {
         console.error(e);
@@ -951,6 +1625,7 @@
 
     function renderOutlineAndSlides(enSpec) {
       if (!enSpec) return;
+      enSpec = escapedData(enSpec);
       const tpl = enSpec.matched_template || {};
       document.getElementById("matchedTemplateBadge").textContent = `母版：${tpl.name || enSpec.template_id}`;
       document.getElementById("compilerEngineBadge").textContent = enSpec.compiler_engine || "Master Agent";
@@ -1007,12 +1682,13 @@
     }
 
     function renderQaReport(qa) {
+      qa = escapedData(qa);
       const card = document.getElementById("qaReportCard");
       if (!card || !qa) return;
       card.classList.remove("hidden");
       const actualCnt = qa.delivered_slides ?? qa.actual_slides ?? 0;
       const plannedCnt = qa.planned_slides ?? qa.expected_slides ?? actualCnt;
-      document.getElementById("qaVerdictTitle").textContent = qa.verdict_cn || "验收完成";
+      document.getElementById("qaVerdictTitle").textContent = qa.verdict_cn || "文件检查完成；内容未审核";
       document.getElementById("qaMetaStats").textContent = `${actualCnt}/${plannedCnt} 页 · PPTX ${qa.pptx_size_kb || 0} KB`;
       const checksList = document.getElementById("qaChecksList");
       const rawChecks = qa.checks_cn || qa.checks || [];
@@ -1032,6 +1708,8 @@
     }
 
     function renderDeliverables(cdnUrls) {
+      const safeUrl = u => typeof u === "string" && /^\/artifacts\/(ppt|video|composite)_[a-f0-9]{10}\/[a-zA-Z0-9_./-]+$/.test(u) && !u.includes("..") ? u : null;
+      cdnUrls = Object.fromEntries(Object.entries(cdnUrls).map(([k,v]) => [k, Array.isArray(v) ? v.map(safeUrl).filter(Boolean) : safeUrl(v)]));
       const pptBtn = document.getElementById("pptxDownloadBtn");
       const htmlBtn = document.getElementById("htmlDeckBtn");
       const mp4Btn = document.getElementById("mp4DownloadBtn");
@@ -1097,12 +1775,63 @@
       const qaCard = document.getElementById("qaReportCard");
       if (qaCard) qaCard.classList.add("hidden");
 
+      const wantsHtml = currentTaskType === "html" || Boolean(document.getElementById("coProduceHtmlCheck")?.checked);
+      const wantsPpt = currentTaskType !== "html";
+      const reportMode = document.getElementById("coProduceReportMode")?.value || "ai";
+      const reportEngineMode = document.getElementById("coProduceEngineMode")?.value || "dual";
+      const reportHeroStyle = document.getElementById("coProduceHeroStyle")?.value || "auto";
+      const rawBrandSel = document.getElementById("coProduceBrandSelect")?.value || "";
+      const brandId = rawBrandSel === "__default__" ? "" : rawBrandSel;
+      const reportTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "night" : "paper";
+
       appendLog(
-        `启动三阶段流水线 · 阶段1(策划:${masterEngine}) -> 阶段2(执行:${executionMode}) -> 阶段3(主Agent终审)`,
+        wantsPpt
+          ? `启动三阶段流水线 · 阶段1(策划:${masterEngine}) -> 阶段2(执行:${executionMode}) -> 阶段3(文件检查)${wantsHtml ? " + 动态HTML联产(" + reportEngineMode + ")" : ""}`
+          : `启动动态交互 HTML 咨询报告生成（引擎:${reportMode} · 路线:${reportEngineMode}）`,
         true
       );
 
       try {
+        let htmlPollPromise = null;
+        if (wantsHtml) {
+          const coResp = await fetch("/api/hub/coproduce", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              content: finalPrompt,
+              title: "",
+              brand_id: brandId,
+              theme: reportTheme,
+              report_mode: reportMode,
+              engine_mode: reportEngineMode,
+              hero_style: reportHeroStyle,
+              template_id: currentTemplateId,
+              slide_count: slideCount,
+              compact: Boolean(document.getElementById("coProduceCompactCheck")?.checked),
+              produce_html: true,
+              produce_ppt: wantsPpt,
+            }),
+          });
+          if (coResp.ok) {
+            const coData = await coResp.json();
+            if (coData.html_job?.id) {
+              updateDynamicHtmlPanel(coData.html_job.id, { state: "generating", message: "正在组织咨询报告论据、引文与 5 类交互图种..." });
+              appendLog(`[动态HTML已排队] 任务 ${coData.html_job.id} 后台生成中...`, true);
+              htmlPollPromise = pollHtmlReportJob(coData.html_job.id, !wantsPpt);
+            }
+          } else {
+            const errJson = await coResp.json().catch(() => ({}));
+            const msg = errJson.detail || "动态 HTML 任务启动受限";
+            updateDynamicHtmlPanel("", { state: "failed", message: msg });
+            appendLog(`[动态HTML跳过] ${msg}`, false);
+          }
+        }
+
+        if (!wantsPpt) {
+          if (htmlPollPromise) await htmlPollPromise;
+          return;
+        }
+
         const resp = await fetch("/api/jobs/stream", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1114,7 +1843,6 @@
             duration_seconds: durationSec,
             master_reasoning_engine: masterEngine,
             execution_mode: executionMode,
-            api_key: API_KEY
           })
         });
 
@@ -1228,7 +1956,7 @@
       await fetch("/api/wallet/topup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ api_key: API_KEY, amount, channel: "微信支付 Native" })
+        body: JSON.stringify({ amount, channel: "管理员人工加款" })
       });
       closeTopupModal();
       await refreshHealthAndWallet();
@@ -1240,6 +1968,46 @@
     window.addEventListener("DOMContentLoaded", () => {
       syncThemeUI();
       fillPreset(0);
+      document.getElementById("coProduceBrandSelect")?.addEventListener("change", syncHtmlReportPptxLink);
+      document.getElementById("coProduceCompactCheck")?.addEventListener("change", syncHtmlReportPptxLink);
+      const pf = document.getElementById("promptFileInput");
+      if (pf) {
+        pf.addEventListener("change", async e => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          try {
+            const lower = f.name.toLowerCase();
+            if (lower.endsWith(".txt") || lower.endsWith(".md")) {
+              const text = await f.text();
+              if (text.length > 60000) {
+                appendLog("导入材料超过 60,000 字上限，请精简后再导入。", true);
+                return;
+              }
+              document.getElementById("promptInput").value = text;
+              appendLog(`已导入材料《${f.name}》（${text.length.toLocaleString()} 字）`, true);
+            } else {
+              if (f.size > 15000000) {
+                appendLog("文档大小超过 15 MB 上限，请拆分后再导入。", true);
+                return;
+              }
+              const fd = new FormData();
+              fd.append("file", f);
+              appendLog(`正在解析文档《${f.name}》...`);
+              const res = await fetch("/api/reports/parse-file", { method: "POST", body: fd });
+              const out = await res.json().catch(() => ({}));
+              if (!res.ok) {
+                appendLog(typeof out.detail === "string" ? out.detail : `文档解析失败：${f.name}`, true);
+                return;
+              }
+              document.getElementById("promptInput").value = out.text || "";
+              const note = out.notes?.length ? `（${out.notes.join("；")}）` : "";
+              appendLog(`已解析文档《${f.name}》（${(out.char_count || 0).toLocaleString()} 字）${note}`, true);
+            }
+          } finally {
+            e.target.value = "";
+          }
+        });
+      }
       refreshHealthAndWallet();
     });
   </script>

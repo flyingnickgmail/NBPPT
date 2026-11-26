@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NBPPT · 知识技能中台原型</title>
+<style>
+  :root {
+    --paper: #F6F5F1;
+    --surface: #FFFDF9;
+    --soft: #EDE8DF;
+    --ink: #242522;
+    --secondary: #484640;
+    --muted: #68645D;
+    --line: rgba(36, 37, 34, 0.12);
+    --line-strong: rgba(36, 37, 34, 0.22);
+    --accent: #A34F2D;
+    --accent-hover: #8C4123;
+    --accent-soft: rgba(163, 79, 45, 0.10);
+    --accent-ink: #FFFDF9;
+    --teal: #0D7480;
+    --teal-soft: rgba(13, 116, 128, 0.10);
+    --green: #2D6A4F;
+    --green-soft: rgba(45, 106, 79, 0.10);
+    --red: #A53D32;
+    --red-soft: rgba(165, 61, 50, 0.10);
+    --shadow-sm: 0 1px 2px rgba(36, 37, 34, 0.05);
+    --shadow-md: 0 8px 24px rgba(36, 37, 34, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --paper: #1B1A18;
+    --surface: #24221F;
+    --soft: #302D29;
+    --ink: #F6F5F1;
+    --secondary: #DCD6CC;
+    --muted: #A9A298;
+    --line: rgba(246, 245, 241, 0.12);
+    --line-strong: rgba(246, 245, 241, 0.24);
+    --accent: #E6A07E;
+    --accent-hover: #EEB396;
+    --accent-soft: rgba(230, 160, 126, 0.14);
+    --accent-ink: #1B1A18;
+    --teal: #58B4BF;
+    --teal-soft: rgba(88, 180, 191, 0.14);
+    --green: #6AC496;
+    --green-soft: rgba(106, 196, 150, 0.14);
+    --red: #F09A8B;
+    --red-soft: rgba(240, 154, 139, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1B1A18;
+      --surface: #24221F;
+      --soft: #302D29;
+      --ink: #F6F5F1;
+      --secondary: #DCD6CC;
+      --muted: #A9A298;
+      --line: rgba(246, 245, 241, 0.12);
+      --line-strong: rgba(246, 245, 241, 0.24);
+      --accent: #E6A07E;
+      --accent-hover: #EEB396;
+      --accent-soft: rgba(230, 160, 126, 0.14);
+      --accent-ink: #1B1A18;
+      --teal: #58B4BF;
+      --teal-soft: rgba(88, 180, 191, 0.14);
+      --green: #6AC496;
+      --green-soft: rgba(106, 196, 150, 0.14);
+      --red: #F09A8B;
+      --red-soft: rgba(240, 154, 139, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: transparent; padding: 0; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease; }
+  button:active { transform: translateY(1px); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+  /* Layout Shell */
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .topbar-inner { max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--ink); color: var(--paper); display: grid; place-items: center; flex-shrink: 0; }
+  .brand-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  .nav-tabs { display: flex; align-items: center; gap: 4px; background: var(--soft); padding: 4px; border-radius: 10px; border: 1px solid var(--line); overflow-x: auto; max-width: 100%; }
+  .nav-tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); font-size: 12px; color: var(--secondary); white-space: nowrap; }
+  .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .btn-ghost:hover { border-color: var(--line-strong); background: var(--soft); }
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .btn-secondary:hover { background: var(--soft); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+  .main-wrap { max-width: 1440px; margin: 0 auto; padding: 24px; }
+  .tab-panel[hidden] { display: none; }
+
+  /* Studio Header & Stepper */
+  .studio-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+  .studio-head h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .studio-head p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .preset-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .preset-label { font-size: 12px; color: var(--muted); }
+  .chip-btn { padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); font-size: 12px; color: var(--secondary); white-space: nowrap; }
+  .chip-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .chip-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+  .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+  .step-btn { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); text-align: left; }
+  .step-btn[aria-current="step"] { border-color: var(--accent); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent); }
+  .step-btn.done { border-color: var(--line-strong); }
+  .step-idx { width: 24px; height: 24px; border-radius: 6px; background: var(--soft); color: var(--muted); display: grid; place-items: center; font-size: 12px; font-weight: 600; font-family: var(--font-mono); flex-shrink: 0; }
+  .step-btn[aria-current="step"] .step-idx { background: var(--accent); color: var(--accent-ink); }
+  .step-btn.done .step-idx { background: var(--green-soft); color: var(--green); }
+  .step-title { font-size: 13px; font-weight: 600; }
+  .step-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Cards & Panels */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; min-width: 0; max-width: 100%; }
+  .card-sm { padding: 16px; }
+  .section-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  /* Step 1 Grid */
+  .step1-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr); gap: 20px; align-items: start; }
+  .step1-grid > * { min-width: 0; }
+  .dropzone { border: 1px dashed var(--line-strong); border-radius: var(--radius-md); padding: 16px; background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .dropzone-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 220px; }
+  .dropzone-info > div { min-width: 0; }
+  .drop-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); flex-shrink: 0; }
+  .file-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; max-width: 100%; }
+  .file-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); font-size: 12px; max-width: 100%; }
+  .file-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-chip button { color: var(--muted); display: inline-flex; flex-shrink: 0; }
+  .file-chip button:hover { color: var(--red); }
+
+  .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .textarea { width: 100%; min-height: 210px; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--paper); resize: vertical; font-size: 13px; line-height: 1.65; }
+  .input, .select { width: 100%; max-width: 100%; min-width: 0; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--paper); font-size: 13px; }
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+
+  .option-list { display: grid; gap: 8px; min-width: 0; }
+  .tpl-option { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); cursor: pointer; min-width: 0; max-width: 100%; }
+  .tpl-option.selected { border-color: var(--accent); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent); }
+  .swatches { display: flex; gap: 3px; flex-shrink: 0; }
+  .swatch-dot { width: 10px; height: 22px; border-radius: 3px; border: 1px solid var(--line); }
+
+  .deliv-check { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); cursor: pointer; min-width: 0; max-width: 100%; }
+  .deliv-check > div { min-width: 0; flex: 1; }
+  .deliv-check > div > div:first-child { flex-wrap: wrap; align-items: center; }
+  .deliv-check input { margin-top: 3px; accent-color: var(--accent); }
+  .tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 500; background: var(--soft); color: var(--secondary); border: 1px solid var(--line); white-space: nowrap; }
+  .tag-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
+  .tag-green { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .tag-red { background: var(--red-soft); color: var(--red); border-color: transparent; }
+
+  .cost-banner { margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--soft); border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  /* Step 2 Blueprint */
+  .framing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .framing-card { padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); }
+  .framing-card h4 { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .framing-card p { font-size: 13px; color: var(--ink); line-height: 1.5; }
+
+  .blueprint-list { display: grid; gap: 12px; }
+  .bp-card { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); }
+  .bp-card.disabled { opacity: 0.52; background: var(--paper); }
+  .bp-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); width: 28px; padding-top: 6px; }
+  .bp-title-input { width: 100%; border: 1px solid transparent; background: transparent; font-size: 15px; font-weight: 600; padding: 4px 8px; margin-left: -8px; border-radius: 6px; }
+  .bp-title-input:hover { border-color: var(--line); background: var(--paper); }
+  .bp-title-input:focus { border-color: var(--accent); background: var(--paper); }
+  .bp-meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .ev-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; font-family: var(--font-mono); }
+  .ev-pill:hover { background: var(--accent); color: var(--accent-ink); }
+  .bp-controls { display: flex; align-items: center; gap: 6px; }
+  .icon-btn { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: center; color: var(--secondary); }
+  .icon-btn:hover { background: var(--soft); color: var(--ink); }
+
+  .dispatch-strip { margin-top: 20px; padding: 14px 16px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .dispatch-lanes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--secondary); }
+
+  /* Step 3 Delivery */
+  .sub-tabs { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 20px; overflow-x: auto; }
+  .sub-tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+  .sub-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+
+  .ppt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+  .slide-stage { border-radius: var(--radius-md); border: 1px solid var(--line-strong); overflow: hidden; box-shadow: var(--shadow-md); }
+  .slide-canvas { aspect-ratio: 16 / 9; padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: background-color 220ms ease, color 220ms ease; }
+  .slide-topbar { display: flex; align-items: center; justify-content: space-between; font-size: 11px; letter-spacing: 0.04em; opacity: 0.72; border-bottom: 1px solid currentColor; padding-bottom: 8px; }
+  .slide-action-title { font-size: clamp(16px, 2vw, 22px); font-weight: 600; line-height: 1.35; margin: 14px 0 12px; }
+  .slide-body-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; flex: 1; align-items: center; min-height: 0; }
+  .slide-bullets { display: grid; gap: 8px; }
+  .slide-bullet { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.22); font-size: 12px; line-height: 1.45; }
+  .slide-visual-box { height: 100%; min-height: 150px; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.22); padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+  .slide-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11px; opacity: 0.72; padding-top: 8px; border-top: 1px solid rgba(128, 128, 128, 0.22); }
+
+  .slide-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .thumb-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 12px; }
+  .thumb-btn { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); text-align: left; font-size: 11px; }
+  .thumb-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+  .qa-box { padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); display: grid; gap: 12px; }
+  .qa-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; padding: 8px 10px; border-radius: 8px; background: var(--paper); }
+
+  /* Interactive Web Preview */
+  .web-frame-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .web-preview-shell { width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--paper); overflow: hidden; transition: max-width 220ms ease; box-shadow: var(--shadow-md); }
+  .web-preview-shell.mobile { max-width: 390px; }
+  .web-report-body { padding: 28px; display: grid; gap: 20px; }
+  .web-report-title { font-family: var(--font-serif); font-size: 24px; line-height: 1.3; font-weight: 700; }
+  .web-kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .web-preview-shell.mobile .web-kpi-row { grid-template-columns: 1fr; }
+  .web-kpi { padding: 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); }
+  .web-kpi .val { font-size: 22px; font-weight: 600; margin: 4px 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .interactive-chart { padding: 16px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); }
+  .chart-bars { display: grid; gap: 10px; margin-top: 12px; }
+  .chart-bar-btn { display: grid; grid-template-columns: 130px 1fr 72px; gap: 12px; align-items: center; text-align: left; padding: 6px 8px; border-radius: 6px; }
+  .chart-bar-btn:hover, .chart-bar-btn.active { background: var(--soft); }
+  .bar-track { height: 10px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+
+  /* Overview Poster */
+  .poster-wrap { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .poster-card { aspect-ratio: 4 / 5; background: #FFFDF9; color: #242522; border: 1px solid #D5CFC5; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-md); }
+  .poster-card h3 { font-family: var(--font-serif); font-size: 20px; line-height: 1.35; }
+  .poster-panel { padding: 10px 12px; border-left: 3px solid #A34F2D; background: #F6F5F1; border-radius: 0 8px 8px 0; font-size: 12px; }
+
+  /* Skill Hub & Asset Hub Grids */
+  .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .skill-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; cursor: pointer; }
+  .skill-card:hover { border-color: var(--line-strong); }
+  .skill-card h3 { font-size: 15px; font-weight: 600; }
+  .skill-card p { font-size: 13px; color: var(--muted); }
+
+  /* Pool & Concurrency Simulator */
+  .gantt-box { margin-top: 20px; display: grid; gap: 14px; }
+  .gantt-track { display: grid; gap: 6px; }
+  .gantt-lane { display: grid; grid-template-columns: 150px 1fr 72px; gap: 12px; align-items: center; }
+  .gantt-bar-wrap { height: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; position: relative; overflow: hidden; display: flex; align-items: center; gap: 2px; padding: 2px; }
+  .gantt-seg { height: 100%; border-radius: 4px; font-size: 10px; color: #FFFDF9; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); overflow: hidden; white-space: nowrap; }
+
+  /* Drawer & Modal */
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 18, 0.45); z-index: 50; display: flex; justify-content: flex-end; }
+  .drawer-backdrop[hidden] { display: none; }
+  .drawer { width: min(460px, 100vw); height: 100%; background: var(--surface); border-left: 1px solid var(--line); padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 18, 0.5); z-index: 60; display: grid; place-items: center; padding: 16px; }
+  .modal-backdrop[hidden] { display: none; }
+  .modal { width: min(500px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; display: grid; gap: 14px; box-shadow: var(--shadow-md); }
+  .code-block { padding: 12px; border-radius: var(--radius-sm); background: var(--paper); border: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; overflow-x: auto; white-space: pre; line-height: 1.5; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: var(--radius-sm); font-size: 13px; z-index: 80; box-shadow: var(--shadow-md); }
+  .toast[hidden] { display: none; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .step1-grid, .ppt-layout, .poster-wrap { grid-template-columns: minmax(0, 1fr); }
+    .framing-grid, .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .topbar-inner, .main-wrap { padding: 12px 16px; }
+    .nav-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; overflow-x: visible; }
+    .nav-tab { justify-content: center; padding: 8px 10px; font-size: 12px; }
+    .stepper, .framing-grid, .cards-3, .cards-2, .two-col { grid-template-columns: minmax(0, 1fr); }
+    .slide-body-grid { grid-template-columns: minmax(0, 1fr); }
+    .slide-canvas { padding: 16px; aspect-ratio: auto; min-height: 260px; }
+    .bp-card { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .chart-bar-btn, .gantt-lane { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .studio-head h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">NBPPT · 知识技能中台</div>
+          <div class="brand-sub">国内免翻直达 · 纯订阅分轨原型 v1.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="主功能区">
+        <button class="nav-tab" role="tab" data-tab="studio" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          创作工作台
+        </button>
+        <button class="nav-tab" role="tab" data-tab="skills" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          技能中台
+        </button>
+        <button class="nav-tab" role="tab" data-tab="assets" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          模板与知识库
+        </button>
+        <button class="nav-tab" role="tab" data-tab="pool" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          订阅算力池
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="status-pill">
+          <span class="dot-live"></span>
+          <span>API 账单 <strong class="num">¥0</strong> · 4 订阅轨就绪</span>
+        </div>
+        <button class="btn-ghost" id="theme-toggle" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          <span id="theme-label">暗房模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: STUDIO -->
+    <section id="tab-studio" class="tab-panel">
+      <div class="studio-head">
+        <div>
+          <h1>一次咨询级思考，多端交付 PPT 与交互方案网页</h1>
+          <p>由 Google 订阅轨负责业务审题与网页编排，Codex image_gen 专注中文高密视觉幻灯片，全链路 ¥0 API 账单。</p>
+        </div>
+        <div class="preset-bar">
+          <span class="preset-label">载入真实场景范本</span>
+          <button class="chip-btn active" data-preset="aftersales" type="button">汽车4S店售后诊断</button>
+          <button class="chip-btn" data-preset="yonyou" type="button">政企 BIP 数字化方案</button>
+          <button class="chip-btn" data-preset="policy" type="button">宏观政策深度研报</button>
+        </div>
+      </div>
+
+      <div class="stepper" role="navigation" aria-label="两段式出稿流程">
+        <button class="step-btn" id="step-btn-1" aria-current="step" data-step="1" type="button">
+          <span class="step-idx">01</span>
+          <div>
+            <div class="step-title">资料投喂与资产装配</div>
+            <div class="step-sub">传材料、选技能、绑自有品牌母版</div>
+          </div>
+        </button>
+        <button class="step-btn" id="step-btn-2" data-step="2" type="button">
+          <span class="step-idx">02</span>
+          <div>
+            <div class="step-title">咨询蓝图审阅台</div>
+            <div class="step-sub">先审基线与逐字证据，再决定页数版式</div>
+          </div>
+        </button>
+        <button class="step-btn" id="step-btn-3" data-step="3" type="button">
+          <span class="step-idx">03</span>
+          <div>
+            <div class="step-title">一稿多端交付与异模型质检</div>
+            <div class="step-sub">图片 PPT · 原生 PPTX · 交互网页 · 全景图</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="studio-step-1" class="step1-grid">
+        <div class="card">
+          <div class="section-label">
+            <span>原始业务材料（支持拖拽或粘贴）</span>
+            <span class="num" id="char-count">0 字</span>
+          </div>
+
+          <div class="dropzone">
+            <div class="dropzone-info">
+              <div class="drop-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:600;font-size:13px;">直接导入 PDF / DOCX / XLSX / PPTX / Markdown</div>
+                <div style="font-size:12px;color:var(--muted);">上传后自动抽取表格口径、数字边界与章节原文，保留可追溯引句。</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="btn-secondary btn-sm" style="cursor:pointer;">
+                选择本机文件
+                <input id="file-picker" type="file" multiple accept=".pdf,.docx,.xlsx,.pptx,.md,.txt" hidden />
+              </label>
+              <button class="btn-ghost btn-sm" id="add-mock-xlsx" type="button">+ 附带 DMS 经营表.xlsx</button>
+            </div>
+          </div>
+
+          <div class="file-chips" id="file-chips"></div>
+
+          <label class="field-label" for="material-input">补充说明或正文材料</label>
+          <textarea id="material-input" class="textarea" placeholder="粘贴会议纪要、经营台账、客户招标要求或调研文章..."></textarea>
+
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="audience-input">汇报对象与核心决策</label>
+              <input id="audience-input" class="input" type="text" />
+            </div>
+            <div>
+              <label class="field-label" for="pages-select">目标页数策略</label>
+              <select id="pages-select" class="select">
+                <option value="auto">由咨询内核按论点自动决定 (推荐)</option>
+                <option value="6">精简汇报 · 6 页</option>
+                <option value="12">完整方案 · 12 页</option>
+                <option value="24">深度咨询 · 24 页</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label"><span>装配咨询技能与品牌母版</span></div>
+
+          <div style="margin-bottom:16px;">
+            <label class="field-label" for="skill-select">1. 选用技能包 (Skill Pack)</label>
+            <select id="skill-select" class="select"></select>
+            <div id="skill-hint" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="field-label">2. 绑定自有品牌母版 (PPT 与网页共用色板)</div>
+            <div class="option-list" id="template-picker"></div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="field-label">3. 勾选交付形态（一次思考 · 多端输出）</div>
+            <div class="option-list">
+              <label class="deliv-check">
+                <input type="checkbox" id="chk-img-ppt" checked />
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;">
+                    <strong style="font-size:13px;">视觉级图片 PPT (.pptx)</strong>
+                    <span class="tag tag-accent">Codex image_gen</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);">1672×941 高密咨询排版原图，复杂架构与信息图首选</div>
+                </div>
+              </label>
+              <label class="deliv-check">
+                <input type="checkbox" id="chk-native-ppt" />
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;">
+                    <strong style="font-size:13px;">可编辑原生 PPTX (母版克隆)</strong>
+                    <span class="tag">Claude 轨</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);">套用客户 PPT 母版占位符，交付后可直接改字调表</div>
+                </div>
+              </label>
+              <label class="deliv-check">
+                <input type="checkbox" id="chk-web-report" checked />
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;">
+                    <strong style="font-size:13px;">高定交互方案网页 (单文件 HTML)</strong>
+                    <span class="tag tag-teal">Google agy/gemini</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);">响应式手机/桌面阅读，支持图表联动与点击追溯原文</div>
+                </div>
+              </label>
+              <label class="deliv-check">
+                <input type="checkbox" id="chk-overview-png" checked />
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;">
+                    <strong style="font-size:13px;">一页高管全景图 (.png)</strong>
+                    <span class="tag">Codex + Vision QA</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);">群聊转发 10 秒看懂核心判断与数据边界</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="cost-banner">
+            <div>
+              <div style="font-size:12px;color:var(--muted);">路由调度方式</div>
+              <div style="font-size:13px;font-weight:600;">纯订阅分轨 · 预计 API 费用 <span class="num" style="color:var(--green);">¥0.00</span></div>
+            </div>
+            <button class="btn-primary" id="btn-to-step2" type="button">生成咨询蓝图 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="studio-step-2" hidden>
+        <div class="section-label">
+          <span>业务审题四维卡（防止把正常流程差包装成虚假洞察）</span>
+          <span class="tag tag-teal">审题引擎: Google agy 订阅</span>
+        </div>
+        <div class="framing-grid" id="framing-grid"></div>
+
+        <div class="section-label">
+          <span>逐页咨询蓝图（可修改标题、切换图表形态、调整页序或点击查看原文引句）</span>
+          <span class="num" id="bp-count-label"></span>
+        </div>
+        <div class="blueprint-list" id="blueprint-list"></div>
+
+        <div class="dispatch-strip">
+          <div class="dispatch-lanes">
+            <span class="tag tag-teal">网页与逻辑审校: Google agy</span>
+            <span class="tag tag-accent">幻灯片视觉出图: Codex image_gen</span>
+            <span class="tag tag-green">异模型 Vision QA: Google agy</span>
+            <span class="tag">预计总耗时 4.8 min · API 费 ¥0</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-secondary" id="btn-back-step1" type="button">← 返回调整资料</button>
+            <button class="btn-primary" id="btn-to-step3" type="button">确认蓝图 · 分轨并行出稿 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="studio-step-3" hidden>
+        <div class="sub-tabs" role="tablist" aria-label="多端交付产物">
+          <button class="sub-tab" role="tab" data-deliv="ppt" aria-selected="true">视觉级 PPT 画廊</button>
+          <button class="sub-tab" role="tab" data-deliv="web" aria-selected="false">动态 HTML 演播与沙盘</button>
+          <button class="sub-tab" role="tab" data-deliv="poster" aria-selected="false">一页高管全景图</button>
+          <button class="sub-tab" role="tab" data-deliv="verify" aria-selected="false">交付验真与并发对比</button>
+        </div>
+
+        <!-- Subpanel: PPT Gallery -->
+        <div id="deliv-ppt">
+          <div class="ppt-layout">
+            <div>
+              <div class="slide-stage">
+                <div class="slide-canvas" id="slide-canvas"></div>
+              </div>
+              <div class="slide-nav">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn-secondary btn-sm" id="prev-slide" type="button">← 上一页</button>
+                  <span class="num" id="slide-pager" style="font-size:13px;padding:0 8px;">1 / 5</span>
+                  <button class="btn-secondary btn-sm" id="next-slide" type="button">下一页 →</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn-ghost btn-sm" id="btn-view-slide-ev" type="button">核对本页原文依据</button>
+                  <button class="btn-primary btn-sm" id="btn-sim-download-pptx" type="button">导出 .pptx 源文件</button>
+                </div>
+              </div>
+              <div class="thumb-strip" id="thumb-strip"></div>
+              <div class="card card-sm" style="margin-top:14px;">
+                <div class="section-label"><span>本页演讲话术（Speaker Notes）</span></div>
+                <p id="speaker-notes" style="font-size:13px;color:var(--secondary);"></p>
+              </div>
+            </div>
+
+            <aside class="qa-box">
+              <div class="section-label">
+                <span>异模型视觉质检 (Vision QA)</span>
+                <span class="tag tag-teal">Google agy</span>
+              </div>
+              <div id="qa-status-list" style="display:grid;gap:8px;"></div>
+              <button class="btn-secondary btn-sm" id="btn-redraw-slide" type="button">对当前页触发 Codex 局部重绘</button>
+              <div style="border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted);">
+                说明：由 Codex image_gen 负责生图，Google 订阅模型独立读图核验文字与数值口径，避免“自己夸自己”。
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Subpanel: Interactive Web -->
+        <div id="deliv-web" hidden>
+          <div class="web-frame-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="chip-btn active" id="webmode-read" type="button">深度阅读态</button>
+                <button class="chip-btn" id="webmode-present" type="button">全屏路演态 (16:9)</button>
+                <button class="chip-btn active" id="view-desktop" type="button">桌面阅读版 (1280px)</button>
+                <button class="chip-btn" id="view-mobile" type="button">手机端预览 (390px)</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-ghost btn-sm" id="btn-copy-chart-svg" type="button">导出矢量图插回 PPT</button>
+                <button class="btn-secondary btn-sm" id="btn-share-shortlink" type="button">生成微信直开短链</button>
+                <button class="btn-primary btn-sm" id="btn-export-html" type="button">下载单文件离线 HTML</button>
+              </div>
+            </div>
+            <div id="share-link-banner" class="card card-sm" style="width:100%;display:none;background:var(--paper);" hidden></div>
+
+            <div class="web-preview-shell" id="web-preview-shell">
+              <div class="web-report-body" id="web-report-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpanel: Overview Poster -->
+        <div id="deliv-poster" hidden>
+          <div class="poster-wrap">
+            <div class="poster-card" id="poster-card"></div>
+            <div class="card">
+              <div class="section-label">
+                <span>全景分享图出版核验</span>
+                <span class="tag tag-green">图文复核通过</span>
+              </div>
+              <p style="font-size:13px;color:var(--secondary);margin-bottom:14px;">
+                该分享图按 4:5 竖版（1600×2000）排印，保留正文引文锚点、统计期间与边界限定，禁止将待验证建议画成已发生事实。
+              </p>
+              <div style="display:grid;gap:8px;margin-bottom:16px;font-size:12px;">
+                <div class="qa-item"><span class="tag tag-green">通过</span><span>导语仅保留一条核心判断，避免两套标题打架</span></div>
+                <div class="qa-item"><span class="tag tag-green">通过</span><span>数字、负号与期间和 [E-01]~[E-03] 逐字对齐</span></div>
+                <div class="qa-item"><span class="tag tag-green">通过</span><span>底部显式保留未披露事项与适用边界</span></div>
+              </div>
+              <button class="btn-primary btn-sm" id="btn-export-poster" type="button">下载 1600×2000 高清 PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpanel: Verification & Speedup -->
+        <div id="deliv-verify" hidden>
+          <div class="cards-2">
+            <div class="card">
+              <div class="section-label"><span>SHA-256 交付验真清单 (delivery.json)</span><span class="tag tag-green">PASSED</span></div>
+              <div id="manifest-table" style="display:grid;gap:8px;font-size:12px;"></div>
+            </div>
+            <div class="card">
+              <div class="section-label"><span>单任务耗时与成本对比（分轨 vs 旧单锁）</span></div>
+              <div style="display:grid;gap:14px;margin-top:12px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                    <span>旧架构 · 全局 Semaphore(1) 串行执行</span>
+                    <strong class="num">18.5 min</strong>
+                  </div>
+                  <div class="bar-track" style="height:14px;"><div class="bar-fill" style="width:100%;background:var(--muted);"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                    <span>新架构 · Google(策划/网页) + Codex(生图) 并行</span>
+                    <strong class="num" style="color:var(--accent);">4.8 min (-74%)</strong>
+                  </div>
+                  <div class="bar-track" style="height:14px;"><div class="bar-fill" style="width:26%;"></div></div>
+                </div>
+                <div style="padding:12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font-size:12px;color:var(--secondary);">
+                  因为研究报告与网页生成移交给了 Google 订阅轨（agy / gemini），Codex 槽位 100% 释放给 image_gen 画幻灯片，不再互相卡锁。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SKILLS HUB -->
+    <section id="tab-skills" class="tab-panel" hidden>
+      <div class="studio-head">
+        <div>
+          <h1>技能中台（Skill Hub）</h1>
+          <p>每个咨询方法论与排版引擎封装为标准 Skill Pack，一次注册同时暴露给 Web 工作台与 MCP 客户端。</p>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="skill-filters">
+          <button class="chip-btn active" data-cat="all" type="button">全部技能</button>
+          <button class="chip-btn" data-cat="consulting" type="button">咨询方法论</button>
+          <button class="chip-btn" data-cat="ppt" type="button">PPT 视觉</button>
+          <button class="chip-btn" data-cat="web" type="button">交互网页</button>
+        </div>
+        <span class="num" style="font-size:12px;color:var(--muted);" id="skill-count">6 个已注册技能包</span>
+      </div>
+      <div class="cards-3" id="skills-grid"></div>
+    </section>
+
+    <!-- TAB 3: TEMPLATES & KNOWLEDGE -->
+    <section id="tab-assets" class="tab-panel" hidden>
+      <div class="studio-head">
+        <div>
+          <h1>模板与知识资产库</h1>
+          <p>彻底告别代码里写死个人本机路径。自有母版与行业知识包支持便携导入，同步驱动 PPT 与交互网页。</p>
+        </div>
+        <button class="btn-primary" id="btn-open-tpl-modal" type="button">+ 导入新品牌母版</button>
+      </div>
+
+      <div class="section-label"><span>品牌母版资产（Template Packs）</span></div>
+      <div class="cards-2" id="templates-grid" style="margin-bottom:24px;"></div>
+
+      <div class="section-label"><span>行业知识与诊断基线包（Knowledge Packs · 点击挂载到工作台）</span></div>
+      <div class="cards-3" id="knowledge-grid"></div>
+    </section>
+
+    <!-- TAB 4: SUBSCRIPTION POOL -->
+    <section id="tab-pool" class="tab-panel" hidden>
+      <div class="studio-head">
+        <div>
+          <h1>零 API 费 · 多订阅分轨算力池</h1>
+          <p>把长文审题、网页生成与视觉质检从 Codex 剥离给 Google 订阅，让 Codex image_gen 专职出图，消除全局锁拥堵。</p>
+        </div>
+      </div>
+
+      <div class="cards-2" id="pool-cards" style="margin-bottom:24px;"></div>
+
+      <div class="card">
+        <div class="filter-row" style="margin-bottom:8px;">
+          <div>
+            <h2 style="font-size:16px;font-weight:600;">团队并发压力模拟器（国内同学同时提交任务）</h2>
+            <p style="font-size:12px;color:var(--muted);margin-top:4px;">模拟 3~8 位同学同时发起「PPT + 交互网页」混合任务时的排队耗时差异。</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <select id="sim-users" class="select" style="width:auto;">
+              <option value="3">3 人同时提交</option>
+              <option value="5" selected>5 人同时提交</option>
+              <option value="8">8 人同时提交</option>
+            </select>
+            <button class="btn-primary btn-sm" id="btn-run-sim" type="button">运行并发对比模拟</button>
+          </div>
+        </div>
+        <div class="gantt-box" id="gantt-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right Slide-over Drawer (Evidence & Skill Contract) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <h3 id="drawer-title" style="font-size:16px;font-weight:600;">详情</h3>
+        <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭抽屉">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="drawer-body" style="display:grid;gap:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Import Template Modal -->
+  <div class="modal-backdrop" id="tpl-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="modal-title" style="font-size:16px;font-weight:600;">导入新品牌母版包</h3>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="关闭弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div>
+        <label class="field-label" for="new-tpl-name">母版名称</label>
+        <input id="new-tpl-name" class="input" type="text" placeholder="例如：某汽车集团 2026 经销商品牌蓝图" />
+      </div>
+      <div>
+        <label class="field-label" for="new-tpl-tag">页眉品牌角标</label>
+        <input id="new-tpl-tag" class="input" type="text" placeholder="例如：DEALER OPS · EXECUTIVE BRIEF" />
+      </div>
+      <div class="two-col">
+        <div>
+          <label class="field-label" for="new-tpl-bg">画布底色</label>
+          <input id="new-tpl-bg" class="input" type="color" value="#F4F6F9" style="height:38px;padding:4px;" />
+        </div>
+        <div>
+          <label class="field-label" for="new-tpl-primary">主强调色</label>
+          <input id="new-tpl-primary" class="input" type="color" value="#1D4ED8" style="height:38px;padding:4px;" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+        <button class="btn-secondary btn-sm" id="modal-cancel" type="button">取消</button>
+        <button class="btn-primary btn-sm" id="modal-save" type="button">写入模板库并同步工作台</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const PRESETS = {
+    aftersales: {
+      audience: "4S 店总经理与集团售后总监 · 决定 Q1 工位调度与工牌试点范围",
+      material: "【2026年10月华东某标杆门店售后诊断纪要】\n1. 进厂台次 1,840 台（同比 -6.2%），但机电工位有效工时利用率仅 61.4%，早高峰 09:00-11:00 接车排队平均 28 分钟，而午后 14:00 后工位闲置率达 43%。\n2. 通过工牌语音录音质检（抽检 320 单）：SA 主动报价转化率 34.5%，未做环车检查解释的工单客单价低 410 元。\n3. 客户净洗清单显示：沉睡 12-18 个月车主 1,120 人中，有 38% 仍在保修或延保窗口期，但过往外呼仅靠人工抄表，失联误打率高。\n4. 边界声明：本次未接入配件真实毛利率明细，测算按历史均值估算，实际落地需试点 30 天验证。",
+      files: ["华东门店10月DMS工单流水.xlsx", "工牌质检抽样320单.csv"],
+      framing: [
+        { k: "正常业务基线", v: "行业标杆机电工位利用率 78%~84%；早晚潮汐差异属门店正常运营特征。" },
+        { k: "真实偏离判断", v: "全日平均利用率仅 61.4% 且午后闲置 43%，根因在于预约削峰与环检漏失。" },
+        { k: "替代解释", v: "进厂台次同比下降 6.2% 受宏观置换周期影响，不可全归因于邀约团队。" },
+        { k: "证据与决策边界", v: "缺少配件真实毛利率数据；仅能决策预约分流与工牌试点，不作为利润考核依据。" }
+      ],
+      slides: [
+        {
+          id: "s1", enabled: true, layout: "前后对比", status: "observed", ev: "E-01",
+          title: "进厂下滑 6.2% 并非核心病灶，午后 43% 工位闲置才是最大漏损",
+          bullets: ["月度进厂 1,840 台，早高峰排队 28 分钟形成隐性流失", "14:00 后工位闲置达 43%，峰谷极度失衡", "预约错峰补贴即可释放约 22% 有效工位产能"],
+          metrics: [{ l: "进厂台次", v: "1,840 台" }, { l: "工位利用率", v: "61.4%" }, { l: "午后闲置", v: "43%" }],
+          quote: "进厂台次 1,840 台（同比 -6.2%），但机电工位有效工时利用率仅 61.4%... 午后 14:00 后工位闲置率达 43%。",
+          source: "华东门店10月DMS工单流水.xlsx · 第2节",
+          notes: "开场直接破除“只盯着进厂台次下跌”的误区，把高管注意力拉回峰谷调度和有效工时利用。",
+          qa: [
+            { ok: true, msg: "中文标题与数字无遮挡 (agy Vision QA)" },
+            { ok: true, msg: "数值 1,840 / 61.4% / 43% 与 [E-01] 一致" }
+          ]
+        },
+        {
+          id: "s2", enabled: true, layout: "增减瀑布桥", status: "observed", ev: "E-02",
+          title: "工牌语音质检揭露：未执行环车解释导致单车产值少 410 元",
+          bullets: ["抽检 320 份工牌录音，SA 主动报价转化率仅 34.5%", "缺少可视化的环检说明，导致客户对建议增项信任度低", "引入标准 3 句话术卡后，试点组转化具备提升空间（待验）"],
+          metrics: [{ l: "抽检样本", v: "320 单" }, { l: "主动报价转化", v: "34.5%" }, { l: "单车客单差", v: "-410 元" }],
+          quote: "通过工牌语音录音质检（抽检 320 单）：SA 主动报价转化率 34.5%，未做环车检查解释的工单客单价低 410 元。",
+          source: "工牌质检抽样320单.csv · 话术节点分析",
+          notes: "强调工牌不是用来监控罚钱的，而是找到“没解释所以没成交”的 410 元产值缺口。",
+          qa: [
+            { ok: true, msg: "瀑布桥对比逻辑清晰，未虚构配件毛利" },
+            { ok: true, msg: "样本量 320 单口径已明确标注" }
+          ]
+        },
+        {
+          id: "s3", enabled: true, layout: "职责泳道", status: "proposal", ev: "E-03",
+          title: "1,120 名沉睡车主中 38% 仍在保窗，需从人工抄表切向净洗分层",
+          bullets: ["12-18 个月未进店车主共 1,120 人，其中 426 人仍在延保窗口", "先做号码与车辆状态净洗，剔除已置换或外迁无效名单", "外呼团队仅触达高意向 38% 窗口客群，降低无效骚扰"],
+          metrics: [{ l: "沉睡基盘", v: "1,120 人" }, { l: "仍在保窗", v: "38%" }, { l: "建议首期触达", v: "426 人" }],
+          quote: "沉睡 12-18 个月车主 1,120 人中，有 38% 仍在保修或延保窗口期，但过往外呼仅靠人工抄表，失联误打率高。",
+          source: "门店客户主数据净洗核对表",
+          notes: "注意区分：38% 是材料观测事实；“释放产值”未写入主数据，本页保持为建议动作。",
+          qa: [
+            { ok: false, msg: "待修：第 2 条卡片副文中的“释放产值”未在原引文出现，建议改为“待30天试点验证”" },
+            { ok: true, msg: "泳道结构在 16:9 画幅内对齐良好" }
+          ]
+        },
+        {
+          id: "s4", enabled: true, layout: "实施路线图", status: "proposal", ev: "E-04",
+          title: "未来 30 天试点边界：聚焦调度与话术验证，暂不挂钩配件毛利考核",
+          bullets: ["W1-W2：上线午后预约分流 + 426 名保窗客户净洗名单", "W3-W4：全量佩戴工牌复核环检解释率与客单价变化", "明确边界：本阶段未接入配件成本明细，月底补齐后核算净利"],
+          metrics: [{ l: "试点周期", v: "30 天" }, { l: "核心指标", v: "工位+客单" }, { l: "配件毛利", v: "待补充" }],
+          quote: "边界声明：本次未接入配件真实毛利率明细，测算按历史均值估算，实际落地需试点 30 天验证。",
+          source: "诊断纪要第4条边界声明",
+          notes: "咨询方案最怕把试算当承诺。收尾页把数据缺口透明摆出来，反而最赢得总经理信任。",
+          qa: [
+            { ok: true, msg: "已完整保留未披露边界声明，无夸大结论" },
+            { ok: true, msg: "字号与对比度通过审校" }
+          ]
+        }
+      ]
+    },
+    yonyou: {
+      audience: "某省属国资制造集团 CIO 与数字化部 · 评审 BIP 替换与业财一体化一期范围",
+      material: "【集团数字化升级调研备忘】\n1. 现有 7 套异构 ERP 与 14 个自建审批外挂，月结关账平均耗时 9.5 个工作日，跨公司内部对账需人工导出 Excel 核对。\n2. 集团要求 2027 年 Q2 前完成核心财务与供应链底座统建，一期预算控制在 480 万以内，不推翻现有车间 MES。\n3. 痛点：二级子公司料号编码不统一，同名物料重复率约 24%，主数据治理未完成前直接切库风险极高。",
+      files: ["集团现有系统拓扑调研.docx", "月结耗时统计.xlsx"],
+      framing: [
+        { k: "正常业务基线", v: "多法人制造集团月结行业稳态通常在 3~5 个工作日内。" },
+        { k: "真实偏离判断", v: "月结 9.5 个工作日与 14 个外挂说明业财主数据断裂，而非单纯算力不足。" },
+        { k: "替代解释", v: "关账慢部分来自月底集中开票习惯，并非全部由系统老旧引发。" },
+        { k: "证据与决策边界", v: "不推翻现有车间 MES；物料重复率 24% 为调研估算值，立项前须全库盘点。" }
+      ],
+      slides: [
+        {
+          id: "y1", enabled: true, layout: "架构拓扑", status: "observed", ev: "E-01",
+          title: "7 套 ERP 与 14 个外挂割裂，拉长集团月结至 9.5 个工作日",
+          bullets: ["跨法人内部交易依赖人工导出 Excel 对账，易错且不可追溯", "一期采用用友 BIP 云底座统建财务与供应链，保留现有 MES", "先连主数据与凭证流，避免大爆炸式停产切换"],
+          metrics: [{ l: "异构 ERP", v: "7 套" }, { l: "外挂审批", v: "14 个" }, { l: "月结耗时", v: "9.5 天" }],
+          quote: "现有 7 套异构 ERP 与 14 个自建审批外挂，月结关账平均耗时 9.5 个工作日，跨公司内部对账需人工导出 Excel 核对。",
+          source: "集团现有系统拓扑调研.docx",
+          notes: "向 CIO 强调我们尊重既有的车间 MES 投资，不做推翻重来。",
+          qa: [
+            { ok: true, msg: "架构图清晰区分 BIP 统建区与 MES 保留区" },
+            { ok: true, msg: "9.5 天与 480 万约束引自原文" }
+          ]
+        },
+        {
+          id: "y2", enabled: true, layout: "前后对比", status: "observed", ev: "E-02",
+          title: "同名物料重复率约 24%，主数据先行清洗是一期成败关键",
+          bullets: ["二级子公司编码各自为政，导致集团集采议价无法穿透", "上线 BIP 前置 6 周主数据标准映射，不带脏数据入新库", "保留历史单据只读归档，不强行全量清洗十年前冷数据"],
+          metrics: [{ l: "物料重复(估)", v: "24%" }, { l: "一期预算上限", v: "480 万" }, { l: "交付节点", v: "2027 Q2" }],
+          quote: "二级子公司料号编码不统一，同名物料重复率约 24%，主数据治理未完成前直接切库风险极高。",
+          source: "调研备忘第3条",
+          notes: "把约 24% 明确标为“调研估算”，展现专业顾问的严谨度。",
+          qa: [
+            { ok: true, msg: "已保留“约”字限定，未写成精确审计数" },
+            { ok: true, msg: "蓝白用友高端 BG 配色对比度达标" }
+          ]
+        },
+        {
+          id: "y3", enabled: true, layout: "实施路线图", status: "proposal", ev: "E-03",
+          title: "480 万预算内分两步交付：先打通合并报表与集采，再接车间",
+          bullets: ["阶段一（6个月）：主数据标准 + 业财一体化 + 内部交易自动对账", "阶段二（2027 Q2 前）：供应链协同上线，通过标准 API 对接 MES", "验收标准聚焦月结缩短与预算受控，待立项会确认"],
+          metrics: [{ l: "上线窗口", v: "2027 Q2" }, { l: "MES 策略", v: "标准 API 对接" }, { l: "状态", v: "建议方案" }],
+          quote: "集团要求 2027 年 Q2 前完成核心财务与供应链底座统建，一期预算控制在 480 万以内，不推翻现有车间 MES。",
+          source: "调研备忘第2条",
+          notes: "所有时间点严格锁定材料给出的 2027 Q2，不擅自编造具体月份。",
+          qa: [
+            { ok: true, msg: "时间粒度遵守 2027 Q2 原文边界" },
+            { ok: true, msg: "字体层级清晰，无溢出" }
+          ]
+        }
+      ]
+    },
+    policy: {
+      audience: "投研团队与战略规划部 · 评估利率路径与资产配置含义",
+      material: "【2025年6月货币政策报告核心摘要】\n1. 核心 PCE 通胀维持在 2.6%，较去年同期回落 0.4 个百分点，但服务业粘性仍在。\n2. 联邦基金目标利率维持 4.25%–4.50% 区间不变，点阵图中值仍指向年内存在 50bp 降息空间，但委员分歧扩大。\n3. 边界：点阵图仅反映与会者当前预估，并非政策承诺，实际路径高度依赖后续就业与关税传导数据。",
+      files: ["Fed_MPR_202506_Excerpt.md"],
+      framing: [
+        { k: "正常政策基线", v: "长期通胀目标为 2.0%，当前 2.6% 仍高出政策合意区间 0.6 pct。" },
+        { k: "真实偏离判断", v: "利率按兵不动而委员预测分歧拉大，市场对单边宽松的定价存在预期差。" },
+        { k: "替代解释", v: "核心 PCE 黏性可能受居住与关税预期扰动，未必等同于需求过热。" },
+        { k: "证据与决策边界", v: "点阵图 50bp 属预测分布中值，严禁将其表述为已承诺降息额度。" }
+      ],
+      slides: [
+        {
+          id: "p1", enabled: true, layout: "多期趋势", status: "observed", ev: "E-01",
+          title: "核心 PCE 回落 0.4 个百分点至 2.6%，但离 2.0% 目标仍有粘性",
+          bullets: ["商品通胀降温对冲部分压力，核心服务价格韧性偏强", "维持 4.25%–4.50% 限制性利率以观察滞后传导", "数据依赖模式下，单月就业读数对预期波动影响放大"],
+          metrics: [{ l: "核心 PCE", v: "2.6%" }, { l: "同比变化", v: "-0.4 pct" }, { l: "政策利率", v: "4.25-4.50%" }],
+          quote: "核心 PCE 通胀维持在 2.6%，较去年同期回落 0.4 个百分点，但服务业粘性仍在。",
+          source: "2025年6月货币政策报告摘要 · 第1条",
+          notes: "明确区分实际观测值（2.6%）与长期政策基准（2.0%）。",
+          qa: [
+            { ok: true, msg: "区间符号 4.25%–4.50% 保留完整" },
+            { ok: true, msg: "图例区分观测与目标基线" }
+          ]
+        },
+        {
+          id: "p2", enabled: true, layout: "前后对比", status: "hypothesis", ev: "E-02",
+          title: "点阵图中值仍指年内 50bp，但委员分歧扩大意味着路径非单边",
+          bullets: ["中值预测与部分委员零降息预期并存，尾部不确定性上升", "后续需紧盯就业走弱幅度与关税成本向终端传导节奏", "风险提示：点阵图属成员预估分布，不构成政策承诺"],
+          metrics: [{ l: "点阵图中值", v: "50 bp (预估)" }, { l: "委员共识", v: "分歧扩大" }, { l: "性质", v: "非承诺" }],
+          quote: "点阵图中值仍指向年内存在 50bp 降息空间，但委员分歧扩大... 点阵图仅反映与会者当前预估，并非政策承诺。",
+          source: "2025年6月货币政策报告摘要 · 第2-3条",
+          notes: "用空心虚线标识点阵图 50bp 的预测属性，杜绝和已实现结果混淆。",
+          qa: [
+            { ok: true, msg: "预测性质标记清晰（非承诺）" },
+            { ok: true, msg: "版面留白充足" }
+          ]
+        }
+      ]
+    }
+  };
+
+  const SKILLS = [
+    {
+      id: "consulting-proposal",
+      name: "咨询式商业方案 (Consulting Proposal)",
+      cat: "consulting",
+      badge: "问题审题 · 金字塔 · 边界护栏",
+      track: "Google agy + Codex image_gen",
+      outputs: ["图片 PPT", "原生 PPTX", "交互网页"],
+      desc: "先做正常业务基线与替代解释审题，再组织 Storyline 与逐页引文依据，避免AI空话堆砌。",
+      yaml: `name: consulting-proposal\nversion: 2.0.0\nrouting:\n  framing: google_agy_sub\n  storyline: google_agy_sub\n  slide_image: codex_image_gen\n  vision_qa: google_agy_sub\nguards:\n  - require_verbatim_quote\n  - separate_observed_from_proposal`
+    },
+    {
+      id: "business-visual-storytelling",
+      name: "动态 HTML 双态引擎与图形表达",
+      cat: "web",
+      badge: "21 项咨询配方 · 阅读+路演+What-If",
+      track: "Google agy / gemini",
+      outputs: ["交互网页", "全屏路演", "高管全景图"],
+      desc: "按数据形状自动匹配帕累托、队列热图、情景区间、实测流向与受控 What-If 滑块测算，共用自有母版一键换肤。",
+      yaml: `name: business-visual-storytelling\nversion: 0.33\nentry: tools/report_studio/app.py\nfeatures:\n  - dual_mode_presentation_html\n  - brand_theme_override\n  - what_if_sandbox_whitelist\nchecks:\n  - numeric_token_exact_match\n  - mobile_390px_scroll_safe`
+    },
+    {
+      id: "aftersales-store-ops",
+      name: "汽车售后经营诊断方案",
+      cat: "consulting",
+      badge: "行业专属 · DMS + 工牌 + 净洗",
+      track: "Google agy + Codex image_gen",
+      outputs: ["图片 PPT", "交互网页", "全景图"],
+      desc: "融合 DMS 工单台账、工牌录音质检与客户保窗净洗口径，自动识别峰谷闲置与话术产值漏损。",
+      yaml: `name: aftersales-store-ops\nversion: 1.4.0\nrequired_baselines:\n  - dms_bay_utilization\n  - badge_quote_conversion\n  - customer_retention_window`
+    },
+    {
+      id: "source-image-deck",
+      name: "高密咨询纯图片 PPT (Source Image Deck)",
+      cat: "ppt",
+      badge: "Codex image_gen 王牌引擎",
+      track: "Codex 订阅专职槽",
+      outputs: ["1672×941 PNG", ".pptx"],
+      desc: "根据每页论点动态决定架构图、泳道图、对比矩阵，不再千篇一律套三列卡片，逐页出图并打包。",
+      yaml: `name: source-image-deck\nversion: 2.2.0\nprovider: codex_subscription\ntool: image_gen\nresolution: 1672x941\nmax_slides: 60`
+    },
+    {
+      id: "native-master-deck",
+      name: "客户母版克隆可编辑 PPTX",
+      cat: "ppt",
+      badge: "可改字 · 保留客户 VI 资产",
+      track: "Claude 订阅轨",
+      outputs: ["可编辑 .pptx", "HTML 预览"],
+      desc: "读取 Template Pack 中的客户 .pptx 母版，做非破坏性版式克隆与原生图表填充，方便交付后二次微调。",
+      yaml: `name: native-master-deck\nversion: 1.5.0\nprovider: claude_subscription\nvalidation:\n  - ooxml_passive_scan\n  - libreoffice_page_render`
+    },
+    {
+      id: "editorial-overview-poster",
+      name: "一页高管全景分享图",
+      cat: "web",
+      badge: "4:5 竖版 · 图文双审",
+      track: "Codex + Google Vision QA",
+      outputs: ["1600×2000 PNG"],
+      desc: "先由设计模型比较三种构图，再由 Codex 绘图、Google 视觉复核数字/负号/期间，确保群内转发零误读。",
+      yaml: `name: editorial-overview-poster\nversion: 2.8.0\nsteps: [plan_3_candidates, codex_draw, vision_qa, attach]`
+    }
+  ];
+
+  const INITIAL_TEMPLATES = [
+    {
+      id: "yonyou-ci-bg",
+      name: "用友高端 BG 商务蓝白母版",
+      tag: "YONYOU BIP · ENTERPRISE DECK",
+      desc: "科技蓝配浅灰白底色，适合政企数字化、ERP/BIP 方案与国资汇报。",
+      bg: "#F4F7FB", surface: "#FFFFFF", primary: "#0052D9", accent: "#C8102E", text: "#0F172A", muted: "#475569", isLight: true,
+      dual: "PPT + 交互网页共用 Token"
+    },
+    {
+      id: "abu9-exec-report",
+      name: "ABU9 友车科技经营汇报母版",
+      tag: "ABU9 EXECUTIVE REPORT · 经营汇报",
+      desc: "纯白高对比底配友车红顶部色带，专用于月度经营、预算复盘与单店诊断。",
+      bg: "#FFFFFF", surface: "#F8FAFC", primary: "#BD1232", accent: "#1F3038", text: "#1E293B", muted: "#5D6B72", isLight: true,
+      dual: "PPT + 交互网页共用 Token"
+    },
+    {
+      id: "guizang-swiss-html",
+      name: "暖纸铜橙 · 咨询研究高定版式",
+      tag: "EDITORIAL RESEARCH · WARM PAPER",
+      desc: "暖纸白底配石墨黑与铜橙强调色，极简耐看、长时间阅读零视觉疲劳。",
+      bg: "#F6F5F1", surface: "#FFFDF9", primary: "#A34F2D", accent: "#242522", text: "#242522", muted: "#68645D", isLight: true,
+      dual: "PPT + 交互网页共用 Token"
+    },
+    {
+      id: "mckinsey-dark",
+      name: "战略黑曜石 · 创投路演母版",
+      tag: "EXECUTIVE STRATEGY · DARK",
+      desc: "深邃炭黑配天青冷光与翡翠辅助色，适合发布会、海外路演与高管沙盘。",
+      bg: "#141619", surface: "#1D2127", primary: "#38BDF8", accent: "#E6A07E", text: "#F4F4F0", muted: "#9CA3AF", isLight: false,
+      dual: "PPT + 交互网页共用 Token"
+    }
+  ];
+
+  const KNOWLEDGE_PACKS = [
+    { id: "k-auto", name: "汽车售后「四个对 + 工牌 + 净洗」口径库", count: "18 条核对规则", active: true, desc: "定义工位饱和度、环检解释转化率、保窗净洗标准，防止错算毛利。" },
+    { id: "k-bip", name: "政企数字化 ERP/MES 集成边界库", count: "12 套拓扑范式", active: false, desc: "约定主数据先净洗原则、MES 接口边界与分期投资测算禁忌。" },
+    { id: "k-macro", name: "宏观与财报披露口径守卫", count: "9 项防幻觉校验", active: true, desc: "区分观测值、调研估算与预测中值，强制保留时间粒度。" }
+  ];
+
+  const CHANNELS = [
+    {
+      id: "agy", name: "Google 订阅轨 (agy CLI)", cost: "¥0 / 按订阅额度", slots: 1, status: "空闲就绪",
+      roles: ["业务审题", "长文策划", "交互网页", "异模型 Vision QA"],
+      note: "支持 --json-schema 结构化输出与只读沙盒，把长文与网页任务全部接走，不再占用 Codex。"
+    },
+    {
+      id: "codex", name: "Codex 订阅轨 (image_gen 专职)", cost: "¥0 / 按订阅额度", slots: 1, status: "专职待命",
+      roles: ["16:9 纯图片 PPT", "4:5 高管全景图", "单页局部重绘"],
+      note: "公认中文咨询排版图质量最强，拆出文本与网页任务后，它的单槽位只服务生图。"
+    },
+    {
+      id: "claude", name: "Claude 订阅轨 (claude CLI)", cost: "¥0 / 按订阅额度", slots: 1, status: "空闲就绪",
+      roles: ["深度 Storyline", "原生可编辑 PPTX"],
+      note: "擅长复杂商业叙事与 python-pptx 客户母版克隆，输出可直接改字的交付件。"
+    },
+    {
+      id: "glm", name: "国产包月轨 (cc-switch GLM)", cost: "¥0 / 包月订阅", slots: 2, status: "双槽位待命",
+      roles: ["引文局部修复", "多格式表格清洗"],
+      note: "国内直连毫秒响应，负责高频字段微调与材料预处理。"
+    }
+  ];
+
+  // App State
+  const state = {
+    preset: "aftersales",
+    step: 1,
+    delivTab: "ppt",
+    skillId: "consulting-proposal",
+    templateId: "yonyou-ci-bg",
+    templates: INITIAL_TEMPLATES.map(t => ({ ...t })),
+    knowledge: KNOWLEDGE_PACKS.map(k => ({ ...k })),
+    files: [...PRESETS.aftersales.files],
+    material: PRESETS.aftersales.material,
+    audience: PRESETS.aftersales.audience,
+    slides: PRESETS.aftersales.slides.map(s => ({ ...s, bullets: [...s.bullets], metrics: s.metrics.map(m => ({ ...m })), qa: s.qa.map(q => ({ ...q })) })),
+    activeSlideIdx: 0,
+    activeBarIdx: 0,
+    webViewport: "desktop",
+    webMode: "read",
+    webChartKind: "concentration",
+    webPresentIdx: 0,
+    webShowNotes: false,
+    leverDiversion: 15,
+    leverScriptRate: 60,
+    skillFilter: "all"
+  };
+
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+  function showToast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => { el.hidden = true; }, 2400);
+  }
+
+  function currentTemplate() {
+    return state.templates.find(t => t.id === state.templateId) || state.templates[0];
+  }
+
+  function activeSlides() {
+    const list = state.slides.filter(s => s.enabled);
+    return list.length ? list : [state.slides[0]];
+  }
+
+  // Theme Toggle
+  const syncThemeLabel = () => {
+    const root = document.documentElement;
+    const explicit = root.getAttribute("data-theme");
+    const isDark = explicit ? explicit === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    $("#theme-label").textContent = isDark ? "暖纸浅色" : "暗房模式";
+  };
+  syncThemeLabel();
+  $("#theme-toggle").addEventListener("click", () => {
+    const root = document.documentElement;
+    const explicit = root.getAttribute("data-theme");
+    const isDark = explicit ? explicit === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", isDark ? "light" : "dark");
+    syncThemeLabel();
+  });
+
+  // Main Tabs
+  $$(".nav-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      $$(".nav-tab").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      $$(".tab-panel").forEach(p => { p.hidden = p.id !== `tab-${target}`; });
+    });
+  });
+
+  // Load Preset
+  function applyPreset(key) {
+    const p = PRESETS[key];
+    state.preset = key;
+    state.files = [...p.files];
+    state.material = p.material;
+    state.audience = p.audience;
+    state.slides = p.slides.map(s => ({ ...s, bullets: [...s.bullets], metrics: s.metrics.map(m => ({ ...m })), qa: s.qa.map(q => ({ ...q })) }));
+    state.activeSlideIdx = 0;
+    state.activeBarIdx = 0;
+    if (key === "yonyou") state.templateId = "yonyou-ci-bg";
+    else if (key === "policy") state.templateId = "guizang-swiss-html";
+    else state.templateId = "abu9-exec-report";
+
+    $$(".preset-bar .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+    renderStep1();
+    renderStep2();
+    renderStep3();
+  }
+
+  $$(".preset-bar .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+  });
+
+  // Stepper
+  function setStep(n) {
+    state.step = n;
+    [1, 2, 3].forEach(i => {
+      const btn = $(`#step-btn-${i}`);
+      btn.setAttribute("aria-current", i === n ? "step" : "false");
+      btn.classList.toggle("done", i < n);
+      $(`#studio-step-${i}`).hidden = i !== n;
+    });
+    if (n === 2) renderStep2();
+    if (n === 3) renderStep3();
+  }
+
+  $$(".step-btn").forEach(b => b.addEventListener("click", () => setStep(Number(b.dataset.step))));
+  $("#btn-to-step2").addEventListener("click", () => { setStep(2); showToast("Google agy 审题完成，已生成可编辑咨询蓝图"); });
+  $("#btn-back-step1").addEventListener("click", () => setStep(1));
+  $("#btn-to-step3").addEventListener("click", () => { setStep(3); showToast("已分轨调度：Codex 渲染幻灯片 · Google 生成交互网页"); });
+
+  // Render Step 1
+  function renderStep1() {
+    const ta = $("#material-input");
+    ta.value = state.material;
+    $("#char-count").textContent = `${state.material.length} 字`;
+    $("#audience-input").value = state.audience;
+
+    const chipsEl = $("#file-chips");
+    chipsEl.innerHTML = state.files.map((f, idx) => `
+      <span class="file-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        <span>${escapeHtml(f)}</span>
+        <button type="button" data-rm-file="${idx}" aria-label="移除文件">×</button>
+      </span>
+    `).join("");
+    chipsEl.querySelectorAll("[data-rm-file]").forEach(b => {
+      b.addEventListener("click", () => {
+        state.files.splice(Number(b.dataset.rmFile), 1);
+        renderStep1();
+      });
+    });
+
+    const skillSel = $("#skill-select");
+    skillSel.innerHTML = SKILLS.map(s => `<option value="${s.id}" ${s.id === state.skillId ? "selected" : ""}>${escapeHtml(s.name)}</option>`).join("");
+    const activeSkill = SKILLS.find(s => s.id === state.skillId) || SKILLS[0];
+    $("#skill-hint").textContent = `${activeSkill.desc}（推荐轨：${activeSkill.track}）`;
+
+    const tplWrap = $("#template-picker");
+    tplWrap.innerHTML = state.templates.map(t => `
+      <div class="tpl-option ${t.id === state.templateId ? "selected" : ""}" data-pick-tpl="${t.id}" tabindex="0" role="radio" aria-checked="${t.id === state.templateId}">
+        <div class="swatches">
+          <span class="swatch-dot" style="background:${t.bg}"></span>
+          <span class="swatch-dot" style="background:${t.primary}"></span>
+          <span class="swatch-dot" style="background:${t.accent}"></span>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:600;">${escapeHtml(t.name)}</div>
+          <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.desc)}</div>
+        </div>
+      </div>
+    `).join("");
+    tplWrap.querySelectorAll("[data-pick-tpl]").forEach(el => {
+      const pick = () => { state.templateId = el.dataset.pickTpl; renderStep1(); if (state.step === 3) renderStep3(); };
+      el.addEventListener("click", pick);
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+
+  $("#material-input").addEventListener("input", e => {
+    state.material = e.target.value;
+    $("#char-count").textContent = `${state.material.length} 字`;
+  });
+  $("#audience-input").addEventListener("input", e => { state.audience = e.target.value; });
+  $("#skill-select").addEventListener("change", e => { state.skillId = e.target.value; renderStep1(); });
+  $("#file-picker").addEventListener("change", e => {
+    const names = Array.from(e.target.files || []).map(f => f.name);
+    if (names.length) {
+      state.files.push(...names);
+      renderStep1();
+      showToast(`已解析并挂载 ${names.length} 份文件`);
+    }
+  });
+  $("#add-mock-xlsx").addEventListener("click", () => {
+    if (!state.files.includes("门店补充台账_v2.xlsx")) {
+      state.files.push("门店补充台账_v2.xlsx");
+      renderStep1();
+      showToast("已附带示例表格并抽取数字口径");
+    }
+  });
+
+  // Render Step 2
+  function renderStep2() {
+    const p = PRESETS[state.preset];
+    $("#framing-grid").innerHTML = p.framing.map(item => `
+      <div class="framing-card">
+        <h4>${escapeHtml(item.k)}</h4>
+        <p>${escapeHtml(item.v)}</p>
+      </div>
+    `).join("");
+
+    const enabledCnt = state.slides.filter(s => s.enabled).length;
+    $("#bp-count-label").textContent = `已启用 ${enabledCnt} / ${state.slides.length} 页`;
+
+    const layouts = ["前后对比", "增减瀑布桥", "职责泳道", "架构拓扑", "多期趋势", "实施路线图"];
+    const statusMap = {
+      observed: { cls: "tag-green", txt: "已观测事实" },
+      proposal: { cls: "tag-teal", txt: "建议动作" },
+      hypothesis: { cls: "tag-accent", txt: "待验证/预测" }
+    };
+
+    const listEl = $("#blueprint-list");
+    listEl.innerHTML = state.slides.map((s, idx) => {
+      const st = statusMap[s.status] || statusMap.observed;
+      return `
+        <div class="bp-card ${s.enabled ? "" : "disabled"}">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox" data-toggle-slide="${idx}" ${s.enabled ? "checked" : ""} style="accent-color:var(--accent);" aria-label="启用第 ${idx + 1} 页" />
+            <span class="bp-num">P${String(idx + 1).padStart(2, "0")}</span>
+          </div>
+          <div style="min-width:0;">
+            <input class="bp-title-input" data-edit-title="${idx}" value="${escapeHtml(s.title)}" aria-label="编辑第 ${idx + 1} 页标题" />
+            <div class="bp-meta-row">
+              <select class="select" data-edit-layout="${idx}" style="width:auto;padding:4px 8px;font-size:12px;">
+                ${layouts.map(l => `<option value="${l}" ${l === s.layout ? "selected" : ""}>版式：${l}</option>`).join("")}
+              </select>
+              <span class="tag ${st.cls}">${st.txt}</span>
+              <button class="ev-pill" type="button" data-open-ev="${idx}">[${s.ev}] 查看原文依据</button>
+            </div>
+          </div>
+          <div class="bp-controls">
+            <button class="icon-btn" type="button" data-move-up="${idx}" ${idx === 0 ? "disabled" : ""} aria-label="上移一页">↑</button>
+            <button class="icon-btn" type="button" data-move-down="${idx}" ${idx === state.slides.length - 1 ? "disabled" : ""} aria-label="下移一页">↓</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("[data-toggle-slide]").forEach(el => el.addEventListener("change", () => {
+      state.slides[Number(el.dataset.toggleSlide)].enabled = el.checked;
+      renderStep2();
+    }));
+    listEl.querySelectorAll("[data-edit-title]").forEach(el => el.addEventListener("input", () => {
+      state.slides[Number(el.dataset.editTitle)].title = el.value;
+    }));
+    listEl.querySelectorAll("[data-edit-layout]").forEach(el => el.addEventListener("change", () => {
+      state.slides[Number(el.dataset.editLayout)].layout = el.value;
+    }));
+    listEl.querySelectorAll("[data-move-up]").forEach(el => el.addEventListener("click", () => {
+      const i = Number(el.dataset.moveUp);
+      if (i > 0) { [state.slides[i - 1], state.slides[i]] = [state.slides[i], state.slides[i - 1]]; renderStep2(); }
+    }));
+    listEl.querySelectorAll("[data-move-down]").forEach(el => el.addEventListener("click", () => {
+      const i = Number(el.dataset.moveDown);
+      if (i < state.slides.length - 1) { [state.slides[i + 1], state.slides[i]] = [state.slides[i], state.slides[i + 1]]; renderStep2(); }
+    }));
+    listEl.querySelectorAll("[data-open-ev]").forEach(el => el.addEventListener("click", () => {
+      openEvidenceDrawer(state.slides[Number(el.dataset.openEv)]);
+    }));
+  }
+
+  // Step 3 Subtabs
+  $$(".sub-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.delivTab = btn.dataset.deliv;
+      $$(".sub-tab").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      ["ppt", "web", "poster", "verify"].forEach(k => { $(`#deliv-${k}`).hidden = k !== state.delivTab; });
+    });
+  });
+
+  function renderStep3() {
+    renderSlideStage();
+    renderWebPreview();
+    renderPoster();
+    renderManifest();
+  }
+
+  function renderSlideStage() {
+    const slides = activeSlides();
+    if (state.activeSlideIdx >= slides.length) state.activeSlideIdx = 0;
+    const s = slides[state.activeSlideIdx];
+    const tpl = currentTemplate();
+
+    const canvas = $("#slide-canvas");
+    canvas.style.background = tpl.bg;
+    canvas.style.color = tpl.text;
+
+    const barsSvg = s.metrics.map((m, i) => {
+      const w = 85 - i * 18;
+      return `
+        <g transform="translate(0, ${i * 34})">
+          <text x="0" y="14" fill="${tpl.muted}" font-size="11" font-family="sans-serif">${escapeHtml(m.l)}</text>
+          <rect x="0" y="20" width="210" height="8" rx="3" fill="${tpl.isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.12)"}"></rect>
+          <rect x="0" y="20" width="${w * 2.1}" height="8" rx="3" fill="${i === 0 ? tpl.primary : tpl.accent}"></rect>
+          <text x="218" y="28" fill="${tpl.text}" font-size="11" font-weight="600" font-family="monospace">${escapeHtml(m.v)}</text>
+        </g>
+      `;
+    }).join("");
+
+    canvas.innerHTML = `
+      <div class="slide-topbar">
+        <span>${escapeHtml(tpl.tag)}</span>
+        <span class="num">${escapeHtml(s.layout)} · [${escapeHtml(s.ev)}]</span>
+      </div>
+      <div class="slide-action-title" style="color:${tpl.text};">${escapeHtml(s.title)}</div>
+      <div class="slide-body-grid">
+        <div class="slide-bullets">
+          ${s.bullets.map((b, i) => `
+            <div class="slide-bullet" style="background:${tpl.surface};border-left:3px solid ${i === 0 ? tpl.primary : tpl.accent};">
+              ${escapeHtml(b)}
+            </div>
+          `).join("")}
+        </div>
+        <div class="slide-visual-box" style="background:${tpl.surface};">
+          <div style="font-size:11px;font-weight:600;color:${tpl.primary};margin-bottom:8px;">关键指标结构图 (${escapeHtml(s.layout)})</div>
+          <svg viewBox="0 0 290 105" width="100%" height="auto" aria-label="幻灯片数据图表">
+            ${barsSvg}
+          </svg>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>依据来源：${escapeHtml(s.source)}</span>
+        <span class="num">P${state.activeSlideIdx + 1} / ${slides.length}</span>
+      </div>
+    `;
+
+    $("#slide-pager").textContent = `${state.activeSlideIdx + 1} / ${slides.length}`;
+    $("#speaker-notes").textContent = s.notes;
+
+    $("#thumb-strip").innerHTML = slides.map((item, idx) => `
+      <button type="button" class="thumb-btn ${idx === state.activeSlideIdx ? "active" : ""}" data-jump-slide="${idx}">
+        <div class="num" style="color:var(--muted);">P${idx + 1} · ${escapeHtml(item.layout)}</div>
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;margin-top:2px;">${escapeHtml(item.title)}</div>
+      </button>
+    `).join("");
+    $("#thumb-strip").querySelectorAll("[data-jump-slide]").forEach(b => {
+      b.addEventListener("click", () => { state.activeSlideIdx = Number(b.dataset.jumpSlide); renderSlideStage(); });
+    });
+
+    $("#qa-status-list").innerHTML = s.qa.map(item => `
+      <div class="qa-item">
+        <span class="tag ${item.ok ? "tag-green" : "tag-red"}">${item.ok ? "通过" : "待修"}</span>
+        <span>${escapeHtml(item.msg)}</span>
+      </div>
+    `).join("");
+  }
+
+  $("#prev-slide").addEventListener("click", () => {
+    const len = activeSlides().length;
+    state.activeSlideIdx = (state.activeSlideIdx - 1 + len) % len;
+    renderSlideStage();
+  });
+  $("#next-slide").addEventListener("click", () => {
+    const len = activeSlides().length;
+    state.activeSlideIdx = (state.activeSlideIdx + 1) % len;
+    renderSlideStage();
+  });
+  $("#btn-view-slide-ev").addEventListener("click", () => openEvidenceDrawer(activeSlides()[state.activeSlideIdx]));
+  $("#btn-redraw-slide").addEventListener("click", () => {
+    const s = activeSlides()[state.activeSlideIdx];
+    s.qa = s.qa.map(q => q.ok ? q : { ok: true, msg: "已按 Google Vision QA 意见由 Codex 局部重绘并复核通过" });
+    renderSlideStage();
+    showToast(`已派发 Codex 对第 ${state.activeSlideIdx + 1} 页局部重绘`);
+  });
+  $("#btn-sim-download-pptx").addEventListener("click", () => showToast("原型演示：已打包 16:9 PPTX（含母版配色与演讲话术）"));
+
+  window.addEventListener("keydown", e => {
+    if (state.step === 3 && state.delivTab === "ppt" && $("#drawer-backdrop").hidden && $("#tpl-modal").hidden && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      if (e.key === "ArrowRight") { state.activeSlideIdx = (state.activeSlideIdx + 1) % activeSlides().length; renderSlideStage(); }
+      if (e.key === "ArrowLeft") { state.activeSlideIdx = (state.activeSlideIdx - 1 + activeSlides().length) % activeSlides().length; renderSlideStage(); }
+    }
+  });
+
+  // Web Interactive Report Preview (Dual Mode: Read + Presentation + What-If + 4 Consulting Charts)
+  function renderWebChartSample(kind, tpl) {
+    if (kind === "concentration") {
+      const items = [
+        { l: "午后工位闲置", v: 43, cum: 49 },
+        { l: "环检未解释流失", v: 26, cum: 79 },
+        { l: "沉睡保窗未触达", v: 18, cum: 100 }
+      ];
+      return `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">帕累托与累计贡献（按漏损占比降序 · 虚线为 80% 聚焦线）</div>
+        <div style="display:grid;gap:8px;">
+          ${items.map(it => `
+            <div style="display:grid;grid-template-columns:120px 1fr 90px;gap:10px;align-items:center;font-size:12px;">
+              <span>${it.l}</span>
+              <span class="bar-track"><span class="bar-fill" style="width:${it.v * 2}%;background:${it.cum <= 80 ? tpl.primary : "var(--muted)"};"></span></span>
+              <span class="num" style="text-align:right;">${it.v}% · 累计 ${it.cum}%</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+    if (kind === "cohort") {
+      const rows = [
+        { b: "Q1 进厂批次", vals: ["100%", "64%", "41%", "—"] },
+        { b: "Q2 进厂批次", vals: ["100%", "69%", "—", "—"] },
+        { b: "Q3 试点批次", vals: ["100%", "—", "—", "—"] }
+      ];
+      return `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">队列留存热图（未到观察窗保留 “—”，绝不补零）</div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line);">批次</th><th style="padding:6px;border-bottom:1px solid var(--line);">M0</th><th style="padding:6px;border-bottom:1px solid var(--line);">M3</th><th style="padding:6px;border-bottom:1px solid var(--line);">M6</th><th style="padding:6px;border-bottom:1px solid var(--line);">M12</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `<tr><td style="padding:6px;border-bottom:1px solid var(--line);font-weight:600;">${r.b}</td>${r.vals.map(v => `<td class="num" style="text-align:center;padding:6px;border-bottom:1px solid var(--line);background:${v === "—" ? "transparent" : "var(--soft)"};">${v}</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+    if (kind === "scenario_range") {
+      return `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">情景区间扇形图（实线为已观测基线，虚线与阴影带为保守/中性/乐观推演范围）</div>
+        <svg viewBox="0 0 560 120" width="100%" height="auto" aria-label="情景区间示意图">
+          <polygon points="180,68 360,40 520,22 520,76 360,84 180,68" fill="${tpl.primary}" fill-opacity="0.18"></polygon>
+          <polyline points="40,78 180,68" fill="none" stroke="${tpl.text}" stroke-width="2.5"></polyline>
+          <polyline points="180,68 360,60 520,48" fill="none" stroke="${tpl.primary}" stroke-width="2.5" stroke-dasharray="6 4"></polyline>
+          <circle cx="40" cy="78" r="4" fill="${tpl.text}"></circle>
+          <circle cx="180" cy="68" r="4" fill="${tpl.text}"></circle>
+          <circle cx="360" cy="60" r="4" fill="${tpl.primary}"></circle>
+          <circle cx="520" cy="48" r="4" fill="${tpl.primary}"></circle>
+          <text x="36" y="106" font-size="11" fill="currentColor">8月 61.4%</text>
+          <text x="168" y="106" font-size="11" fill="currentColor">10月 61.4%</text>
+          <text x="336" y="106" font-size="11" fill="currentColor">试点M1 64~74%</text>
+          <text x="480" y="106" font-size="11" fill="currentColor">M3 68~82%</text>
+        </svg>
+      `;
+    }
+    return `
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">实测流向桑基图（通道宽度与 1,840 台进厂基盘严格成比例）</div>
+      <svg viewBox="0 0 560 118" width="100%" height="auto" aria-label="实测流向示意图">
+        <rect x="20" y="18" width="14" height="82" rx="3" fill="${tpl.text}"></rect>
+        <path d="M34 40 C160 40, 180 34, 290 34" fill="none" stroke="${tpl.primary}" stroke-opacity="0.55" stroke-width="28"></path>
+        <path d="M34 80 C160 80, 180 86, 290 86" fill="none" stroke="gray" stroke-opacity="0.35" stroke-width="18"></path>
+        <rect x="290" y="18" width="14" height="44" rx="3" fill="${tpl.primary}"></rect>
+        <rect x="290" y="72" width="14" height="28" rx="3" fill="gray"></rect>
+        <text x="44" y="26" font-size="11" fill="currentColor">进厂 1,840 台</text>
+        <text x="314" y="42" font-size="11" fill="currentColor">标准环检成交 635 单 (34.5%)</text>
+        <text x="314" y="88" font-size="11" fill="currentColor">未做解释流失 1,205 单</text>
+      </svg>
+    `;
+  }
+
+  function renderWebPreview() {
+    const slides = activeSlides();
+    const tpl = currentTemplate();
+    const shell = $("#web-preview-shell");
+    shell.classList.toggle("mobile", state.webViewport === "mobile");
+
+    if (state.webMode === "present") {
+      if (state.webPresentIdx >= slides.length) state.webPresentIdx = 0;
+      const ps = slides[state.webPresentIdx];
+      $("#web-report-body").innerHTML = `
+        <div style="background:${tpl.bg};color:${tpl.text};border-radius:10px;padding:24px;border:1px solid var(--line);display:grid;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:0.78;border-bottom:1px solid currentColor;padding-bottom:8px;">
+            <span>${escapeHtml(tpl.tag)} · 全屏路演态</span>
+            <span class="num">${state.webPresentIdx + 1} / ${slides.length}</span>
+          </div>
+          <div style="font-size:20px;font-weight:700;line-height:1.35;">${escapeHtml(ps.title)}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start;">
+            <ul style="margin:0;padding-left:18px;font-size:13px;display:grid;gap:8px;">
+              ${ps.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>
+            <div style="background:${tpl.surface};padding:14px;border-radius:8px;border:1px solid rgba(128,128,128,0.2);">
+              ${renderWebChartSample(state.webChartKind, tpl)}
+            </div>
+          </div>
+          ${state.webShowNotes ? `<div style="padding:10px 12px;background:${tpl.surface};border-left:3px solid ${tpl.primary};font-size:12px;"><strong>演讲话术：</strong>${escapeHtml(ps.notes)}</div>` : ""}
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid rgba(128,128,128,0.2);">
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-secondary btn-sm" id="wp-prev">← 上一页</button>
+              <button type="button" class="btn-secondary btn-sm" id="wp-next">下一页 →</button>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="wp-notes">${state.webShowNotes ? "收起话术" : "展开演讲话术"}</button>
+          </div>
+        </div>
+      `;
+      $("#wp-prev").addEventListener("click", () => { state.webPresentIdx = (state.webPresentIdx - 1 + slides.length) % slides.length; renderWebPreview(); });
+      $("#wp-next").addEventListener("click", () => { state.webPresentIdx = (state.webPresentIdx + 1) % slides.length; renderWebPreview(); });
+      $("#wp-notes").addEventListener("click", () => { state.webShowNotes = !state.webShowNotes; renderWebPreview(); });
+      return;
+    }
+
+    const first = slides[0];
+    const barItems = slides.map((s, i) => ({
+      title: s.metrics[0]?.l || `要点 ${i + 1}`,
+      val: s.metrics[0]?.v || "已核对",
+      pct: Math.max(28, 92 - i * 16),
+      slide: s
+    }));
+    if (state.activeBarIdx >= barItems.length) state.activeBarIdx = 0;
+    const selectedBar = barItems[state.activeBarIdx];
+
+    const simUtil = (61.4 + state.leverDiversion * 0.65).toFixed(1);
+    const simLiftYuan = Math.round((state.leverScriptRate - 34.5) * 4.1);
+
+    $("#web-report-body").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap;">
+        <span class="tag tag-teal">动态 HTML 深度阅读态 · 绑定 ${escapeHtml(tpl.name)}</span>
+        <span style="font-size:12px;color:var(--muted);">面向：${escapeHtml(state.audience)}</span>
+      </div>
+      <div>
+        <div class="web-report-title">${escapeHtml(first.title)}</div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">${escapeHtml(first.notes)}</p>
+      </div>
+      <div class="web-kpi-row">
+        ${first.metrics.map(m => `
+          <div class="web-kpi">
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(m.l)}</div>
+            <div class="val" style="color:${tpl.primary};">${escapeHtml(m.v)}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="interactive-chart" style="border-left:3px solid ${tpl.primary};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <strong style="font-size:13px;">受控 What-If 决策测算器</strong>
+          <span class="tag tag-accent">模拟推演 · 非历史实绩</span>
+        </div>
+        <div class="two-col" style="margin-top:0;align-items:center;">
+          <div style="display:grid;gap:10px;">
+            <label style="font-size:12px;display:grid;gap:4px;">
+              <span>午后预约分流比例：<strong class="num" style="color:${tpl.primary};">${state.leverDiversion}%</strong></span>
+              <input id="sim-diversion" type="range" min="0" max="30" step="1" value="${state.leverDiversion}" style="accent-color:${tpl.primary};" />
+            </label>
+            <label style="font-size:12px;display:grid;gap:4px;">
+              <span>环检标准话术覆盖率：<strong class="num" style="color:${tpl.primary};">${state.leverScriptRate}%</strong></span>
+              <input id="sim-script" type="range" min="35" max="85" step="5" value="${state.leverScriptRate}" style="accent-color:${tpl.primary};" />
+            </label>
+          </div>
+          <div class="two-col" style="margin-top:0;">
+            <div class="web-kpi"><div style="font-size:11px;color:var(--muted);">推演工位利用率</div><div class="val" style="font-size:18px;color:${tpl.primary};">${simUtil}%</div><div style="font-size:11px;color:var(--muted);">基线 61.4% [${escapeHtml(first.ev)}]</div></div>
+            <div class="web-kpi"><div style="font-size:11px;color:var(--muted);">推演单车产值增量</div><div class="val" style="font-size:18px;color:${tpl.primary};">+${simLiftYuan} 元</div><div style="font-size:11px;color:var(--muted);">基线单差 410 元</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="interactive-chart">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <strong style="font-size:13px;">高阶咨询图种切换（同享母版配色）</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="chip-btn ${state.webChartKind === "concentration" ? "active" : ""}" data-wchart="concentration">帕累托贡献</button>
+            <button type="button" class="chip-btn ${state.webChartKind === "cohort" ? "active" : ""}" data-wchart="cohort">队列热图</button>
+            <button type="button" class="chip-btn ${state.webChartKind === "scenario_range" ? "active" : ""}" data-wchart="scenario_range">情景区间</button>
+            <button type="button" class="chip-btn ${state.webChartKind === "measured_flow" ? "active" : ""}" data-wchart="measured_flow">实测流向</button>
+          </div>
+        </div>
+        ${renderWebChartSample(state.webChartKind, tpl)}
+      </div>
+
+      <div class="interactive-chart">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">点击各节数据条，下方实时核对逐字原文引句</strong>
+          <span class="tag">${escapeHtml(tpl.name)}</span>
+        </div>
+        <div class="chart-bars">
+          ${barItems.map((b, idx) => `
+            <button type="button" class="chart-bar-btn ${idx === state.activeBarIdx ? "active" : ""}" data-bar-idx="${idx}">
+              <span style="font-size:12px;font-weight:500;">${escapeHtml(b.title)}</span>
+              <span class="bar-track"><span class="bar-fill" style="width:${b.pct}%;background:${idx === state.activeBarIdx ? tpl.primary : "var(--muted)"};"></span></span>
+              <span class="num" style="font-size:12px;text-align:right;">${escapeHtml(b.val)}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div style="margin-top:14px;padding:12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font-size:12px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <strong style="color:var(--accent);">[${escapeHtml(selectedBar.slide.ev)}] 逐字证据回放</strong>
+            <span style="color:var(--muted);">${escapeHtml(selectedBar.slide.source)}</span>
+          </div>
+          <p style="color:var(--ink);">${escapeHtml(selectedBar.slide.quote)}</p>
+        </div>
+      </div>
+    `;
+
+    $("#sim-diversion").addEventListener("input", e => { state.leverDiversion = Number(e.target.value); renderWebPreview(); });
+    $("#sim-script").addEventListener("input", e => { state.leverScriptRate = Number(e.target.value); renderWebPreview(); });
+    $("#web-report-body").querySelectorAll("[data-wchart]").forEach(btn => {
+      btn.addEventListener("click", () => { state.webChartKind = btn.dataset.wchart; renderWebPreview(); });
+    });
+    $("#web-report-body").querySelectorAll("[data-bar-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeBarIdx = Number(btn.dataset.barIdx);
+        renderWebPreview();
+      });
+    });
+  }
+
+  $("#webmode-read").addEventListener("click", () => {
+    state.webMode = "read";
+    $("#webmode-read").classList.add("active");
+    $("#webmode-present").classList.remove("active");
+    renderWebPreview();
+  });
+  $("#webmode-present").addEventListener("click", () => {
+    state.webMode = "present";
+    $("#webmode-present").classList.add("active");
+    $("#webmode-read").classList.remove("active");
+    renderWebPreview();
+  });
+  $("#btn-copy-chart-svg").addEventListener("click", () => showToast("已导出 300DPI 矢量图 (.svg)，可直接插入可编辑 PPTX"));
+  $("#btn-share-shortlink").addEventListener("click", () => {
+    const box = $("#share-link-banner");
+    box.hidden = false;
+    box.style.display = "block";
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;"><span><strong>国内只读短链（微信/企微免下载直开）：</strong><span class="num">https://hub.internal/r/nongan-4s-demo?pwd=8931</span></span><span class="tag tag-green">有效期 7 天 · 仅可核对不可改数</span></div>`;
+    showToast("已生成带口令的国内只读分享短链");
+  });
+
+  $("#view-desktop").addEventListener("click", () => {
+    state.webViewport = "desktop";
+    $("#view-desktop").classList.add("active");
+    $("#view-mobile").classList.remove("active");
+    renderWebPreview();
+  });
+  $("#view-mobile").addEventListener("click", () => {
+    state.webViewport = "mobile";
+    $("#view-mobile").classList.add("active");
+    $("#view-desktop").classList.remove("active");
+    renderWebPreview();
+  });
+  $("#btn-export-html").addEventListener("click", () => showToast("原型演示：已导出零外链离线单文件 HTML"));
+
+  // Overview Poster
+  function renderPoster() {
+    const slides = activeSlides();
+    const p = PRESETS[state.preset];
+    $("#poster-card").innerHTML = `
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#68645D;border-bottom:1px solid #D5CFC5;padding-bottom:8px;">
+          <span>NBPPT · 高管一页全景图</span>
+          <span class="num">1600×2000 · 4:5</span>
+        </div>
+        <h3 style="margin-top:14px;">${escapeHtml(slides[0].title)}</h3>
+        <p style="font-size:12px;color:#68645D;margin-top:6px;">对象：${escapeHtml(state.audience)}</p>
+      </div>
+      <div style="display:grid;gap:10px;margin:14px 0;">
+        ${slides.slice(0, 3).map(s => `
+          <div class="poster-panel">
+            <div style="font-weight:600;color:#242522;margin-bottom:3px;">[${escapeHtml(s.ev)}] ${escapeHtml(s.layout)} · ${escapeHtml(s.metrics[0]?.l || "")} ${escapeHtml(s.metrics[0]?.v || "")}</div>
+            <div style="color:#484640;">${escapeHtml(s.bullets[0] || s.title)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div style="border-top:1px solid #D5CFC5;padding-top:10px;font-size:11px;color:#68645D;">
+        <strong>口径与边界：</strong>${escapeHtml(p.framing[3].v)}
+      </div>
+    `;
+  }
+  $("#btn-export-poster").addEventListener("click", () => showToast("原型演示：已生成 1600×2000 PNG 分享图"));
+
+  // Manifest
+  function renderManifest() {
+    const items = [
+      { f: "consulting_deck.pptx", t: "16:9 咨询 PPTX", s: "1.84 MB", h: "sha256:9f2c...81a4" },
+      { f: "assets/slide_preview_1..N.png", t: "1672×941 幻灯片", s: `${activeSlides().length} 页`, h: "sha256:4b0e...c319" },
+      { f: "report_interactive.html", t: "单文件交互网页", s: "148 KB", h: "sha256:7d11...e205" },
+      { f: "overview_poster.png", t: "4:5 高管全景图", s: "920 KB", h: "sha256:3a87...90f2" },
+      { f: "delivery.json", t: "不可变校验清单", s: "2.1 KB", h: "PASSED" }
+    ];
+    $("#manifest-table").innerHTML = items.map(x => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:var(--paper);border:1px solid var(--line);gap:8px;flex-wrap:wrap;">
+        <div>
+          <div class="num" style="font-weight:600;">${escapeHtml(x.f)}</div>
+          <div style="color:var(--muted);">${escapeHtml(x.t)} · ${escapeHtml(x.s)}</div>
+        </div>
+        <span class="tag tag-green num">${escapeHtml(x.h)}</span>
+      </div>
+    `).join("");
+  }
+
+  // Drawer helpers
+  function openDrawer(title, html) {
+    $("#drawer-title").textContent = title;
+    $("#drawer-body").innerHTML = html;
+    $("#drawer-backdrop").hidden = false;
+  }
+  $("#drawer-close").addEventListener("click", () => { $("#drawer-backdrop").hidden = true; });
+  $("#drawer-backdrop").addEventListener("click", e => { if (e.target.id === "drawer-backdrop") $("#drawer-backdrop").hidden = true; });
+
+  function openEvidenceDrawer(slide) {
+    openDrawer(`证据核对 [${slide.ev}]`, `
+      <div class="card card-sm" style="background:var(--paper);">
+        <div class="section-label"><span>本页结论标题</span></div>
+        <div style="font-weight:600;font-size:14px;">${escapeHtml(slide.title)}</div>
+      </div>
+      <div class="card card-sm" style="background:var(--paper);">
+        <div class="section-label"><span>材料逐字引句（不可篡改）</span></div>
+        <p style="font-size:13px;line-height:1.65;">${escapeHtml(slide.quote)}</p>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;">出处：${escapeHtml(slide.source)}</div>
+      </div>
+      <div class="card card-sm" style="background:var(--paper);">
+        <div class="section-label"><span>视觉呈现要点</span></div>
+        <ul style="margin:0;padding-left:18px;font-size:13px;display:grid;gap:4px;">
+          ${slide.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+        </ul>
+      </div>
+    `);
+  }
+
+  // Tab 2: Skills Hub
+  function renderSkillsHub() {
+    const filtered = state.skillFilter === "all" ? SKILLS : SKILLS.filter(s => s.cat === state.skillFilter);
+    $("#skill-count").textContent = `${filtered.length} 个已注册技能包`;
+    $("#skills-grid").innerHTML = filtered.map(s => `
+      <article class="card skill-card" data-open-skill="${s.id}" tabindex="0">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="tag tag-accent">${escapeHtml(s.badge)}</span>
+            <span class="num" style="font-size:11px;color:var(--muted);">${escapeHtml(s.track)}</span>
+          </div>
+          <h3>${escapeHtml(s.name)}</h3>
+          <p style="margin-top:6px;">${escapeHtml(s.desc)}</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${s.outputs.map(o => `<span class="tag">${escapeHtml(o)}</span>`).join("")}
+          </div>
+          <span style="font-size:12px;color:var(--accent);font-weight:600;white-space:nowrap;">查看契约 →</span>
+        </div>
+      </article>
+    `).join("");
+
+    $("#skills-grid").querySelectorAll("[data-open-skill]").forEach(card => {
+      const open = () => {
+        const s = SKILLS.find(x => x.id === card.dataset.openSkill);
+        const mcpJson = JSON.stringify({
+          tool: "run_skill_package",
+          arguments: { skill_id: s.id, template_id: state.templateId, zero_api_subscription: true }
+        }, null, 2);
+        openDrawer(s.name, `
+          <p style="font-size:13px;color:var(--secondary);">${escapeHtml(s.desc)}</p>
+          <div>
+            <div class="section-label"><span>skill.yaml 声明契约</span></div>
+            <div class="code-block">${escapeHtml(s.yaml)}</div>
+          </div>
+          <div>
+            <div class="section-label"><span>MCP 外部调用片段</span></div>
+            <div class="code-block">${escapeHtml(mcpJson)}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-secondary btn-sm" id="copy-mcp-btn" type="button">复制 MCP 调用 JSON</button>
+            <button class="btn-primary btn-sm" id="use-skill-btn" type="button">用此技能在工作台创作 →</button>
+          </div>
+        `);
+        $("#copy-mcp-btn").addEventListener("click", () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(mcpJson).catch(() => {});
+          showToast("已复制 MCP JSON 配置");
+        });
+        $("#use-skill-btn").addEventListener("click", () => {
+          state.skillId = s.id;
+          $("#drawer-backdrop").hidden = true;
+          $$(".nav-tab")[0].click();
+          setStep(1);
+          renderStep1();
+          showToast(`已切换技能包：${s.name}`);
+        });
+      };
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+    });
+  }
+
+  $("#skill-filters").querySelectorAll("[data-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.skillFilter = btn.dataset.cat;
+      $$("#skill-filters .chip-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderSkillsHub();
+    });
+  });
+
+  // Tab 3: Assets Hub
+  function renderAssetsHub() {
+    $("#templates-grid").innerHTML = state.templates.map(t => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+          <div>
+            <div style="font-size:15px;font-weight:600;">${escapeHtml(t.name)}</div>
+            <div class="num" style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(t.tag)}</div>
+          </div>
+          <span class="tag tag-teal">${escapeHtml(t.dual)}</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 14px;">${escapeHtml(t.desc)}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            ${[t.bg, t.surface, t.primary, t.accent, t.text].map(c => `<span class="swatch-dot" title="${c}" style="width:20px;height:20px;border-radius:4px;background:${c}"></span>`).join("")}
+            <span class="num" style="font-size:11px;color:var(--muted);margin-left:4px;">${t.primary}</span>
+          </div>
+          <button class="btn-secondary btn-sm" data-apply-tpl="${t.id}" type="button">设为当前默认母版</button>
+        </div>
+      </div>
+    `).join("");
+
+    $("#templates-grid").querySelectorAll("[data-apply-tpl]").forEach(b => {
+      b.addEventListener("click", () => {
+        state.templateId = b.dataset.applyTpl;
+        $$(".nav-tab")[0].click();
+        renderStep1();
+        if (state.step === 3) renderStep3();
+        showToast(`工作台已切换母版：${currentTemplate().name}`);
+      });
+    });
+
+    $("#knowledge-grid").innerHTML = state.knowledge.map((k, idx) => `
+      <div class="card card-sm">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="tag">${escapeHtml(k.count)}</span>
+          <button class="chip-btn ${k.active ? "active" : ""}" data-toggle-kp="${idx}" type="button">${k.active ? "已挂载到工作台" : "点击挂载"}</button>
+        </div>
+        <h3 style="font-size:14px;font-weight:600;">${escapeHtml(k.name)}</h3>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px;">${escapeHtml(k.desc)}</p>
+      </div>
+    `).join("");
+    $("#knowledge-grid").querySelectorAll("[data-toggle-kp]").forEach(b => {
+      b.addEventListener("click", () => {
+        const kp = state.knowledge[Number(b.dataset.toggleKp)];
+        kp.active = !kp.active;
+        renderAssetsHub();
+        showToast(`${kp.name}${kp.active ? " 已挂载" : " 已卸下"}`);
+      });
+    });
+  }
+
+  // Template Import Modal
+  const closeModal = () => { $("#tpl-modal").hidden = true; };
+  $("#btn-open-tpl-modal").addEventListener("click", () => { $("#tpl-modal").hidden = false; });
+  $("#modal-close").addEventListener("click", closeModal);
+  $("#modal-cancel").addEventListener("click", closeModal);
+  $("#modal-save").addEventListener("click", () => {
+    const name = $("#new-tpl-name").value.trim();
+    if (!name) { showToast("请先输入母版名称"); return; }
+    const tag = ($("#new-tpl-tag").value.trim() || "CUSTOM BRAND DECK").toUpperCase();
+    const bg = $("#new-tpl-bg").value;
+    const primary = $("#new-tpl-primary").value;
+    const id = "custom-" + Date.now().toString(36);
+    state.templates.unshift({
+      id, name, tag,
+      desc: "由团队导入的自有品牌母版包，自动同步至工作台 PPT 与交互网页渲染器。",
+      bg, surface: "#FFFFFF", primary, accent: "#242522", text: "#1E293B", muted: "#5D6B72", isLight: true,
+      dual: "PPT + 交互网页共用 Token"
+    });
+    state.templateId = id;
+    $("#new-tpl-name").value = "";
+    closeModal();
+    renderAssetsHub();
+    renderStep1();
+    showToast(`已导入《${name}》并设为工作台当前母版`);
+  });
+
+  // Tab 4: Subscription Pool & Concurrency Simulator
+  function renderPool() {
+    $("#pool-cards").innerHTML = CHANNELS.map(ch => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:15px;">${escapeHtml(ch.name)}</strong>
+          <span class="tag tag-green">${escapeHtml(ch.status)} · ${ch.slots} 槽位</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          ${ch.roles.map(r => `<span class="tag">${escapeHtml(r)}</span>`).join("")}
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">${escapeHtml(ch.note)}</p>
+        <div class="num" style="font-size:12px;color:var(--teal);">${escapeHtml(ch.cost)}</div>
+      </div>
+    `).join("");
+    runSimulator();
+  }
+
+  function runSimulator() {
+    const users = Number($("#sim-users").value);
+    const oldMin = (users * 9.2).toFixed(1);
+    const newMin = (Math.max(4.8, 3.2 + users * 2.1)).toFixed(1);
+    const saved = Math.round((1 - Number(newMin) / Number(oldMin)) * 100);
+    const colors = ["#A34F2D", "#0D7480", "#2D6A4F", "#68645D", "#1D4ED8", "#7C3AED", "#B45309", "#374151"];
+
+    const segsOld = Array.from({ length: users }, (_, i) => `<span class="gantt-seg" style="flex:1;background:${colors[i % colors.length]};">U${i + 1}</span>`).join("");
+    const segsGoogle = Array.from({ length: users }, (_, i) => `<span class="gantt-seg" style="flex:1;background:var(--teal);">审+网${i + 1}</span>`).join("");
+    const segsCodex = Array.from({ length: users }, (_, i) => `<span class="gantt-seg" style="flex:1;background:var(--accent);">图${i + 1}</span>`).join("");
+    const segsClaude = Array.from({ length: Math.max(1, Math.ceil(users / 2)) }, (_, i) => `<span class="gantt-seg" style="flex:1;background:var(--green);">原生${i + 1}</span>`).join("");
+
+    $("#gantt-box").innerHTML = `
+      <div class="gantt-track">
+        <div class="gantt-lane">
+          <span style="font-size:12px;color:var(--muted);">旧 · 全局单锁 Semaphore(1)</span>
+          <div class="gantt-bar-wrap">${segsOld}</div>
+          <strong class="num" style="font-size:12px;text-align:right;">${oldMin} min</strong>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+          <strong>新 · 多订阅分轨并行（Google + Codex + Claude 互不抢锁）</strong>
+          <strong class="num" style="color:var(--accent);">总完成 ${newMin} min（提速 ${saved}% · ¥0 API 费）</strong>
+        </div>
+        <div class="gantt-lane">
+          <span style="font-size:12px;">Google 轨 (审题/网页/QA)</span>
+          <div class="gantt-bar-wrap" style="width:52%;">${segsGoogle}</div>
+          <span class="num" style="font-size:11px;color:var(--muted);text-align:right;">并行</span>
+        </div>
+        <div class="gantt-lane">
+          <span style="font-size:12px;">Codex 轨 (image_gen)</span>
+          <div class="gantt-bar-wrap" style="width:68%;">${segsCodex}</div>
+          <span class="num" style="font-size:11px;color:var(--muted);text-align:right;">专职出图</span>
+        </div>
+        <div class="gantt-lane">
+          <span style="font-size:12px;">Claude 轨 (原生 PPTX)</span>
+          <div class="gantt-bar-wrap" style="width:40%;">${segsClaude}</div>
+          <span class="num" style="font-size:11px;color:var(--muted);text-align:right;">并行</span>
+        </div>
+      </div>
+    `;
+  }
+  $("#btn-run-sim").addEventListener("click", runSimulator);
+  $("#sim-users").addEventListener("change", runSimulator);
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Initial Render
+  renderStep1();
+  renderSkillsHub();
+  renderAssetsHub();
+  renderPool();
+})();
+</script>
+</body>
+</html>

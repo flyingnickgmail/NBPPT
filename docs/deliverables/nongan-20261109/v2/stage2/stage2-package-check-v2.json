@@ -1,0 +1,138 @@
+{
+  "type": "blueprint_provenance_and_review_package_integrity",
+  "checks": {
+    "24_images_exist_and_decode": true,
+    "24_generation_records": true,
+    "all_approx_16_9": true,
+    "content_hashes_unchanged": true,
+    "all_content_approved_and_locked": true,
+    "all_generation_sources_match": true,
+    "24_independent_pdf_pages": true,
+    "pdf_page_size_16_9": true,
+    "viewer_24_full_images": true,
+    "no_user_blueprint_approval_fabricated": true,
+    "no_pptx_yet": true
+  },
+  "passed": true,
+  "slide_count": 24,
+  "image_dimensions": [
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1671,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1671,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ],
+    [
+      1672,
+      941
+    ]
+  ],
+  "aspect_tolerance": {
+    "max_width_rounding_px": 2,
+    "note": "生成器整数像素输出；第9/20页1671×941，其余1672×941；保留原字节与真实尺寸，正式PPT统一16:9。"
+  },
+  "visual_review_not_pptx_qa": true,
+  "pixel_registration_complete": false,
+  "pptx_generated": false,
+  "blueprint_user_confirmed": false,
+  "files": {
+    "农安县24页新版深蓝蓝图审阅稿-v2.pdf": {
+      "bytes": 53962935,
+      "sha256": "3d028a674a0338fdaad2f3734a1999bb0a34affa99b1ca7f488d9ac062f4b652"
+    },
+    "农安县24页新版深蓝蓝图预览-v2.html": {
+      "bytes": 58604279,
+      "sha256": "e106d79bf34aaf41b80d48dbeb8d4e9c49d7aca5ca01af77c0426d3b4920fb6b"
+    },
+    "blueprint-review-manifest-v2.json": {
+      "bytes": 402896,
+      "sha256": "e91042ab2df03ad89bc66576a9532eda195ed31c7e1c1f3b36f3d63cba6e45eb"
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # NBPPT — 三阶段智能体纯图片 PPT 与动效视频直出平台
 
+> 当前本地安全修复：启动前必须配置私有管理员密钥和执行节点密钥；默认演示密钥已停用。
+> 交付完成表示严格文件检查通过，**不表示内容终审通过**。历史产物需独立复核后迁移。
+> 配置、运行边界与离线测试见 [本地权限与交付说明](docs/LOCAL_SECURITY_DELIVERY.md)。下述旧版能力介绍中的“防封号”和内容终审承诺不构成保证。
+
 **NBPPT** 是一套面向管理咨询、架构汇报与政企方案场景的 **三阶段多智能体 PPT 直出系统**（同时支持 Web 工作台与 MCP Server 接入）。它摒弃了传统机械替换模板占位符的做法，通过 **「Claude / Codex 深度内容策划与提示词工程 $\rightarrow$ Codex (`image_gen`) 纯图片 PPT 或 Claude 技能直出 $\rightarrow$ 主 Agent 终审验收封装」** 的三阶段闭环，直接生成 `1672×941` (16:9) 咨询级高清幻灯片与 `.pptx` 源文件。
 
 ---
@@ -58,3 +62,16 @@ git clone --depth 1 https://github.com/GordenSun/GordenPPTSkill.git worker/exter
 ```
 
 打开浏览器访问 `http://127.0.0.1:8000` 即可使用。
+
+## 研究报告与分享图
+
+当前目录为旧版主页。新版内容创作工作台的适配位于 `codex/voice-video-story` 分支，当前本机路径为 `/Users/wangliang/.codex/worktrees/voice-video-story/NB-PPT`；入口为“开始创作 → 研究报告 ↗”。下述为初版集成说明，不代表已部署。
+
+登录后点击工作台的 **研究报告 · 动态图表与分享图**，或访问 `/reports`。
+粘贴材料或导入 Markdown、文本、已保存的报告 JSON，选择智能编排后生成带来源、可交互图表的网页报告。
+工作台支持桌面/手机预览、离线网页下载、保存报告内容，以及独立生成和下载分享图。
+“我的报告”按当前账户保存任务与结果；失败后可恢复输入重试，分享图失败不会覆盖原报告。
+
+这一路径直接复用 `tools/report_studio` 和 `business-visual-storytelling` 的选图、证据与排版规则。
+当前在网关所在主机调用已安装并登录的 Codex，使用现有模型账户额度；不走 PPT/视频执行节点和积分结算。
+部署、权限、接口与验证边界见 [研究报告集成说明](docs/REPORT_WORKSPACE.md)。

@@ -1,0 +1,158 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 3,
+  "locked": true,
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/revision-plan-v2-approved.json",
+  "source_outline_sha256": "909cbbc0bc3ba87e5610be8a8769be5718d68396e03dce2fee5db2384e0cc00b",
+  "title": "县城与合隆按功能协同，乡镇分工先核行政和服务边界",
+  "subtitle": "区位是承接条件，治理与统计范围须分别核准",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "功能分工",
+      "columns": [
+        "层次",
+        "建议承载功能"
+      ],
+      "rows": [
+        [
+          "县城",
+          "行政、教育、医疗、商贸、文化服务"
+        ],
+        [
+          "合隆",
+          "承接长春都市圈工业、物流、居住与生产性服务"
+        ],
+        [
+          "重点镇与一般乡镇",
+          "重点镇专业化；一般乡镇保障基本公共服务"
+        ]
+      ],
+      "evidence_ids": [
+        "R001"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "关系示意",
+      "text": "长春方向 ↔ 合隆 ↔ 农安县城；图只表达功能联系，不按地理比例绘制。",
+      "evidence_ids": [
+        "R001"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "行政口径",
+      "text": "原稿采用2024年底4街道、11镇、10乡；新稿另有12镇说法，须核统一现行范围。",
+      "evidence_ids": [
+        "E072",
+        "E073",
+        "E074",
+        "N012"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "统计范围、行政管理和园区服务范围不等同。",
+    "不将功能分工建议当作行政调整或已批准空间规划。"
+  ],
+  "caveats": [
+    "未取得统一最新区划和管理边界，不将两种口径择一当作最新事实。功能建议不是批准规划。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先明确谁服务什么对象，再配置产业项目和公共服务。"
+  },
+  "evidence_ids": [
+    "E072",
+    "E073",
+    "E074",
+    "E075",
+    "R001",
+    "N005",
+    "N012",
+    "A004"
+  ],
+  "required_components": [
+    "功能关系主图",
+    "行政单位数字",
+    "3行功能分工表",
+    "建议属性标签",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "65:35",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "功能关系主图",
+      "行政单位数字",
+      "3行功能分工表",
+      "建议属性标签",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据两份研究材料与列明外部来源；转载和未获原件数据单独标待核",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    19,
+    23,
+    29
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-substantive-revision-review",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-03.json",
+  "previous_lock_sha256": "4c59e7f5a61253059227e979c0c71e1515234d748d86f9acd2812158f16b4140",
+  "revision_scope": "依据新增材料与上轮取舍建议重整，新的逐页内容待确认；不继承旧蓝图批准。",
+  "status": "approved_content_for_blueprint_generation",
+  "previous_approved_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "previous_content_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks-review-v2/slide-03.json",
+  "previous_content_lock_sha256": "59d1f841169c569e6440a1d890deecc2266c4775c0855aa4c54b9db4fdacf495",
+  "source_files": [
+    "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+    "/Users/wangliang/.codex/attachments/a58db4a2-01dd-4fc9-b9e2-b144e718a161/已粘贴的文本.txt"
+  ],
+  "page_execution_status": "not_started",
+  "blueprint_user_confirmed": false,
+  "pptx_generated": false,
+  "previous_blueprint_reference": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/blueprints/slide-03.png",
+  "approval_quote": "按新版内容继续（推荐）",
+  "source_script_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/v2/slide-scripts/slide-03.json",
+  "source_script_sha256": "a10c95b9111d868eaa0e59487e59689793a0cfa38fc92055e5060061129b7da4"
+}

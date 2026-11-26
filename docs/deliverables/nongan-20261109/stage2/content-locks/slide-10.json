@@ -1,0 +1,148 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 10,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "招商宜围绕既有主业与长春配套，按订单、能效和财税贡献筛选",
+  "subtitle": "围绕既有主业与长春配套机会，使用条件核查而非虚构评分",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "产业适配核查框架",
+      "columns": [
+        "候选方向",
+        "原料/订单",
+        "用能与环保",
+        "财税就业"
+      ],
+      "rows": [
+        [
+          "食品加工",
+          "核原料组织与真实订单",
+          "核工艺、冷链和环保",
+          "核投资主体与本地贡献"
+        ],
+        [
+          "新能源相关制造",
+          "核细分产品与客户需求",
+          "核稳供、能效与环境条件",
+          "核配套成本、税收与岗位"
+        ],
+        [
+          "汽车配套制造",
+          "核长春客户及配套订单",
+          "核材料、工艺和园区适配",
+          "核产能利用与本地贡献"
+        ]
+      ],
+      "evidence_ids": [
+        "E078",
+        "E079",
+        "R007",
+        "I003"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "方向依据",
+      "text": "开发区两主三辅定位；长春汽车产业配套的备选基地线索。",
+      "evidence_ids": [
+        "E078",
+        "E079"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "投入边界",
+      "text": "不做整车复制，不建脱离基础的概念园，不以高财政兜底替代商业可行性。",
+      "evidence_ids": [
+        "R007",
+        "R009"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "备选基地线索不等于项目落地；储能、电池等细分没有技术可行性与市场需求测算。",
+    "是定位，不是已形成成熟产业集群"
+  ],
+  "caveats": [
+    "备选基地线索不等于项目落地；储能、电池等细分没有技术可行性与市场需求测算。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "招商对象从“有概念”转为“有需求、有条件、有贡献证据”。"
+  },
+  "evidence_ids": [
+    "E078",
+    "E079",
+    "R007",
+    "R009",
+    "I003"
+  ],
+  "required_components": [
+    "候选产业矩阵",
+    "统一准入清单",
+    "禁止冲动投入栏",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "75:25",
+    "table_count": 1,
+    "note_count": 2,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "候选产业矩阵",
+      "统一准入清单",
+      "禁止冲动投入栏",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    9,
+    65,
+    67,
+    69,
+    120,
+    124
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}

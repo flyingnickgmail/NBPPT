@@ -1,0 +1,193 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 23,
+  "locked": true,
+  "lock_basis": "第一阶段方案已确认；本版与24页视觉蓝图一并等待第二阶段确认，不代表蓝图或PPT已批准。",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "跨期数据和政策目标必须分列，六类易误读口径应在使用前校准",
+  "subtitle": "保留原始数值、期间、对象与精度差异，不以图表掩盖口径问题",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "六类易误读口径",
+      "columns": [
+        "材料所述",
+        "不能得出",
+        "可用表达"
+      ],
+      "rows": [
+        [
+          "社零35.2亿元 / 66.3亿元",
+          "消费增长88%",
+          "两个口径分列，先补基期说明"
+        ],
+        [
+          "本级收入 / 一般预算支出",
+          "规范财政自给率或债务缺口",
+          "仅列收支量级与示意比"
+        ],
+        [
+          "全工业7.8% / 规上目标≥8%",
+          "同口径提升0.2个百分点",
+          "事实与建议分口径列"
+        ],
+        [
+          "签约、企业、到位内资",
+          "同一批次项目转化率",
+          "对象、期间与阶段分开"
+        ],
+        [
+          "空气292天 / 85.1%",
+          "用全年天数强制复算",
+          "有效监测天数待核"
+        ],
+        [
+          "游客75万人次 / 收入1885万元",
+          "全县游客客单价低",
+          "范围未明，不相除"
+        ]
+      ],
+      "evidence_ids": [
+        "C002",
+        "C007",
+        "C010",
+        "C012",
+        "C013",
+        "R026"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "文本差异保留",
+      "text": "首月30/45天；绿电3—12/6—12月；四链与三链；原文写五类实列六项。候选处理随已批准方案执行。",
+      "evidence_ids": [
+        "C003",
+        "C004",
+        "C005",
+        "C015"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "复算与证据性质",
+      "text": "收入累计降幅原文约38.6%，展示值复算约38.5%；区分事实、衍生值、待检验判断与建议。",
+      "evidence_ids": [
+        "C017",
+        "C001"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "原始来源尚未核验，材料内定位不等同官方原件核验。",
+    "保留跨期、对象、范围与版本差异，不静默归一。",
+    "收入降幅原文约38.6%，展示值复算约38.5%，差异原因未知。",
+    "GDP、工业、招商、社零和人口使用各自定义，不用图表制造可比性。"
+  ],
+  "caveats": [
+    "本轮证据追溯到用户材料，不等同已核验官方原始来源；差异的候选处理待用户确认。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "保留原值与限制，避免好看的图表制造错误结论。"
+  },
+  "evidence_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C010",
+    "C012",
+    "C013",
+    "C014",
+    "C015",
+    "C017",
+    "E035",
+    "R026"
+  ],
+  "required_components": [
+    "六类口径表",
+    "版本差异栏",
+    "证据性质图例",
+    "来源限制",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 4,
+    "main_sidebar_ratio": "76:24",
+    "table_count": 1,
+    "note_count": 4,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "六类口径表",
+      "版本差异栏",
+      "证据性质图例",
+      "来源限制",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    5,
+    11,
+    43,
+    55,
+    65,
+    67,
+    71,
+    87,
+    91,
+    134,
+    136,
+    138,
+    147,
+    149,
+    151,
+    161,
+    217,
+    219,
+    221,
+    537
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  },
+  "content_revision": "v2-review-annotations",
+  "previous_lock_path": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage2/content-locks/slide-23.json",
+  "previous_lock_sha256": "75c917ea40efeae18932a970f376ca12fcdabb3a32c848c8d934c4d5d0839725",
+  "revision_scope": "仅脚注改为同源完整表述，移除“同上”和制作过程措辞；不变论点、数据、表格、图表及必需组件。"
+}

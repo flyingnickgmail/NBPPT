@@ -7,6 +7,7 @@ Integrates:
 4. User's Local Custom Templates (`yonyou-ci-bg`, `abu9-exec-report`, `guizang-swiss-html`, `obsidian-roadshow`)
 """
 import json
+import os
 import pathlib
 from typing import Dict, Any, List
 
@@ -16,8 +17,12 @@ FRONTEND_SLIDES_ROOT = BASE_DIR / "worker" / "external_ppt_skills" / "frontend-s
 PPT_MASTER_ROOT = BASE_DIR / "worker" / "external_ppt_skills" / "ppt-master"
 
 YONYOU_REAL_PPTX_PATH = pathlib.Path(
-    "/Users/flyignick/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/"
-    "flyingnick_7d31/msg/file/2026-05/2-2026用友高端BG PPT素材库模板.pptx"
+    os.getenv("NBPPT_YONYOU_PPTX")
+    or (BASE_DIR / "workspace" / "assets" / "templates" / "yonyou-ci-bg" / "template.pptx")
+)
+ABU9_SKILL_PATH = pathlib.Path(
+    os.getenv("NBPPT_ABU9_SKILL")
+    or (pathlib.Path.home() / ".codex" / "skills" / "artifact-template-abu9" / "SKILL.md")
 )
 
 # Curated semantic keywords & descriptions for GordenPPTSkill's 21 templates
@@ -206,8 +211,8 @@ def _build_template_library() -> Dict[str, Dict[str, Any]]:
             "skill_engine": "artifact-template-abu9",
             "badge": "本机专属 Skill · 经营述职",
             "source_skill": "~/.codex/skills/artifact-template-abu9",
-            "real_pptx_exists": True,
-            "real_pptx_path": "/Users/flyignick/.codex/skills/artifact-template-abu9/SKILL.md",
+            "real_pptx_exists": ABU9_SKILL_PATH.exists(),
+            "real_pptx_path": str(ABU9_SKILL_PATH),
             "preview_url": None,
             "featured": True,
             "description": "源自您本机『artifact-template-abu9』公司经营汇报规范，纯白底色配用友红 (#E60012) 顶部色带。",

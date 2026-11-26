@@ -1,0 +1,202 @@
+{
+  "schema": "cyberppt.slide_content_lock.v1",
+  "slide": 21,
+  "locked": true,
+  "lock_basis": "本会话第一阶段用户确认；视觉样张显示确认尚待完成，不代表蓝图已确认",
+  "source_outline": "/Users/wangliang/00-CODE/NB-Work/NB-PPT/docs/deliverables/nongan-20261109/stage1-approved-v1.json",
+  "source_outline_sha256": "5105911a9cb3581881c3cb8eac5acc5d6e8a503c08277031e568d3962d6003e4",
+  "title": "规划资金应按主体与期限分层，不能把估算区间相加成财政承诺",
+  "subtitle": "原始资金区间分列；未给项目清单、资金落实或财政净支出",
+  "context": "内部研究讨论稿",
+  "charts": [],
+  "tables": [
+    {
+      "title": "分期资金与投资主体",
+      "columns": [
+        "事项",
+        "期间",
+        "材料估算/设想",
+        "主体与审查前提"
+      ],
+      "rows": [
+        [
+          "首月摸底与前期",
+          "0—30天",
+          "300—800万元",
+          "存量经费优先，先核范围"
+        ],
+        [
+          "百天项目前期",
+          "30—100天",
+          "1000—3000万元",
+          "不与首月交叉费用重复算"
+        ],
+        [
+          "农业财政撬动",
+          "0—6个月",
+          "1—3亿元",
+          "先明确撬动含义与资金来源"
+        ],
+        [
+          "绿电县级配套",
+          "3—12个月",
+          "2—5亿元",
+          "财政承受能力先审"
+        ],
+        [
+          "绿电社会资本",
+          "3—12个月",
+          "20亿元以上",
+          "招商设想，不是融资落实"
+        ],
+        [
+          "水利韧性",
+          "6—24个月",
+          "20—50亿元",
+          "分期申报、运维责任同步"
+        ],
+        [
+          "教育医疗重构",
+          "6—24个月",
+          "5—12亿元",
+          "需求论证后形成正式项目"
+        ]
+      ],
+      "evidence_ids": [
+        "R012",
+        "R014",
+        "R016",
+        "R020",
+        "R021",
+        "R022",
+        "R023",
+        "R041"
+      ],
+      "body_typography_role": "T10"
+    }
+  ],
+  "kpis": [],
+  "text_blocks": [
+    {
+      "title": "资金分工",
+      "text": "财政重点做前期、配套、公共服务和政策撬动；经营性投资以企业与社会资本为主。",
+      "evidence_ids": [
+        "R041"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "中长期方向",
+      "text": "6—24个月形成项目实物量并补水利与公共服务短板。2—5年争取农业强县、绿色工业强县、都市圈北部门户。",
+      "evidence_ids": [
+        "R024",
+        "R025"
+      ],
+      "body_typography_role": "T7"
+    },
+    {
+      "title": "远景不计入首年预算",
+      "text": "社会总投资100—300亿元是远景设想；争取形成2—3条有百亿级潜力的产业链，不作必达承诺。",
+      "evidence_ids": [
+        "R024",
+        "R025"
+      ],
+      "body_typography_role": "T7"
+    }
+  ],
+  "annotations": [
+    "估算可能交叉，来源与财政净支出边界未定；无总预算、无融资落实结论、无产业链必达承诺。",
+    "规划估算，存量经费优先，非获批预算",
+    "规划估算，范围与首月费用可能交叉，不合计",
+    "“撬动”含义和资金来源待核，不等同县级净支出"
+  ],
+  "caveats": [
+    "估算可能交叉，来源与财政净支出边界未定；无总预算、无融资落实结论、无产业链必达承诺。"
+  ],
+  "so_what": {
+    "label": "管理含义",
+    "text": "先做有来源、有承受能力、有运维责任的项目，再形成预算安排。"
+  },
+  "evidence_ids": [
+    "R012",
+    "R014",
+    "R016",
+    "R020",
+    "R021",
+    "R022",
+    "R023",
+    "R024",
+    "R025",
+    "R041",
+    "C007"
+  ],
+  "required_components": [
+    "分期资金表",
+    "投资主体原则",
+    "中期结果方向",
+    "远景潜力标签",
+    "不合计警示",
+    "管理含义条",
+    "来源脚注"
+  ],
+  "expected_density": {
+    "level": "高",
+    "information_regions": 5,
+    "main_sidebar_ratio": "78:22",
+    "table_count": 1,
+    "note_count": 4,
+    "legend_count": 1,
+    "microchart_count": 0,
+    "component_inventory": [
+      "分期资金表",
+      "投资主体原则",
+      "中期结果方向",
+      "远景潜力标签",
+      "不合计警示",
+      "管理含义条",
+      "来源脚注"
+    ],
+    "low_density_risk": "无须补造数据；通过结构化证据与解释支撑密度。"
+  },
+  "native_text_required": true,
+  "native_components": [
+    "标题",
+    "副标题",
+    "正文",
+    "关键数字",
+    "简单图表",
+    "表格",
+    "图表标签",
+    "注释",
+    "管理含义",
+    "页眉页脚",
+    "页码"
+  ],
+  "source_footer": "据用户提供研究稿；原始来源待核验",
+  "source_file": "/Users/wangliang/.codex/attachments/e45c434f-fd5f-4078-aaf1-e08424951803/已粘贴的文本.txt",
+  "source_lines": [
+    41,
+    105,
+    134,
+    135,
+    136,
+    138,
+    139,
+    140,
+    141,
+    143,
+    182,
+    223
+  ],
+  "direct_component_source_locations": [],
+  "language": {
+    "target_language": "zh-CN",
+    "language_source": "source_material",
+    "effective_language": "zh-CN",
+    "language_overrides": [],
+    "allowed_foreign_terms": [
+      "GDP（地区生产总值）",
+      "5G（第五代移动通信）"
+    ]
+  }
+}
