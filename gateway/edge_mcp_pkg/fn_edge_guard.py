@@ -192,6 +192,8 @@ class EdgeGuardMiddleware:
         self.app = app
         self.config = config
         self._allowed_hosts = frozenset(h.strip().lower() for h in config.allowed_hosts) if config.allowed_hosts is not None else None
+        self._allowed_origins = frozenset(o.strip().lower() for o in config.allowed_origins) if config.allowed_origins is not None else None
+        self._extra_allowed_origins = frozenset(o.strip().lower() for o in config.extra_allowed_origins)
         self._bearer_token_bytes = config.bearer_token.encode("utf-8") if config.bearer_token else None
         self._identity_enabled = bool(config.identity_secret or config.identity_audience or config.require_identity)
 
@@ -219,8 +221,9 @@ class EdgeGuardMiddleware:
 
         origin = headers.get("origin")
         if origin is not None:
-            origin_ok = origin in cfg.extra_allowed_origins or (
-                (origin in cfg.allowed_origins) if cfg.allowed_origins is not None else bool(LOCAL_ORIGIN_RE.fullmatch(origin.lower()))
+            origin_norm = origin.strip().lower()
+            origin_ok = origin_norm in self._extra_allowed_origins or (
+                (origin_norm in self._allowed_origins) if self._allowed_origins is not None else bool(LOCAL_ORIGIN_RE.fullmatch(origin_norm))
             )
             if not origin_ok:
                 await _send_json(send, 403, cfg.error_formatter(403, "origin_not_allowed", "请求 Origin 未获允许"))
