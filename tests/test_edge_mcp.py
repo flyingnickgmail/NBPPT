@@ -560,3 +560,33 @@ def test_stub_engines_video_and_cache_lru(tmp_path):
     assert cache.mark_and_check_hit("t1", "h3") is True   # h3 remains cached
     assert cache.mark_and_check_hit("t2", "x1") is False
     assert cache.mark_and_check_hit("t3", "y1") is False  # evicts least-recent tenant t1
+    assert cache.mark_and_check_hit("t1", "h3") is False  # t1 was evicted
+
+
+def test_case_insensitive_headers_and_identity_reject_on_all_non_exempt_routes(tmp_path):
+    no_key_app = create_edge_app(
+        EdgeMcpConfig(
+            upstream_token=UPSTREAM_TOKEN,
+            identity_key="",
+            require_identity=False,
+            artifacts_dir=tmp_path / "nokey_art",
+            jobs_dir=tmp_path / "nokey_jobs",
+        )
+    )
+
+    async def check():
+        async with _client(no_key_app, "http://127.0.0.1:18775") as c:
+            ok_case = await c.post(
+                "/mcp",
+                headers={"Host": "LOCALHOST:18775", "Authorization": f"bearer {UPSTREAM_TOKEN}"},
+                json=_rpc("ping"),
+            )
+            assert ok_case.status_code == 200
+
+            bad_art = await c.get(
+                "/internal/artifacts/missing.pptx",
+                headers={"Authorization": f"Bearer {UPSTREAM_TOKEN}", "X-FN-Identity": sign_test_identity()},
+            )
+            assert bad_art.status_code == 401
+
+    asyncio.run(check())

@@ -90,7 +90,7 @@ def verify_fn_identity(
 ) -> dict[str, Any]:
     """Verify X-FN-Identity HMAC-SHA256 signature, required claims, and exp/iat bounds."""
     if not secret or len(secret) < 16:
-        raise EdgeGuardError(500, "identity_key_unavailable", "Identity signing key missing")
+        raise EdgeGuardError(401, "identity_key_unavailable", "Identity signing key missing")
     parts = header_value.strip().split(".")
     if len(parts) != 2 or not parts[0] or not parts[1]:
         raise EdgeGuardError(401, "invalid_identity_token", "Malformed X-FN-Identity token")
@@ -107,7 +107,12 @@ def verify_fn_identity(
     except Exception as exc:
         raise EdgeGuardError(401, "invalid_identity_token", "Invalid X-FN-Identity JSON payload") from exc
 
-    if not isinstance(claims, dict) or claims.get("v") != 1 or claims.get("iss") != "mcp-edge":
+    if (
+        not isinstance(claims, dict)
+        or isinstance(claims.get("v"), bool)
+        or claims.get("v") != 1
+        or claims.get("iss") != "mcp-edge"
+    ):
         raise EdgeGuardError(401, "invalid_identity_token", "Unsupported X-FN-Identity version or issuer")
     for req_key in ("tenantId", "keyId", "subject", "requestId"):
         if not claims.get(req_key):
@@ -182,9 +187,13 @@ class EdgeGuardMiddleware:
     """Zero-dependency ASGI 3.0 middleware enforcing Contract v0 transport, secret, and identity guards."""
 
     def __init__(self, app: ASGIApp, config: EdgeGuardConfig):
+        if config.require_identity and not config.identity_secret:
+            raise ValueError("require_identity=True requires identity_secret")
         self.app = app
         self.config = config
-        self._bearer_bytes = f"Bearer {config.bearer_token}".encode("utf-8") if config.bearer_token else None
+        self._allowed_hosts = frozenset(h.strip().lower() for h in config.allowed_hosts) if config.allowed_hosts is not None else None
+        self._bearer_token_bytes = config.bearer_token.encode("utf-8") if config.bearer_token else None
+        self._identity_enabled = bool(config.identity_secret or config.identity_audience or config.require_identity)
 
     async def __call__(self, scope: dict[str, Any], receive: Callable[[], Awaitable[dict[str, Any]]], send: Callable[[dict[str, Any]], Awaitable[None]]) -> None:
         if scope.get("type") != "http":
@@ -202,8 +211,8 @@ class EdgeGuardMiddleware:
             if client and client[0] not in allowed_peers:
                 await _send_json(send, 403, cfg.error_formatter(403, "local_access_only", "仅允许本机回环访问"))
                 return
-            host = headers.get("host", "")
-            host_ok = (host in cfg.allowed_hosts) if cfg.allowed_hosts is not None else bool(LOCAL_HOST_RE.fullmatch(host))
+            host = headers.get("host", "").strip().lower()
+            host_ok = (host in self._allowed_hosts) if self._allowed_hosts is not None else bool(LOCAL_HOST_RE.fullmatch(host))
             if not host_ok:
                 await _send_json(send, 403, cfg.error_formatter(403, "local_access_only", "仅允许本机 Host 访问"))
                 return
@@ -211,18 +220,19 @@ class EdgeGuardMiddleware:
         origin = headers.get("origin")
         if origin is not None:
             origin_ok = origin in cfg.extra_allowed_origins or (
-                (origin in cfg.allowed_origins) if cfg.allowed_origins is not None else bool(LOCAL_ORIGIN_RE.fullmatch(origin))
+                (origin in cfg.allowed_origins) if cfg.allowed_origins is not None else bool(LOCAL_ORIGIN_RE.fullmatch(origin.lower()))
             )
             if not origin_ok:
                 await _send_json(send, 403, cfg.error_formatter(403, "origin_not_allowed", "请求 Origin 未获允许"))
                 return
 
         auth_exempt = path in cfg.exempt_auth_paths
-        if not auth_exempt and (self._bearer_bytes is not None or cfg.authorize_request is not None):
+        if not auth_exempt and (self._bearer_token_bytes is not None or cfg.authorize_request is not None):
             authed = False
-            if self._bearer_bytes is not None:
-                provided = headers.get("authorization", "").encode("utf-8", errors="replace")
-                authed = hmac.compare_digest(provided, self._bearer_bytes)
+            if self._bearer_token_bytes is not None:
+                scheme, sep, token = headers.get("authorization", "").strip().partition(" ")
+                if sep and scheme.lower() == "bearer":
+                    authed = hmac.compare_digest(token.strip().encode("utf-8", errors="replace"), self._bearer_token_bytes)
             if not authed and cfg.authorize_request is not None:
                 authed = cfg.authorize_request(scope, headers)
             if not authed:
@@ -245,60 +255,57 @@ class EdgeGuardMiddleware:
             return
 
         identity_token: Token[dict[str, Any] | None] | None = None
-        if cfg.identity_secret and path not in cfg.identity_exempt_paths:
-            raw_ident = headers.get("x-fn-identity", "").strip()
-            if raw_ident:
-                try:
-                    claims = verify_fn_identity(raw_ident, cfg.identity_secret, expected_audience=cfg.identity_audience)
-                except EdgeGuardError as exc:
-                    await _send_json(send, exc.status_code, cfg.error_formatter(exc.status_code, exc.code, exc.message))
-                    return
-                identity_token = _CURRENT_IDENTITY.set(claims)
-            elif cfg.require_identity:
-                await _send_json(send, 401, cfg.error_formatter(401, "identity_required", "缺少 X-FN-Identity 内部身份头"))
-                return
-
-        effective_receive = receive
-        if cfg.max_body_bytes is not None and method in {"POST", "PUT", "PATCH"}:
-            body = bytearray()
-            while True:
-                event = await receive()
-                if event.get("type") == "http.disconnect":
-                    if identity_token is not None:
-                        _CURRENT_IDENTITY.reset(identity_token)
-                    return
-                body.extend(event.get("body", b""))
-                if len(body) > cfg.max_body_bytes:
-                    if identity_token is not None:
-                        _CURRENT_IDENTITY.reset(identity_token)
-                    await _send_json(
-                        send,
-                        413,
-                        cfg.error_formatter(413, "body_too_large", f"请求体超过 {cfg.max_body_bytes} 字节上限"),
-                    )
-                    return
-                if not event.get("more_body"):
-                    break
-
-            delivered = False
-
-            async def _replayed_receive() -> dict[str, Any]:
-                nonlocal delivered
-                if not delivered:
-                    delivered = True
-                    return {"type": "http.request", "body": bytes(body), "more_body": False}
-                return await receive()
-
-            effective_receive = _replayed_receive
-
-        async def _guarded_send(event: dict[str, Any]) -> None:
-            if event.get("type") == "http.response.start" and cfg.response_headers:
-                existing = {k.lower() for k, _ in (event.get("headers") or [])}
-                extra = [pair for pair in cfg.response_headers if pair[0].lower() not in existing]
-                event = {**event, "headers": list(event.get("headers") or []) + extra}
-            await send(event)
-
         try:
+            if self._identity_enabled and path not in cfg.identity_exempt_paths:
+                raw_ident = headers.get("x-fn-identity", "").strip()
+                if raw_ident:
+                    try:
+                        claims = verify_fn_identity(raw_ident, cfg.identity_secret or "", expected_audience=cfg.identity_audience)
+                    except EdgeGuardError as exc:
+                        await _send_json(send, exc.status_code, cfg.error_formatter(exc.status_code, exc.code, exc.message))
+                        return
+                    identity_token = _CURRENT_IDENTITY.set(claims)
+                elif cfg.require_identity:
+                    await _send_json(send, 401, cfg.error_formatter(401, "identity_required", "缺少 X-FN-Identity 内部身份头"))
+                    return
+
+            effective_receive = receive
+            if cfg.max_body_bytes is not None and method in {"POST", "PUT", "PATCH"}:
+                body = bytearray()
+                while True:
+                    event = await receive()
+                    if event.get("type") == "http.disconnect":
+                        return
+                    body.extend(event.get("body", b""))
+                    if len(body) > cfg.max_body_bytes:
+                        await _send_json(
+                            send,
+                            413,
+                            cfg.error_formatter(413, "body_too_large", f"请求体超过 {cfg.max_body_bytes} 字节上限"),
+                        )
+                        return
+                    if not event.get("more_body"):
+                        break
+
+                delivered = False
+
+                async def _replayed_receive() -> dict[str, Any]:
+                    nonlocal delivered
+                    if not delivered:
+                        delivered = True
+                        return {"type": "http.request", "body": bytes(body), "more_body": False}
+                    return await receive()
+
+                effective_receive = _replayed_receive
+
+            async def _guarded_send(event: dict[str, Any]) -> None:
+                if event.get("type") == "http.response.start" and cfg.response_headers:
+                    orig_headers = list(event.get("headers") or [])
+                    existing = {k.lower() for k, _ in orig_headers}
+                    extra = [pair for pair in cfg.response_headers if pair[0].lower() not in existing]
+                    event = {**event, "headers": orig_headers + extra}
+                await send(event)
+
             await self.app(scope, effective_receive, _guarded_send)
         finally:
             if identity_token is not None:

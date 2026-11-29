@@ -277,6 +277,7 @@ def create_edge_app(config: Optional[EdgeMcpConfig] = None, *, engines: Optional
         bearer_token=None if cfg.allow_anonymous else (cfg.upstream_token or None),
         authorize_request=_allow_probe_methods if (not cfg.allow_anonymous and cfg.upstream_token) else None,
         exempt_auth_paths=frozenset({"/healthz"}),
+        identity_exempt_paths=frozenset({"/healthz"}),
         identity_secret=cfg.identity_key or None,
         identity_audience=cfg.identity_audience,
         require_identity=False,
