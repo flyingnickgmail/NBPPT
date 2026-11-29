@@ -22,6 +22,7 @@ ASGIApp = Callable[[dict[str, Any], Callable[[], Awaitable[dict[str, Any]]], Cal
 
 LOCAL_HOST_RE = re.compile(r"(127\.0\.0\.1|localhost|\[::1\])(:\d+)?")
 LOCAL_ORIGIN_RE = re.compile(r"https?://(127\.0\.0\.1|localhost|\[::1\])(:\d+)?")
+B64URL_RE = re.compile(r"[A-Za-z0-9_-]+", re.ASCII)
 LOOPBACK_CLIENTS = frozenset({"127.0.0.1", "::1", "::ffff:127.0.0.1"})
 
 _CURRENT_IDENTITY: ContextVar[dict[str, Any] | None] = ContextVar("fn_edge_identity", default=None)
@@ -84,14 +85,14 @@ def _decode_and_verify_signature(header_value: str, secret: str) -> dict[str, An
     if not secret or len(secret) < 16:
         raise EdgeGuardError(401, "identity_key_unavailable", "Identity signing key missing")
     parts = header_value.strip().split(".")
-    if len(parts) != 2 or not parts[0] or not parts[1]:
+    if len(parts) != 2 or not B64URL_RE.fullmatch(parts[0]) or not B64URL_RE.fullmatch(parts[1]):
         raise EdgeGuardError(401, "invalid_identity_token", "Malformed X-FN-Identity token")
 
     payload_b64, sig_b64 = parts
     expected_sig = _b64url_encode(
         hmac.new(secret.encode("utf-8"), payload_b64.encode("ascii"), hashlib.sha256).digest()
     )
-    if not hmac.compare_digest(sig_b64.encode("utf-8"), expected_sig.encode("utf-8")):
+    if not hmac.compare_digest(sig_b64.encode("ascii"), expected_sig.encode("ascii")):
         raise EdgeGuardError(401, "invalid_identity_token", "Invalid X-FN-Identity signature")
 
     try:
