@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="no-referrer" />
+<title>NB-PPT 简报生成结果</title>
+<style>
+  :root {
+    --bg: #0f131a;
+    --surface: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.12);
+    --ink: #f4f4f5;
+    --muted: #a1a1aa;
+    --accent: #e06c3b;
+    --ok: #34d399;
+    --warn: #f59e0b;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --ink: #111827;
+      --muted: #6b7280;
+      --accent: #a34f2d;
+      --ok: #059669;
+      --warn: #d97706;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 16px;
+    line-height: 1.5;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  h1 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .summary { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat {
+    background: rgba(127, 127, 127, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .stat-k { font-size: 11px; color: var(--muted); }
+  .stat-v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .stat-v.ok { color: var(--ok); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .cover {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-top: 8px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="eyebrow" id="eyebrow">NB-PPT · 契约 v0 直出结果</div>
+    <h1 id="title">等待工具结果加载…</h1>
+    <p class="summary" id="summary">请在支持 MCP Apps 的宿主中通过 tools/call 传入 structuredContent。</p>
+    <div class="stats" id="stats"></div>
+    <div class="chips" id="artifacts"></div>
+    <img class="cover" id="coverImg" alt="封面缩略图" />
+  </div>
+<script>
+  function renderPayload(payload) {
+    if (!payload || typeof payload !== "object") return;
+    document.getElementById("title").textContent = payload.title || payload.job_id || "NB-PPT 产出已就绪";
+    document.getElementById("summary").textContent = payload.summary || payload.message || "已通过证据与结构核验。";
+    const stats = document.getElementById("stats");
+    stats.innerHTML = "";
+    const audit = payload.audit || {};
+    const items = [
+      ["幻灯页数", audit.slide_count ?? payload.slide_count ?? "—", false],
+      ["审计核验", audit.passed === true ? "已通过" : (payload.status || "处理中"), audit.passed === true],
+      ["原生表格", audit.native_tables ?? "0", false],
+      ["缓存命中", payload.cache_hit === true ? "命中(0点)" : "首次生成", payload.cache_hit === true]
+    ];
+    items.forEach(([k, v, isOk]) => {
+      const box = document.createElement("div");
+      box.className = "stat";
+      box.innerHTML = `<div class="stat-k">${k}</div><div class="stat-v ${isOk ? 'ok' : ''}"></div>`;
+      box.querySelector(".stat-v").textContent = String(v);
+      stats.appendChild(box);
+    });
+    const chips = document.getElementById("artifacts");
+    chips.innerHTML = "";
+    ["pptx_artifact_id", "html_artifact_id", "cover_png_artifact_id"].forEach(k => {
+      if (payload[k]) {
+        const el = document.createElement("span");
+        el.className = "chip";
+        el.textContent = `${k.replace("_artifact_id", "").toUpperCase()}: ${payload[k]}`;
+        chips.appendChild(el);
+      }
+    });
+    if (payload.cover_png_data_url && String(payload.cover_png_data_url).startsWith("data:image/png;base64,")) {
+      const img = document.getElementById("coverImg");
+      img.src = payload.cover_png_data_url;
+      img.style.display = "block";
+    }
+  }
+  window.addEventListener("message", ev => {
+    const d = ev.data;
+    if (d && d.method === "ui/notifications/tool-result" && d.params && d.params.structuredContent) {
+      renderPayload(d.params.structuredContent);
+    }
+  });
+</script>
+</body>
+</html>

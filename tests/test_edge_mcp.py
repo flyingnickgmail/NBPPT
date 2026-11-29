@@ -8,6 +8,7 @@ import hmac
 import json
 import os
 import time
+from dataclasses import replace
 from typing import Any, Dict
 
 import httpx
@@ -19,10 +20,15 @@ from gateway.edge_mcp import (
     EDGE_RESOURCES_MANIFEST,
     EDGE_TOOLS_MANIFEST,
     EdgeMcpConfig,
+    PINNED_RESOURCES_DIGEST,
+    PINNED_TOOLS_DIGEST,
     UI_DECK_URI,
     _ensure_safe_prod_config,
+    compute_manifest_digests,
     create_edge_app,
+    default_production_engines,
 )
+from gateway.edge_mcp_pkg.runtime import _TenantRenderCache
 
 UPSTREAM_TOKEN = "upstream-secret-token-" + "x" * 24
 IDENTITY_SECRET = "edge-identity-signing-key-" + "y" * 24
@@ -333,7 +339,7 @@ def test_list_validate_render_cache_and_fidelity_parity(edge_app, probe_app):
     asyncio.run(check())
 
 
-def test_async_job_and_tenant_isolation(edge_app, monkeypatch):
+def test_async_job_and_tenant_isolation(edge_app):
     async def check():
         auth_h = {"Authorization": f"Bearer {UPSTREAM_TOKEN}"}
         id_a = sign_test_identity(tenant_id="tenant_one", request_id="r_one")
@@ -360,20 +366,13 @@ def test_async_job_and_tenant_isolation(edge_app, monkeypatch):
             job_id = sub_res["structuredContent"]["job_id"]
             assert sub_res["structuredContent"]["state"] == "queued"
 
-            # Wait up to 8s for background local task completion
-            final_res = None
-            for _ in range(40):
-                await asyncio.sleep(0.1)
-                st = await c.post(
-                    "/mcp",
-                    headers={**auth_h, "X-FN-Identity": id_a},
-                    json=_rpc("tools/call", {"name": "nbppt_get_job_status", "arguments": {"job_id": job_id}}),
-                )
-                body = st.json()["result"]
-                if body["structuredContent"]["state"] in ("completed", "failed"):
-                    final_res = body
-                    break
-            assert final_res is not None
+            await edge_app.state.edge_runtime.wait_for_job(job_id, timeout=8.0)
+            st = await c.post(
+                "/mcp",
+                headers={**auth_h, "X-FN-Identity": id_a},
+                json=_rpc("tools/call", {"name": "nbppt_get_job_status", "arguments": {"job_id": job_id}}),
+            )
+            final_res = st.json()["result"]
             assert final_res["structuredContent"]["state"] == "completed"
             assert final_res["structuredContent"]["audit"]["passed"] is True
             assert len(final_res["_meta"]["flyingnick.com/artifacts"]) == 2
@@ -387,9 +386,11 @@ def test_async_job_and_tenant_isolation(edge_app, monkeypatch):
             assert cross.json()["result"]["isError"] is True
             assert cross.json()["result"]["structuredContent"]["error"] == "job_not_found"
 
-            # Fail cleanly when AI CLI is unavailable
-            monkeypatch.setattr("gateway.edge_mcp._available_report_provider", lambda: None)
-            no_ai = await c.post(
+        # Fail cleanly via explicit RenderEngines seam when AI CLI is unavailable
+        no_ai_engines = replace(default_production_engines(), report_provider=lambda: None)
+        no_ai_app = create_edge_app(edge_app.state.edge_config, engines=no_ai_engines)
+        async with _client(no_ai_app) as c_no_ai:
+            no_ai = await c_no_ai.post(
                 "/mcp",
                 headers={**auth_h, "X-FN-Identity": id_a},
                 json=_rpc("tools/call", {"name": "nbppt_submit_report_job", "arguments": {"content": "# 测试", "mode": "ai"}}),
@@ -469,3 +470,93 @@ def test_prod_guard_refuses_public_host_or_missing_secrets():
         _ensure_safe_prod_config(EdgeMcpConfig(upstream_token="", identity_key="k" * 16), "127.0.0.1")
     with pytest.raises(SystemExit):
         _ensure_safe_prod_config(EdgeMcpConfig(upstream_token="tok", identity_key="short", require_identity=True), "127.0.0.1")
+
+
+def test_manifest_digests_match_mcp_edge_pin():
+    tools_digest, resources_digest = compute_manifest_digests()
+    assert tools_digest == PINNED_TOOLS_DIGEST == "9c5f8790aee8d91741933536b6136c284f1456b7e85a5c087de659a0de4b6a1c"
+    assert resources_digest == PINNED_RESOURCES_DIGEST == "322def45b3da10aefbb2547010585c844040fcb43b9133a96e0be3248fcc95cf"
+
+
+def test_origin_rejection_and_0600_secret_enforcement(edge_app, tmp_path, monkeypatch):
+    async def check():
+        auth_h = {"Authorization": f"Bearer {UPSTREAM_TOKEN}", "Origin": "https://evil.example.com"}
+        async with _client(edge_app, "http://127.0.0.1:18775") as c:
+            r_bad = await c.post("/mcp", headers=auth_h, json=_rpc("tools/list"))
+            assert r_bad.status_code == 403
+            assert r_bad.json()["error"] == "origin_not_allowed"
+
+            r_ok = await c.post("/mcp", headers={"Authorization": f"Bearer {UPSTREAM_TOKEN}", "Origin": "http://127.0.0.1:18775"}, json=_rpc("tools/list"))
+            assert r_ok.status_code == 200
+            assert r_ok.headers.get("x-content-type-options") == "nosniff"
+            assert r_ok.headers.get("referrer-policy") == "no-referrer"
+
+    asyncio.run(check())
+
+    tok_file = tmp_path / "upstream.token"
+    id_file = tmp_path / "identity.key"
+    tok_file.write_text(UPSTREAM_TOKEN, encoding="utf-8")
+    id_file.write_text(IDENTITY_SECRET, encoding="utf-8")
+    os.chmod(tok_file, 0o644)
+    os.chmod(id_file, 0o600)
+    monkeypatch.setenv("NBPPT_EDGE_UPSTREAM_TOKEN_FILE", str(tok_file))
+    monkeypatch.setenv("NBPPT_EDGE_IDENTITY_KEY_FILE", str(id_file))
+    with pytest.raises(RuntimeError, match="0600"):
+        EdgeMcpConfig.from_env()
+
+    os.chmod(tok_file, 0o600)
+    loaded = EdgeMcpConfig.from_env()
+    assert loaded.upstream_token == UPSTREAM_TOKEN
+    assert loaded.identity_key == IDENTITY_SECRET
+
+
+def test_stub_engines_video_and_cache_lru(tmp_path):
+    tiny_png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 24
+
+    def fake_synth(_spec: Dict[str, Any], out_mp4):
+        out_mp4.write_bytes(b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 32)
+        return {"engine": "stub-video", "scene_count": 2, "total_frames_rendered": 40, "cover_bytes": tiny_png}
+
+    engines = replace(
+        default_production_engines(),
+        export_pptx=lambda _data, **_kw: b"PK\x03\x04stub",
+        audit_pptx=lambda _raw: {"slide_count": 3, "slides_with_titles": 3, "slides_with_notes": 3, "embedded_images": 0, "native_tables": 1, "passed": True},
+        render_cover_png=lambda _raw, _scratch: tiny_png,
+        synthesize_video=fake_synth,
+    )
+    cfg = EdgeMcpConfig(
+        upstream_token=UPSTREAM_TOKEN,
+        identity_key=IDENTITY_SECRET,
+        require_identity=True,
+        artifacts_dir=tmp_path / "stub_art",
+        jobs_dir=tmp_path / "stub_jobs",
+    )
+    stub_app = create_edge_app(cfg, engines=engines)
+    spec = _sample_grounded_spec()
+    spec["include_cover_png"] = True
+
+    async def check():
+        auth_h = {"Authorization": f"Bearer {UPSTREAM_TOKEN}", "X-FN-Identity": sign_test_identity(tenant_id="t_stub")}
+        async with _client(stub_app) as c:
+            deck = await c.post("/mcp", headers=auth_h, json=_rpc("tools/call", {"name": "nbppt_render_deck", "arguments": spec}))
+            res = deck.json()["result"]
+            assert res["isError"] is False
+            assert res["structuredContent"]["cover_png_artifact_id"].endswith(".png")
+            assert len(res["_meta"]["flyingnick.com/artifacts"]) == 3
+
+            vid = await c.post("/mcp", headers=auth_h, json=_rpc("tools/call", {"name": "nbppt_render_motion_video", "arguments": {"title_cn": "桩引擎测试视频"}}))
+            vres = vid.json()["result"]
+            assert vres["isError"] is False
+            assert vres["structuredContent"]["cover_png_artifact_id"].endswith(".png")
+            assert vres["structuredContent"]["mp4_bytes"] == 44
+
+    asyncio.run(check())
+
+    cache = _TenantRenderCache(max_tenants=2, max_hashes_per_tenant=2)
+    assert cache.mark_and_check_hit("t1", "h1") is False
+    assert cache.mark_and_check_hit("t1", "h2") is False
+    assert cache.mark_and_check_hit("t1", "h3") is False  # evicts h1
+    assert cache.mark_and_check_hit("t1", "h1") is False  # h1 was evicted
+    assert cache.mark_and_check_hit("t1", "h3") is True   # h3 remains cached
+    assert cache.mark_and_check_hit("t2", "x1") is False
+    assert cache.mark_and_check_hit("t3", "y1") is False  # evicts least-recent tenant t1

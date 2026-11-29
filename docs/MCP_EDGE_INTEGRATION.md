@@ -1,7 +1,7 @@
 # NB-PPT 接入统一 MCP 网关（`mcp-edge`）方案与配置清单
 
 > 基线规范：`/Users/wangliang/00-CODE/mcp-edge/docs/MCP-INTEGRATION-CONTRACT-v0.md`（七条接入铁律）  
-> 上游实现：[`gateway/edge_mcp.py`](../gateway/edge_mcp.py)（与既有 `gateway/main.py`、`gateway/mcp_server.py` 完全隔离，默认仅监听回环 `127.0.0.1:18775`）
+> 上游实现：[`gateway/edge_mcp.py`](../gateway/edge_mcp.py) 与深层模块包 [`gateway/edge_mcp_pkg/`](../gateway/edge_mcp_pkg/)（与既有 `gateway/main.py`、`gateway/mcp_server.py` 完全隔离，默认仅监听回环 `127.0.0.1:18775`，并挂载与 `mcp-edge` 字节一致的 `fn_edge_guard` 边界中间件）
 
 ---
 
@@ -14,18 +14,20 @@
 | 确定性出稿 | `nbppt_render_deck` | `readOnlyHint: true`, `idempotentHint: true` + `ui://nbppt/deck-preview.html` | 首次 `2` 积分；同租户同 `resultHash` 复算 `cacheHit: true / 0` 积分 | **零大模型调用**直出 `.pptx` + `.html`（可选 `<500KB` 封面 PNG），带 `audit` 与 `sensitive: true` 不可变图件 |
 | 异步长任务 | `nbppt_submit_report_job` | `readOnlyHint: false`, `destructiveHint: false`, `idempotentHint: false` | `local=1` / `ai=5` 积分 | 立即（`<200ms`）返回 `job_id` 防 100s `524` 超时；`ai` 模式若节点无模型 CLI 直接明确报错 |
 | 任务查询 | `nbppt_get_job_status` | `readOnlyHint: true`, `idempotentHint: true` + `ui://nbppt/deck-preview.html` | `0` 积分 | 按验证后的 `tenantId` 隔离目录查询，完成后下发不可变 `.pptx` / `.html` 图件与 Markdown 摘要 |
+| 灵动网页 | `nbppt_render_interactive_web` | `readOnlyHint: true`, `idempotentHint: true` + `ui://nbppt/deck-preview.html` | 首次 `1` 积分；同租户命中 LRU 缓存 `0` 积分 | 零大模型（或传入 Report JSON）一键生成纯离线单文件交互网页，带三态切换与动态图表 |
+| 动效短视频 | `nbppt_render_motion_video` | `readOnlyHint: true`, `idempotentHint: true` + `ui://nbppt/deck-preview.html` | 首次 `3` 积分；同租户命中 LRU 缓存 `0` 积分 | 确定性生成 1280×720 20fps H.264 `.mp4` + 封面 PNG |
 | UI 资源 | `ui://nbppt/deck-preview.html` | `text/html;profile=mcp-app` | — | 纯离线暗/浅自适应预览卡，零外链与 `127.0.0.1` 死链 |
 
 ---
 
 ## 二、遵守《MCP 接入契约 v0》七条铁律对照
 
-1. **铁律 1（无状态 Streamable HTTP + 仅私网回环）**：支持 `MCP 2026-07-28` / `2025-06-18` / `2025-03-26`、`POST /mcp`、`notifications/initialized -> 202`、`DELETE /mcp -> 204`、`GET /mcp -> 405`；中间件与启动检查强制锁定 `127.0.0.1` / `localhost` / `::1`。
-2. **铁律 2（命名空间与不可变图件）**：全部使用 `nbppt_*` 与 `ui://nbppt/*`；产出文件采用 128-bit 内容指纹命名（`nbppt_pptx_<32hex>.pptx` / `nbppt_html_<32hex>.html` / `nbppt_cover_<32hex>.png`），仅经内部受权端点 `/internal/artifacts/{artifactId}` 供给 `mcp-edge` 反代与 HMAC 限时签名。
-3. **铁律 3（完整标注与清单钉死）**：全部 5 个工具声明四项布尔标注，工具与资源清单确定性排序（实测摘要见下文，可直接启用 `MCP_EDGE_STRICT_DRIFT=true`）。
-4. **铁律 4（身份边界与防越权）**：外部 Key 在 `mcp-edge` 终结；上游校验私有 Bearer 凭据（`NBPPT_EDGE_UPSTREAM_TOKEN_FILE`）并按 `mcp-edge/src/identity.ts` 同算法验签 `X-FN-Identity`（`iss="mcp-edge"`, `aud="nb-ppt-mcp"`, `±5s` 偏移）。所有异步作业目录与缓存回执按已验签 `tenantId` 哈希隔离，绝不读取入参中的 `tenant_id`。
-5. **铁律 5（防 Cloudflare 100s `524` 超时）**：全量原文排版/AI 编排走 `nbppt_submit_report_job` + `nbppt_get_job_status` 异步机制；确定性 `nbppt_render_deck` 秒级直出。
-6. **铁律 6（读写与破坏性边界）**：5 个工具均设 `destructiveHint: false`，不包含账号扣费管理或删除类操作，可安全归入只读演示包（也可在 `toolWhitelist` 中先只放前 3 个零模型工具）。
+1. **铁律 1（无状态 Streamable HTTP + 仅私网回环）**：支持 `MCP 2026-07-28` / `2025-06-18` / `2025-03-26`、`POST /mcp`、`notifications/initialized -> 202`、`DELETE /mcp -> 204`、`GET /mcp -> 405`；通过共享 `fn_edge_guard` 强制锁定回环来源、`Host`/`Origin` 白名单与 `10MB` 请求体上限。
+2. **铁律 2（命名空间与不可变图件）**：全部使用 `nbppt_*` 与 `ui://nbppt/*`；产出文件采用 128-bit 内容指纹命名（`nbppt_pptx_<32hex>.pptx` / `nbppt_html_<32hex>.html` / `nbppt_web_<32hex>.html` / `nbppt_video_<32hex>.mp4` / `nbppt_cover_<32hex>.png`），仅经内部受权端点 `/internal/artifacts/{artifactId}` 供给 `mcp-edge` 反代与 HMAC 限时签名。
+3. **铁律 3（完整标注与清单钉死）**：全部 7 个工具声明四项布尔标注，工具与资源清单确定性排序（实测摘要见下文，可直接启用 `MCP_EDGE_STRICT_DRIFT=true`）。
+4. **铁律 4（身份边界与防越权）**：外部 Key 在 `mcp-edge` 终结；上游校验私有 `0600` Bearer 凭据（`NBPPT_EDGE_UPSTREAM_TOKEN_FILE`）并按 `mcp-edge/src/identity.ts` 同算法验签 `X-FN-Identity`（`iss="mcp-edge"`, `aud="nb-ppt-mcp"`, `±5s` 偏移）。所有异步作业目录与 LRU 缓存按已验签 `tenantId` 哈希隔离，绝不读取入参中的 `tenant_id`。
+5. **铁律 5（防 Cloudflare 100s `524` 超时）**：全量原文排版/AI 编排走 `nbppt_submit_report_job` + `nbppt_get_job_status` 异步机制；确定性出稿工具秒级直出。
+6. **铁律 6（读写与破坏性边界）**：7 个工具均设 `destructiveHint: false`，不包含账号扣费管理或删除类操作，可安全归入只读演示包（也可在 `toolWhitelist` 中先只放前 3 个零模型工具）。
 7. **铁律 7（多端自降级与零泄漏）**：带 UI 的工具在 `content[]` 同步返回完整 Markdown 摘要（保留页数、来源日期与缺数说明，兼容 ZCode/GLM），正文零密钥与 `127.0.0.1` 死链。
 
 ---
@@ -69,7 +71,9 @@
     "nbppt_validate_spec",
     "nbppt_render_deck",
     "nbppt_submit_report_job",
-    "nbppt_get_job_status"
+    "nbppt_get_job_status",
+    "nbppt_render_interactive_web",
+    "nbppt_render_motion_video"
   ],
   "uiResourcePrefixes": ["ui://nbppt/"],
   "defaultCreditsPerCall": 0,
@@ -78,10 +82,12 @@
     "nbppt_validate_spec": 0,
     "nbppt_render_deck": 2,
     "nbppt_submit_report_job": 1,
-    "nbppt_get_job_status": 0
+    "nbppt_get_job_status": 0,
+    "nbppt_render_interactive_web": 1,
+    "nbppt_render_motion_video": 3
   },
   "dedupWindowSeconds": 600,
-  "pinnedToolsDigest": "050bfa2586008beb056428e3a69592f09a17cfcdb6521232b86d8476c446ce25",
+  "pinnedToolsDigest": "9c5f8790aee8d91741933536b6136c284f1456b7e85a5c087de659a0de4b6a1c",
   "pinnedResourcesDigest": "322def45b3da10aefbb2547010585c844040fcb43b9133a96e0be3248fcc95cf"
 }
 ```
